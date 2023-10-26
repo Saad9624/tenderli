@@ -8,6 +8,7 @@ export default StyleSheet.create({
   },
   tabView:{
     flexDirection:'row',
-    flex:1,
+    alignSelf:'center',
+    paddingTop:10
   }
 })

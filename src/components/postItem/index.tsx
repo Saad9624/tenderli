@@ -1,0 +1,79 @@
+import React from 'react';
+import {View, Text, Image, SafeAreaView, ScrollView} from 'react-native';
+import styles from './styles';
+import {images} from '../../utils';
+import {FlatList} from 'react-native';
+
+const Comment = [
+  {
+    image: images.like,
+    text: 'Liked',
+  },
+
+  {
+    image: images.Messageicon,
+    text: 'Comment',
+  },
+  {
+    image: images.repost,
+    text: 'Repost',
+  },
+  {
+    image: images.Send,
+    text: 'Send',
+  },
+];
+
+const renderItem = ({item}) => {
+  return (
+    <View style={styles.commentView}>
+      <Image style={styles.likeimage} source={item.image}></Image>
+      <Text style={styles.like}>{item.text}</Text>
+    </View>
+  );
+};
+
+const PostItem = ({username, designation, companyname, description}) => {
+  return (
+    <SafeAreaView>
+      <View style={styles.userView}>  
+            <Image style={styles.userimage} source={images.userSaad}></Image>
+        <View style={{flexDirection: 'column', paddingLeft: 20}}>
+          <View style={styles.row}>
+            <Text style={styles.username}>{username}</Text>
+            <View style={styles.levelview}>
+              <Text style={styles.level}>Level 1</Text>
+            </View>
+          </View>
+          <Text style={styles.userdesignation}>{designation}</Text>
+          <View style={styles.row}>
+            <Text style={styles.ceetext}>{companyname}</Text>
+            <Image
+              style={styles.conectimage}
+              source={images.arrowupright}></Image>
+          </View>
+        </View>
+        <Image style={styles.conectimage} source={images.ProfileAdd}></Image>
+        <Text style={styles.conecttext}>Connect</Text>
+      </View>
+      <Text style={styles.description}>{description}</Text>
+      <View style={styles.languageview}>
+        <Image style={styles.language} source={images.languages}></Image>
+        <Text style={styles.languagetext}>See Translation</Text>
+      </View>
+      <Image style={styles.workplaceimage} source={images.workplace}></Image>
+      <View style={styles.likeview}>
+        <Text style={styles.liketext}>31 Liked</Text>
+        <View style={styles.row}>
+          <Text style={styles.liketext}>4 Comments</Text>
+          <Image style={styles.dotimage} source={images.dot}></Image>
+          <Text style={styles.liketext}>2 Repost</Text>
+        </View>
+      </View>
+
+      <FlatList renderItem={renderItem} data={Comment} numColumns={4} />
+    </SafeAreaView>
+  );
+};
+
+export default PostItem;

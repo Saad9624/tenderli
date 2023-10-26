@@ -10,12 +10,12 @@ export default StyleSheet.create({
     fontFamily: fonts.semiBold,
     fontSize: 14,
     color: colors.blue,
+    textDecorationLine:'underline'
   },
   forgetView: {
     alignSelf: 'flex-end',
     paddingHorizontal: 20,
-    borderBottomWidth: 1,
-    borderColor: colors.blue,
+ 
     paddingTop: 20,
     marginBottom: 20,
   },

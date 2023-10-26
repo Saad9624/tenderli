@@ -9,5 +9,11 @@ export default {
     yellow:'#FF881B',
     darkgrey:'#252525',
     gray1:'#333333',
-    lightgrey:'#717171'
+    lightgrey:'#717171',
+    gray7:"#B2AFAF",
+    jobrequest:'#DCDCDC',
+    gray3:"#828282",
+    category:'#EFEFEF',
+    subcategory:'#D1D1D6',
+    mixshade:"#313131D1"
     }

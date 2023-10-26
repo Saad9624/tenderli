@@ -3,18 +3,19 @@ import {colors, fonts} from '../../utils';
 
 export default StyleSheet.create({
   tabView: {
+    flex:1,
     height:48,
-    width:150,
+    width:140,
     borderColor:colors.blue,
     borderRadius:22,
-    borderWidth:1,
     flexDirection:'row',
     justifyContent:'center',
     alignItems:'center',
-    margin:8,
+    margin:12,
+  marginBottom:20,
+  borderWidth:1
 
 
-    
   },
   tabtext: {
     fontFamily: fonts.medium,

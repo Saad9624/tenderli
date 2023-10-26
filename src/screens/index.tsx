@@ -5,4 +5,9 @@ export {default as ForgotPassword} from './auth/forgotPassword';
 export {default as Verify} from './auth/verify';
 export {default as ResetPassword} from './auth/resetPassword';
 export {default as HomePage} from './homepageSection/homePage';
-
+export {default as Jobs} from './homepageSection/jobs';
+export {default as Maps} from './homepageSection/maps';
+export {default as JobsRequest} from './jobSubCategories/jobsRequest';
+export {default as SubCategories} from './jobSubCategories/subCategories';
+export {default as JobsInformation} from './jobPostingRequest/jobInformation';
+export {default as JobLocation} from './jobPostingRequest/jobLocation';

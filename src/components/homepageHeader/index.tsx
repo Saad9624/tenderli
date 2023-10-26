@@ -10,6 +10,8 @@ const HomePageHeader = ({mainText, subText, image}) => {
         <View style={{flexDirection:'column'}}>
           <Text style={styles.maintext}>{mainText}</Text>
           <Text style={styles.subtext}>{subText}</Text>
+        
+
         </View>
 
         <Image style={styles.searchimage} source={image}></Image>
