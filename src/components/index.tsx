@@ -9,4 +9,7 @@ export{default as JobCategories}from'./jobCategories';
 export{default as HiringItem}from'./hiringItem';
 export{default as HiringTab}from'./hiringTab';
 export{default as ActiveJobTab}from'./activeJobtab';
+export{default as BreadCrumb}from'./breadCrumb';
+export{default as ReviewDetail}from'./reviewDetail';
+
 

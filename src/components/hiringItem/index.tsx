@@ -10,7 +10,7 @@ const HiringItem = ({image, main, sub, location, date}) => {
       <Text style={styles.hiringText}>{main}</Text>
       <View style={styles.row}>
         <Text style={styles.detail}>{sub}</Text>
-        <Image style={styles.language} source={images.languages}></Image>
+        <Image style={styles.language} source={images.languages}/>
         <Text style={styles.translation}> See Translation</Text>
       </View>
       <View style={styles.row}>

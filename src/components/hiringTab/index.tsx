@@ -6,7 +6,7 @@ import {images} from '../../utils';
 const HiringTab = ({text}) => {
   return (
     <View style={styles.hiringView}>
-      <Image style={styles.logo} source={images.tLogo}></Image>
+      <Image style={styles.logo} source={images.tLogo}/>
       <View style={{flexDirection:'column'}}>
       <Text style={styles.hiringText}>{text}</Text>
       <Text style={styles.description}>

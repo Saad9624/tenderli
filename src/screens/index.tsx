@@ -11,3 +11,4 @@ export {default as JobsRequest} from './jobSubCategories/jobsRequest';
 export {default as SubCategories} from './jobSubCategories/subCategories';
 export {default as JobsInformation} from './jobPostingRequest/jobInformation';
 export {default as JobLocation} from './jobPostingRequest/jobLocation';
+export {default as Reviews} from './jobPostingRequest/reviews';

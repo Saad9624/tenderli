@@ -12,7 +12,7 @@ const Button = ({text, imagein, backgroundColor, borderColor, textColor}) => {
           borderColor: borderColor,
         },
       ]}>
-      <Image style={styles.imageView} source={imagein}></Image>
+      <Image style={styles.imageView} source={imagein}/>
       <Text
         style={[
           styles.text,

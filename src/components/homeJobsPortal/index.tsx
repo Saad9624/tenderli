@@ -27,7 +27,7 @@ const renderitem = ({item,textColor, tintcolor,}) => {
   return (
 <View style={styles.jobsView}>
     <Image style={[styles.jobsimage,{tintColor:tintcolor}]}
-    source={item.image}></Image>
+    source={item.image}/>
     <Text style={[styles.text,{color:textColor}]}>{item.jobs}</Text>
 </View>
     );
