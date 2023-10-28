@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import {colors} from '../../../utils';
 
 export default StyleSheet.create({
   pageView: {

@@ -56,7 +56,6 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     width: 300,
     paddingVertical: 10,
-  
   },
   followingtab: {
     height: 28,

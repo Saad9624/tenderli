@@ -69,10 +69,10 @@ export default StyleSheet.create({
     fontFamily: fonts.light,
     fontSize: 9,
     color: colors.black,
-    paddingRight:10
+    paddingRight: 10,
   },
   review: {
-margin:8,
+    margin: 8,
   },
   column: {
     flexDirection: 'column',

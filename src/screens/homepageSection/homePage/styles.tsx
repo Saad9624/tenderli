@@ -6,9 +6,9 @@ export default StyleSheet.create({
     backgroundColor: colors.white,
     flex: 1,
   },
-  tabView:{
-    flexDirection:'row',
-    alignSelf:'center',
-    paddingTop:10
-  }
-})
+  tabView: {
+    flexDirection: 'row',
+    alignSelf: 'center',
+    paddingTop: 10,
+  },
+});

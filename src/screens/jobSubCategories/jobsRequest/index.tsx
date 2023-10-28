@@ -5,8 +5,8 @@ import {images} from '../../../utils';
 import {
   HomePageHeader,
   JobCategories,
-HiringItem,
-JobRequest
+  HiringItem,
+  JobRequest,
 } from '../../../components';
 
 const JobsRequest = () => {
@@ -18,7 +18,7 @@ const JobsRequest = () => {
           subText="People.Company.Event"
           image={images.Frame}
         />
-                <JobCategories />
+        <JobCategories />
 
         <JobRequest mainText="Job Requests" subText="07 Sub-Categories" />
         <HiringItem
@@ -29,7 +29,7 @@ const JobsRequest = () => {
           date="18-23 Dec"
           image={images.marriot}
         />
-        </ScrollView>
+      </ScrollView>
     </SafeAreaView>
   );
 };

@@ -6,10 +6,10 @@ export default StyleSheet.create({
     backgroundColor: colors.white,
     flex: 1,
   },
-  mapView:{
-    height:700,
-    width:"100%",
-    resizeMode:'contain',
-    alignSelf:'center',
-  }
-})
+  mapView: {
+    height: 700,
+    width: '100%',
+    resizeMode: 'contain',
+    alignSelf: 'center',
+  },
+});
