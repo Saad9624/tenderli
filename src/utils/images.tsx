@@ -38,5 +38,7 @@ WWarren:require('../assets/images/WWarren.png'),
 RR:require('../assets/images/RR.png'),
 Jbell:require('../assets/images/Jbell.png'),
 emma:require('../assets/images/emma.png'),
-
+comunityimage:require('../assets/images/comunityimage.png'),
+close:require('../assets/images/Close.png'),
+arrowright:require('../assets/images/rightarrow.png')
 };

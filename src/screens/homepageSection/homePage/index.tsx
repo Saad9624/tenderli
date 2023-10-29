@@ -2,15 +2,28 @@ import React from 'react';
 import styles from './styles';
 import {SafeAreaView, ScrollView, View} from 'react-native';
 import {colors, images} from '../../../utils';
-import HomePageHeader from '../../../components/homepageHeader';
 import Tab from '../../../components/tab';
 import PostItem from '../../../components/postItem';
-
+import SearchBar from '../../../components/searchBar';
+import {data} from './constant';
+import {FlatList} from 'react-native';
 const HomePage = () => {
+  const renderItem = ({item}) => {
+    return (
+      <PostItem
+        username={item.username}
+        designation={item.designation}
+        companyname={item.companyname}
+        description={item.description}
+        image={item.image}
+        connect={item.text}
+      />
+    );
+  };
   return (
     <SafeAreaView style={styles.pageView}>
       <ScrollView>
-        <HomePageHeader
+        <SearchBar
           mainText="Search"
           subText="People.Company.Event"
           image={images.Frame}
@@ -31,10 +44,10 @@ const HomePage = () => {
             borderColor={colors.blue}
             textcolor={colors.blue}
           />
-       
         </View>
+        <FlatList data={data} renderItem={renderItem} />
 
-        <PostItem
+        {/* <PostItem
           username="Saad Khaliq"
           designation="Project Resource Manager |"
           companyname="CEE Solutions"
@@ -46,7 +59,7 @@ const HomePage = () => {
           companyname="Cargo Line Technologies"
           description=" We've got something special in store for you!
          Join our super cool Slack community ."
-        />
+        /> */}
       </ScrollView>
     </SafeAreaView>
   );

@@ -15,5 +15,6 @@ export default {
     gray3:"#828282",
     category:'#EFEFEF',
     subcategory:'#D1D1D6',
-    mixshade:"#313131D1"
+    mixshade:"#313131D1",
+    box:"#ECECEC"
     }

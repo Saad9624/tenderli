@@ -9,10 +9,12 @@ import {FlatList} from 'react-native';
 const renderItem = ({item}) => {
   return (
     <ReviewDetail
-      name={item.name}
-      date="April 2023"
-      subdetails="bu"
-      image={images.RR}
+      username={item.username}
+      userimage={item.userimage}
+      date={item.date}
+      details={item.subdetails}
+      image={item.image}
+      translate={item.translate}
     />
   );
 };

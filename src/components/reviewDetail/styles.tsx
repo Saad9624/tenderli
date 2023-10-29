@@ -4,7 +4,8 @@ import {colors, fonts} from '../../utils';
 export default StyleSheet.create({
     row:{
         flexDirection:'row',
-        paddingHorizontal:20
+        paddingHorizontal:20,
+    marginTop:15
     },
     imageView:{
         height:36,
@@ -21,14 +22,16 @@ export default StyleSheet.create({
         fontFamily:fonts.light,
         fontSize:11,
         color:colors.gray3,
-        paddingLeft:10
+        paddingLeft:10,
+        lineHeight:24
     },
     detail:{
         fontFamily:fonts.light,
         fontSize:14,
         color:colors.lightgrey,
 paddingHorizontal:20,
-paddingVertical:10
+paddingVertical:10,
+lineHeight:24
     },
     languageimage:{
         height:20,
@@ -36,7 +39,7 @@ paddingVertical:10
         resizeMode:'contain'
     },
     translation:{
-        fontFamily:fonts.light,
+        fontFamily:fonts.medium,
         fontSize:12,
         color:colors.gray,
         paddingLeft:5,

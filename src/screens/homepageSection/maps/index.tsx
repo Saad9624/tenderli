@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './styles';
-import {SafeAreaView, ImageBackground, ScrollView} from 'react-native';
+import {SafeAreaView, ScrollView} from 'react-native';
 import {images} from '../../../utils';
 import {
   HomePageHeader,
@@ -8,6 +8,7 @@ import {
   HiringTab,
   ActiveJobTab,
 } from '../../../components';
+import MapView from 'react-native-maps';
 
 const Maps = () => {
   return (
@@ -19,11 +20,20 @@ const Maps = () => {
           image={images.Frame}
         />
         <HomeJobsPortal />
-        <ImageBackground style={styles.mapView} source={images.bgMap}>
+        <MapView
+  initialRegion={{
+    latitude: 37.78825,
+    longitude: -122.4324,
+    latitudeDelta: 0.0922,
+    longitudeDelta: 0.0421,
+  }}
+/>
+        {/* <ImageBackground style={styles.mapView} source={images.bgMap}>
           <HiringTab text="We’re hiring Accountant" />
-        </ImageBackground>
-        <ActiveJobTab />
+        </ImageBackground> */}
+       
       </ScrollView>
+      <ActiveJobTab />
     </SafeAreaView>
   );
 };

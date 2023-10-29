@@ -17,10 +17,15 @@ import {
   JobsInformation,
   Reviews,
   QuestionAsking,
+  TenderSecure,
+  ConfirmNumber,
+  OfferSent,
+  MakingOffer,
+  EnteringNumber
 } from './src/screens';
 
 const App = () => {
-  return <QuestionAsking />;
+  return <OfferSent/>;
 };
 
 export default App;

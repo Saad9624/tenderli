@@ -33,7 +33,7 @@ const renderItem = ({item}) => {
   );
 };
 
-const PostItem = ({username, designation, companyname, description}) => {
+const PostItem = ({username, designation, companyname, description,image,connect}) => {
   return (
     <SafeAreaView>
       <View style={styles.userView}>  
@@ -54,14 +54,14 @@ const PostItem = ({username, designation, companyname, description}) => {
           </View>
         </View>
         <Image style={styles.conectimage} source={images.ProfileAdd}></Image>
-        <Text style={styles.conecttext}>Connect</Text>
+        <Text style={styles.conecttext}>{connect}</Text>
       </View>
       <Text style={styles.description}>{description}</Text>
       <View style={styles.languageview}>
         <Image style={styles.language} source={images.languages}></Image>
         <Text style={styles.languagetext}>See Translation</Text>
       </View>
-      <Image style={styles.workplaceimage} source={images.workplace}></Image>
+      <Image style={styles.workplaceimage} source={image}></Image>
       <View style={styles.likeview}>
         <Text style={styles.liketext}>31 Liked</Text>
         <View style={styles.row}>

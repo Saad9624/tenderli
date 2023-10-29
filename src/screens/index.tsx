@@ -13,4 +13,10 @@ export {default as JobsInformation} from './jobPostingRequest/jobInformation';
 export {default as JobLocation} from './jobPostingRequest/jobLocation';
 export {default as Reviews} from './jobPostingRequest/reviews';
 export {default as QuestionAsking} from './jobPostingRequest/questionAsking';
+export {default as TenderSecure} from './jobPostingDocuments/tenderSecure';
+export {default as MakingOffer} from './jobPostingDocuments/makingOffer';
+export {default as EnteringNumber} from './jobPostingDocuments/enteringNumber';
+export {default as ConfirmNumber} from './jobPostingDocuments/confirmNumber';
+export {default as OfferSent} from './jobPostingDocuments/offerSent';
+
 

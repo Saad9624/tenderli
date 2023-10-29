@@ -3,7 +3,7 @@ import {View, Text, Image} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 
-const HomePageHeader = ({mainText, subText, image}) => {
+const SearchBar = ({mainText, subText, image}) => {
   return (
     <View style={styles.searchView}>
       <View style={styles.searchBar}>
@@ -21,4 +21,4 @@ const HomePageHeader = ({mainText, subText, image}) => {
   );
 };
 
-export default HomePageHeader;
+export default SearchBar;

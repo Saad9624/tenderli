@@ -3,7 +3,7 @@ import styles from './styles';
 import {SafeAreaView, ScrollView} from 'react-native';
 import {images} from '../../../utils';
 import {
-  HomePageHeader,
+  SearchBar,
   JobCategories,
   HiringItem,
   JobRequest,
@@ -13,7 +13,7 @@ const JobsRequest = () => {
   return (
     <SafeAreaView style={styles.pageView}>
       <ScrollView>
-        <HomePageHeader
+        <SearchBar
           mainText="Search"
           subText="People.Company.Event"
           image={images.Frame}
@@ -22,8 +22,8 @@ const JobsRequest = () => {
 
         <JobRequest mainText="Job Requests" subText="07 Sub-Categories" />
         <HiringItem
-          main="Looking for a Graphic Designer"
-          sub="Lorem Ipsum is simply dummy text of the printing and
+          jobtitle="Looking for a Graphic Designer"
+          detail="Lorem Ipsum is simply dummy text of the printing and
         typesetting industry."
           location="Islamabad, Pakistan"
           date="18-23 Dec"

@@ -1,0 +1,63 @@
+import React from 'react';
+import styles from './styles';
+import {SafeAreaView, View, Text, ScrollView} from 'react-native';
+import {images} from '../../../utils';
+import {DocumentHeader} from '../../../components';
+import BreadCrum from '../../../components/breadCrumb';
+
+const MakingOffer = () => {
+  return (
+    <SafeAreaView style={styles.pageView}>
+      <DocumentHeader heading="Make an offer" image={images.close} />
+<ScrollView>  
+     <View style={styles.row}>
+        <View style={styles.box}></View>
+        <View style={styles.column}>
+          <Text style={styles.offer}>Offer Title</Text>
+          <Text style={styles.jobtitle}>
+            Looking for an Engineer- Senior Level
+          </Text>
+          <View style={styles.dateView}>
+            <Text style={styles.deadline}>Deadline:</Text>
+            <Text style={styles.offer}>01 - 05 Sep</Text>
+          </View>
+        </View>
+      </View>
+      <BreadCrum heading="Bidding " />
+      <Text style={styles.submit}>Submit Deadline</Text>
+      <Text style={styles.date}>01 - 05 Sep</Text>
+      <View style={styles.bidview}>
+        <Text style={styles.bid}>Write your Bid Price</Text>
+        <View style={styles.dollarview}>
+          <Text style={styles.dollar}>$ 8.00</Text>
+        </View>
+      </View>
+      <BreadCrum heading="Tender Secure " />
+      <View style={styles.secureview}>
+        <View style={styles.rowview}>
+          <Text style={styles.service}>
+            Get information about the Tender Secure service fee.
+          </Text>
+          <Text style={styles.fees}>Service fee</Text>
+        </View>
+        <Text style={styles.byclick}>
+          By clicking the Confirm button, you accept your platform's bidding
+          policy
+        </Text>
+      </View>
+      <View style={styles.bidview}>
+        <View>
+          <Text style={styles.submit}>Submit Deadline</Text>
+          <Text style={styles.date}>01 - 05 Sep</Text>
+        </View>
+        <View style={styles.offerButton}>
+          <Text style={styles.offertext}>Make an offer</Text>
+        </View>
+      </View>
+      </ScrollView>
+ 
+    </SafeAreaView>
+  );
+};
+
+export default MakingOffer;

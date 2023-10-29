@@ -7,5 +7,12 @@ export const data=[
         location:"Islamabad, Pakistan",
         date:"18-23 Dec",
         image:images.graphicCard,
-    }
+    },
+    {
+        main:"Hiring a Digital Marketing Specialist",
+        sub:"Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+        location:"Lahore, Pakistan",
+        date:"01- 05 Sep",
+        image:images.digimarket,
+    },
 ]
