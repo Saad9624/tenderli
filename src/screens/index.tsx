@@ -18,5 +18,9 @@ export {default as MakingOffer} from './jobPostingDocuments/makingOffer';
 export {default as EnteringNumber} from './jobPostingDocuments/enteringNumber';
 export {default as ConfirmNumber} from './jobPostingDocuments/confirmNumber';
 export {default as OfferSent} from './jobPostingDocuments/offerSent';
+export {default as Post} from './postSection/post';
+export {default as PostDetails} from './postSection/postDetails';
+export {default as PostPhotos} from './postSection/postPhoto';
+export {default as AddContacts} from './postSection/addContacts';
 
 

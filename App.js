@@ -21,11 +21,15 @@ import {
   ConfirmNumber,
   OfferSent,
   MakingOffer,
-  EnteringNumber
+  EnteringNumber,
+  Post,
+PostPhotos,
+PostDetails,
+AddContacts
 } from './src/screens';
 
 const App = () => {
-  return <OfferSent/>;
+  return < AddContacts/>;
 };
 
 export default App;

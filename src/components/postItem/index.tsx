@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, Image, SafeAreaView, ScrollView} from 'react-native';
+import {View, Text, Image, SafeAreaView,} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 import {FlatList} from 'react-native';

@@ -12,5 +12,8 @@ export{default as ActiveJobTab}from'./activeJobtab';
 export{default as BreadCrumb}from'./breadCrumb';
 export{default as ReviewDetail}from'./reviewDetail';
 export{default as DocumentHeader}from'./documentsHeader';
+export{default as PostHeader}from'./postHeader';
+export{default as PostComponents}from'./postComponents';
+
 
 
