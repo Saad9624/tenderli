@@ -14,6 +14,7 @@ export{default as ReviewDetail}from'./reviewDetail';
 export{default as DocumentHeader}from'./documentsHeader';
 export{default as PostHeader}from'./postHeader';
 export{default as PostComponents}from'./postComponents';
+export{default as NoticeItem}from'./noticeItem';
 
 
 

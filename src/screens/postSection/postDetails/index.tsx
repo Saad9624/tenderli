@@ -35,13 +35,34 @@ const PostDetails = () => {
           image={images.mapPin}
         />
         <Text style={styles.locationtext}>use current location</Text>
-      
-        <Input
-          tabHeader="Description *"
-          placeHolder="I’m looking for recomme3dations for professionals who
- can help me with a few projects."
-        />
+        <View style={styles.row}>
+          <View>
+            <Text style={styles.country}>Country</Text>
+            <View style={styles.tabview}>
+              <Text style={styles.texttab}>Select</Text>
+              <Image style={styles.arrowimage} source={images.action} />
+            </View>
+          </View>
+          <View>
+            <Text style={styles.country}>Country</Text>
+            <View style={styles.tabview}>
+              <Text style={styles.texttab}>Select</Text>
+              <Image style={styles.arrowimage} source={images.action} />
+            </View>
+          </View>
+        </View>
 
+        <Text style={styles.description}>Description *</Text>
+        <View style={styles.descriptionbox}>
+          <Text style={styles.details}>
+            I’m looking for recomme3dations for professionals who can help me
+            with a few projects.
+          </Text>
+        </View>
+        <View style={styles.rowview}>
+          <Text style={styles.botomtext}>25 character minimum</Text>
+          <Text style={styles.botomtext}>0/750</Text>
+        </View>
         <Input
           tabHeader="File types you can add"
           placeHolder="pdf, word,excel, power point, dwg, kml, kmz"

@@ -25,11 +25,13 @@ import {
   Post,
 PostPhotos,
 PostDetails,
-AddContacts
+AddContacts,
+Notice,
+Announcment
 } from './src/screens';
 
 const App = () => {
-  return < AddContacts/>;
+  return < Announcment/>;
 };
 
 export default App;

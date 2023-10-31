@@ -22,5 +22,7 @@ export {default as Post} from './postSection/post';
 export {default as PostDetails} from './postSection/postDetails';
 export {default as PostPhotos} from './postSection/postPhoto';
 export {default as AddContacts} from './postSection/addContacts';
+export {default as Notice} from './noticeAnnouncmentSec/notice';
+export {default as Announcment} from './noticeAnnouncmentSec/announcment';
 
 

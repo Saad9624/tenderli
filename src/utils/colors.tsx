@@ -17,5 +17,6 @@ export default {
     subcategory:'#D1D1D6',
     mixshade:"#313131D1",
     box:"#ECECEC",
-    border:'#D9D9D9'
+    border:'#D9D9D9',
+    greyShade:'#5B5B5B'
     }
