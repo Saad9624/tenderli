@@ -1,28 +1,35 @@
 import {Text, Image, TextInput, View} from 'react-native';
 import React from 'react';
 import styles from './styles';
-import { colors } from '../../utils';
 
-const Input = ({placeHolder, tabHeader, image}) => {
+const Input = ({
+  placeHolder,
+  tabHeader,
+  image,
+  helpcircle,
+  textin,
+  notregister,
+}) => {
   return (
     <View>
-      <Text
-        style={[
-          styles.tabHeader,
-          {
-            color:colors.lightBlack,
-          },
-        ]}>
-        {tabHeader}
-      </Text>
-      <View style={styles.container}>
-        <TextInput
-          placeholderTextColor={''}
-          placeholder={placeHolder}
-          style={styles.input}
-        />
+      <View style={styles.headerview}>
+        <Text style={styles.tabHeader}>{tabHeader}</Text>
+        {notregister && <Text style={styles.input}>{notregister}</Text>}
 
-        {image && <Image style={styles.imageView} source={image}></Image>}
+        {helpcircle ? (
+          <Image style={styles.imageView} source={helpcircle} />
+        ) : (
+          <Image style={styles.imageView} />
+        )}
+      </View>
+      <View style={styles.container}>
+        <TextInput placeholder={placeHolder} style={styles.input} />
+
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          {textin && <Text style={styles.textin}>{textin}</Text>}
+
+          {image && <Image style={styles.imageView} source={image}></Image>}
+        </View>
       </View>
     </View>
   );

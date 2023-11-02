@@ -65,5 +65,15 @@ jennyW:require('../assets/images/jennyW.png'),
 ralph:require('../assets/images/ralph.png'),
 userFloyd:require('../assets/images/userFloyd.png'),
 Document:require('../assets/images/Document.png'),
-
-};
+bell:require('../assets/images/bellNotification.png'),
+chevronRight:require('../assets/images/chevronRight.png'),
+backarrow:require('../assets/images/leftarrow.png'),
+checksquare:require('../assets/images/checksquare.png'),
+layout:require('../assets/images/layout.png'),
+tenderly:require('../assets/images/tenderly.png'),
+edit:require('../assets/images/edit.png'),
+pencil:require('../assets/images/pencil.png'),
+mapimage:require('../assets/images/mapimage.png'),
+upload:require('../assets/images/upload.png'),
+plus:require('../assets/images/plus.png'),
+}

@@ -23,15 +23,32 @@ import {
   MakingOffer,
   EnteringNumber,
   Post,
-PostPhotos,
-PostDetails,
-AddContacts,
-Notice,
-Announcment
+  PostPhotos,
+  PostDetails,
+  AddContacts,
+  Notice,
+  Announcment,
+  MainProfile,
+  CreatCompanyPage,
+  ProvidingStartScreen,
+  ProvidingExperience,
+  ConsultancyPrice,
+  Availability,
+  LocationMap,
+  UploadImage,
+  AddingPhoneNumber,
+  EnteringCode,
+  Published,
+  BecomeMember,
+  MyProfile,
+  EditProfileInfo,
+  NotificationSettings,
+  Level
+
 } from './src/screens';
 
 const App = () => {
-  return < Announcment/>;
+  return < BecomeMember />;
 };
 
 export default App;

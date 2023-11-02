@@ -13,25 +13,37 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal:15
   },
   input: {
-    color: colors.gray,
-    fontSize: 13,
+    color: colors.gray3,
+    fontSize: 12,
     fontFamily: fonts.regular,
   },
   tabHeader: {
     fontSize: 14,
     color: colors.lightBlack,
     fontFamily: fonts.semiBold,
-    paddingHorizontal:20,
-    paddingBottom:10,
-    paddingTop:15
   },
 
   imageView: {
     height: 18,
     width: 18,
     resizeMode: 'contain',
+  },
+  textin: {
+    fontSize: 12,
+    color: colors.blue,
+    fontFamily: fonts.semiBold,
+    textDecorationLine: 'underline',
+    paddingRight: 5,
+  },
+  headerview: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingBottom: 10,
+    paddingTop: 15,
+    width: '100%',
   },
 });

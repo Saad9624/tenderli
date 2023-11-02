@@ -15,6 +15,11 @@ export{default as DocumentHeader}from'./documentsHeader';
 export{default as PostHeader}from'./postHeader';
 export{default as PostComponents}from'./postComponents';
 export{default as NoticeItem}from'./noticeItem';
+export{default as ProfileHeader}from'./profilHeader';
+export{default as DescriptionBox}from'./descriptionbox';
+export{default as UserProfilTab}from'./userprofilTab';
+
+
 
 
 

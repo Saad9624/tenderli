@@ -9,7 +9,8 @@ import {
   View,
 } from 'react-native';
 import {colors, images} from '../../../utils';
-import {Input, PostHeader} from '../../../components';
+import {DescriptionBox, Input, PostHeader} from '../../../components';
+import TabHeader from '../../../components/tabheader';
 
 const PostDetails = () => {
   return (
@@ -36,29 +37,22 @@ const PostDetails = () => {
         />
         <Text style={styles.locationtext}>use current location</Text>
         <View style={styles.row}>
-          <View>
-            <Text style={styles.country}>Country</Text>
-            <View style={styles.tabview}>
-              <Text style={styles.texttab}>Select</Text>
-              <Image style={styles.arrowimage} source={images.action} />
-            </View>
-          </View>
-          <View>
-            <Text style={styles.country}>Country</Text>
-            <View style={styles.tabview}>
-              <Text style={styles.texttab}>Select</Text>
-              <Image style={styles.arrowimage} source={images.action} />
-            </View>
-          </View>
+          <TabHeader
+            tabHeader="Country"
+            placeHolder="Select"
+            image={images.action}
+          />
+          <TabHeader
+            tabHeader="City"
+            placeHolder="Select"
+            image={images.action}
+          />
         </View>
-
-        <Text style={styles.description}>Description *</Text>
-        <View style={styles.descriptionbox}>
-          <Text style={styles.details}>
-            I’m looking for recomme3dations for professionals who can help me
-            with a few projects.
-          </Text>
-        </View>
+        <DescriptionBox
+          tabHeader="Description *"
+          placeHolder="I’m looking for recomme3dations for professionals who
+        can help me with a few projects."
+        />
         <View style={styles.rowview}>
           <Text style={styles.botomtext}>25 character minimum</Text>
           <Text style={styles.botomtext}>0/750</Text>

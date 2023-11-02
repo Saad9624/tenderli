@@ -70,35 +70,7 @@ export default StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
   },
-  country: {
-    fontFamily: fonts.bold,
-    fontSize: 12,
-    color: colors.black,
-    paddingBottom: 10,
-    paddingLeft: 10,
-  },
-  tabview: {
-    height: 38,
-    width: 160,
-    borderWidth: 1,
-    borderColor: colors.category,
-    borderRadius: 4,
-    justifyContent: 'space-between',
-    paddingHorizontal: 15,
-    alignItems: 'center',
-    flexDirection: 'row',
-    margin: 5,
-  },
-  arrowimage: {
-    height: 16,
-    width: 16,
-    resizeMode: 'contain',
-  },
-  texttab: {
-    fontFamily: fonts.bold,
-    fontSize: 12,
-    color: colors.gray3,
-  },
+ 
   descriptionbox: {
     height: 100,
     width: '90%',

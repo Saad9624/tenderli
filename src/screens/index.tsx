@@ -24,5 +24,21 @@ export {default as PostPhotos} from './postSection/postPhoto';
 export {default as AddContacts} from './postSection/addContacts';
 export {default as Notice} from './noticeAnnouncmentSec/notice';
 export {default as Announcment} from './noticeAnnouncmentSec/announcment';
-
+export {default as MainProfile} from './userProfile/mainProfile';
+export {default as CreatCompanyPage} from './userProfile/creatCompanyPage';
+export {default as ProvidingExperience} from './userProfile/providingExperience';
+export {default as ProvidingStartScreen} from './userProfile/providingStartScreen';
+export {default as ConsultancyPrice} from './userProfile/consultancyPrice';
+export {default as Published} from './userProfile/published';
+export {default as Availability} from './userProfile/availability';
+export {default as EnteringCode} from './userProfile/enteringCode';
+export {default as AddingPhoneNumber} from './userProfile/addingPhoneNumber';
+export {default as UploadImage} from './userProfile/uploadImage';
+export {default as LocationMap} from './userProfile/locationMap';
+export {default as SelectTime} from './userProfile/selectTime';
+export {default as BecomeMember} from './userProfile/becomeMember';
+export {default as MyProfile} from './userProfile/myProfile';
+export {default as EditProfileInfo} from './userProfile/editProfileInfo';
+export {default as NotificationSettings} from './userProfile/notificationSettings';
+export {default as Level} from './userProfile/level';
 

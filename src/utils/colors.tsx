@@ -18,5 +18,6 @@ export default {
     mixshade:"#313131D1",
     box:"#ECECEC",
     border:'#D9D9D9',
-    greyShade:'#5B5B5B'
+    greyShade:'#5B5B5B',
+    blackback:'#1E1D1D'
     }

@@ -1,0 +1,53 @@
+import {StyleSheet} from 'react-native';
+import {colors, fonts} from '../../../utils';
+
+export default StyleSheet.create({
+  pageView: {
+    backgroundColor: colors.white,
+    flex: 1,
+  },
+  details: {
+    fontFamily: fonts.semiBold,
+    fontSize: 12,
+    color: colors.gray3,
+    lineHeight: 20,
+    paddingHorizontal: 20,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+  },
+  time: {
+    fontFamily: fonts.semiBold,
+    fontSize: 14,
+    color: colors.gray3,
+  },
+  timetab: {
+    height: 52,
+    width: 158,
+    borderColor: colors.category,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: 60,
+    marginTop: 20,
+  },
+
+  edit: {
+    fontFamily: fonts.semiBold,
+    fontSize: 14,
+    color: colors.blue,
+    paddingLeft: 5,
+  },
+  rowview: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  editimage: {
+    height: 18,
+    width: 18,
+    resizeMode: 'contain',
+  },
+});
