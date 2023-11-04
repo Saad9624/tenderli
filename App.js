@@ -43,12 +43,11 @@ import {
   MyProfile,
   EditProfileInfo,
   NotificationSettings,
-  Level
-
+  Level,
 } from './src/screens';
 
 const App = () => {
-  return <Level/>;
+  return <Level />;
 };
 
 export default App;

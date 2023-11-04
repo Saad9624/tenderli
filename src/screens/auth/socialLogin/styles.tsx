@@ -9,7 +9,7 @@ export default StyleSheet.create({
     termsView:{
    flexDirection:'row',
    paddingHorizontal:20,
-   paddingVertical:20
+   paddingVertical:20,
 
     },
     agreetext:{
