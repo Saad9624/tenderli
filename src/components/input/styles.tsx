@@ -46,4 +46,10 @@ export default StyleSheet.create({
     paddingTop: 15,
     width: '100%',
   },
+  change: {
+    fontSize: 12,
+    color: colors.black,
+    fontFamily: fonts.semiBold,
+    textDecorationLine: 'underline',
+  },
 });

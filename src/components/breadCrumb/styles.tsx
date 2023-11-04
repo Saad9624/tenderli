@@ -2,14 +2,30 @@ import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
 
 export default StyleSheet.create({
-    headingText:{
-        fontFamily:fonts.bold,
-        fontSize:18,
-        color:colors.black
-    },
-    headingView:{
-        paddingHorizontal:20,
-        paddingVertical:10
-    }
-
-})
+  headingText: {
+    fontFamily: fonts.bold,
+    fontSize: 18,
+    color: colors.black,
+  },
+  headingView: {
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+  },
+  imageview: {
+    height: 19,
+    width: 19,
+    resizeMode: 'contain',
+  },
+  add: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    resizeMode: 'contain',
+    paddingLeft: 5,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+});

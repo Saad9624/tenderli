@@ -9,6 +9,7 @@ const Input = ({
   helpcircle,
   textin,
   notregister,
+  changeremove,
 }) => {
   return (
     <View>
@@ -29,6 +30,7 @@ const Input = ({
           {textin && <Text style={styles.textin}>{textin}</Text>}
 
           {image && <Image style={styles.imageView} source={image}></Image>}
+          {changeremove && <Text style={styles.change}>{changeremove}</Text>}
         </View>
       </View>
     </View>

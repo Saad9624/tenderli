@@ -19,5 +19,7 @@ export default {
     box:"#ECECEC",
     border:'#D9D9D9',
     greyShade:'#5B5B5B',
-    blackback:'#1E1D1D'
+    blackback:'#1E1D1D',
+    premierGray:'#8F969E',
+    red:'#FF002E'
     }

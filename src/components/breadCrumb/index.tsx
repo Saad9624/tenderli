@@ -1,14 +1,20 @@
 import React from 'react';
-import {View, Text, } from 'react-native';
+import {View, Text, Image} from 'react-native';
 import styles from './styles';
+import {images} from '../../utils';
 
-const BreadCrum = ({heading}) => {
+const BreadCrum = ({heading, addmore}) => {
   return (
     <View style={styles.headingView}>
-        <Text style={styles.headingText}>{heading}</Text>
+      <Text style={styles.headingText}>{heading}</Text>
+      {addmore && (
+        <View style={styles.row}>
+          <Image style={styles.imageview} source={images.pluscircle} />
+          <Text style={styles.add}>Add more</Text>
+        </View>
+      )}
     </View>
-
-    );
+  );
 };
 
 export default BreadCrum;

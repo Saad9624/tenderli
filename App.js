@@ -48,7 +48,7 @@ import {
 } from './src/screens';
 
 const App = () => {
-  return < BecomeMember />;
+  return <Level/>;
 };
 
 export default App;
