@@ -4,10 +4,9 @@ import {colors, fonts} from '../../utils';
 export default StyleSheet.create({
   tabView: {
     flex: 1,
-    height: 48,
     width: 140,
     borderColor: colors.blue,
-    borderRadius: 22,
+    borderRadius: 28,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -16,10 +15,11 @@ export default StyleSheet.create({
     borderWidth: 1,
   },
   tabtext: {
-    fontFamily: fonts.medium,
-    fontSize: 14,
+    fontFamily: fonts.bold,
+    fontSize: 13,
     color: colors.blue,
-    margin: 8,
+    marginStart: 15,
+    paddingVertical: 13,
   },
   tabImage: {
     height: 18,

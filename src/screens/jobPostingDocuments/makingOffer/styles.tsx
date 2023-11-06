@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../../utils';
+import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   pageView: {
@@ -29,7 +30,7 @@ export default StyleSheet.create({
     color: colors.lightgrey,
   },
   jobtitle: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semiBold,
     fontSize: 15,
     color: colors.black,
   },
@@ -49,7 +50,7 @@ export default StyleSheet.create({
     fontSize: 13,
     color: colors.black,
     paddingHorizontal: 20,
-    paddingVertical: 20,
+    paddingVertical: 10,
   },
   date: {
     fontFamily: fonts.medium,
@@ -59,17 +60,27 @@ export default StyleSheet.create({
   },
   bidview: {
     flexDirection: 'row',
-    paddingVertical:20,
+    paddingVertical: 20,
     justifyContent: 'space-between',
     paddingHorizontal: 20,
     borderBottomWidth: 2,
     borderBottomColor: colors.jobrequest,
-    
+  },
+  bottomView: {
+    flexDirection: 'row',
+    paddingVertical: 20,
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    borderTopWidth: 2,
+    borderTopColor: colors.jobrequest,
+    position: 'absolute',
+    bottom: 15,
+    width: '100%',
   },
   dollarview: {
     height: 50,
     width: 130,
-    borderColor: colors.jobrequest,
+    borderColor: '#DCDCDC',
     borderWidth: 1,
     borderRadius: 8,
     paddingHorizontal: 10,
@@ -87,54 +98,54 @@ export default StyleSheet.create({
     fontSize: 14,
     color: colors.lightBlack,
   },
-  service:{
+  service: {
     fontFamily: fonts.medium,
     fontSize: 13,
     color: colors.gray1,
-    width:'70%',
-    height:70
-
+    width: '70%',
   },
-  fees:{
-    fontFamily: fonts.medium,
-    fontSize: 12,
+  fees: {
+    fontFamily: fonts.bold,
+    fontSize: fontSize.mini,
     color: colors.blue,
-    height:70
+    textDecorationLine: 'underline',
   },
-  secureview:{
-    paddingHorizontal:20,
+  secureview: {
+    paddingHorizontal: 20,
     borderBottomWidth: 2,
     borderBottomColor: colors.jobrequest,
   },
 
-
-
-  byclick:{
-    fontFamily: fonts.medium,
+  byclick: {
+    fontFamily: fonts.regular,
     fontSize: 13,
     color: colors.gray,
+    marginVertical: 20,
+  },
+  confirmBtn: {
+    fontFamily: fonts.semiBold,
+    fontSize: 13,
+    color: colors.blue,
     marginBottom: 20,
-
+    textDecorationLine: 'underline',
   },
-  rowview:{
-    flexDirection:'row',
-    width:'100%',
-    justifyContent:'space-between',
-    alignItems:'center',
-    
-
+  rowview: {
+    flexDirection: 'row',
+    width: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
-  offerButton:{
-    height:50,
-    width:160,
-    backgroundColor:colors.blue,
-    borderRadius:8,
-    justifyContent:'center',
-    alignItems:'center',
+  offerButton: {
+    height: 50,
+    width: 160,
+    backgroundColor: colors.blue,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  offertext:{
+  offertext: {
     fontFamily: fonts.semiBold,
     fontSize: 14,
     color: colors.white,
-  }
+  },
 });

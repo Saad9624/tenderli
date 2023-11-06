@@ -7,9 +7,9 @@ export default StyleSheet.create({
     flex: 1,
   },
   enter: {
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.regular,
     fontSize: 13,
-    color: colors.gray1,
+    color: '#4F4F4F',
     paddingHorizontal: 20,
     paddingVertical: 20,
   },
@@ -20,12 +20,14 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderRadius: 8,
     margin: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   sendagain: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semiBold,
     fontSize: 13,
     color: colors.gray,
-    fontWeight: '700',
+    textDecorationLine: 'underline',
   },
   didntsend: {
     fontFamily: fonts.medium,

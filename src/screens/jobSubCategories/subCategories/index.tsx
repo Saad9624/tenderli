@@ -2,7 +2,7 @@ import React from 'react';
 import styles from './styles';
 import {SafeAreaView, ScrollView, View, Text, Image} from 'react-native';
 import {images} from '../../../utils';
-import {HomePageHeader, JobCategories, JobRequest} from '../../../components';
+import {JobCategories, JobRequest} from '../../../components';
 import {FlatList} from 'react-native';
 
 const subview = [
@@ -38,14 +38,14 @@ const SubCategories = () => {
   return (
     <SafeAreaView style={styles.pageView}>
       <ScrollView>
-        <HomePageHeader
+        {/* <HomePageHeader
           mainText="Search"
           subText="People.Company.Event"
           image={images.Frame}
-        />
+        /> */}
         <JobCategories />
 
-        <JobRequest mainText="Job Requests" subText="07 Sub-Categories" />
+        {/* <JobRequest mainText="Job Requests" subText="07 Sub-Categories" /> */}
         <View style={styles.categoryView}>
           <View style={styles.row}>
             <Text style={styles.chooseView}>Choose Sub-Categories</Text>

@@ -12,7 +12,7 @@ import {
   Jobs,
   Maps,
   JobsRequest,
-  SubCategories,
+  // SubCategories,
   JobLocation,
   JobsInformation,
   Reviews,
@@ -47,7 +47,7 @@ import {
 } from './src/screens';
 
 const App = () => {
-  return <Level />;
+  return <JobsInformation />;
 };
 
 export default App;

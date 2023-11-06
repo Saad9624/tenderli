@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import styles from './styles';
 import {SafeAreaView, ScrollView, View} from 'react-native';
 import {colors, images} from '../../../utils';
@@ -7,7 +7,11 @@ import PostItem from '../../../components/postItem';
 import SearchBar from '../../../components/searchBar';
 import {data} from './constant';
 import {FlatList} from 'react-native';
+import Jobs from '../jobs';
+
 const HomePage = () => {
+  const [tab, setTab] = useState(0);
+
   const renderItem = ({item}) => {
     return (
       <PostItem
@@ -20,46 +24,39 @@ const HomePage = () => {
       />
     );
   };
+
+  const onPressTab = val => (e: any) => setTab(val);
   return (
     <SafeAreaView style={styles.pageView}>
       <ScrollView>
         <SearchBar
           mainText="Search"
-          subText="People.Company.Event"
+          subText="People Company . Event"
           image={images.Frame}
         />
 
         <View style={styles.tabView}>
           <Tab
+            onPress={onPressTab(0)}
             text="Stream"
-            backgroundcolor={colors.blue}
             image={images.stream}
+            backgroundcolor={tab == 0 ? colors.blue : colors.white}
             borderColor={colors.blue}
-            textcolor={colors.white}
+            textcolor={tab == 0 ? colors.white : colors.blue}
+            tintColor={tab == 0 ? colors.white : colors.blue}
           />
           <Tab
+            onPress={onPressTab(1)}
             text="Jobs"
-            backgroundcolor={colors.white}
+            backgroundcolor={tab == 1 ? colors.blue : colors.white}
             image={images.work}
             borderColor={colors.blue}
-            textcolor={colors.blue}
+            textcolor={tab == 1 ? colors.white : colors.blue}
+            tintColor={tab == 1 ? colors.white : colors.blue}
           />
         </View>
-        <FlatList data={data} renderItem={renderItem} />
 
-        {/* <PostItem
-          username="Saad Khaliq"
-          designation="Project Resource Manager |"
-          companyname="CEE Solutions"
-          description="Prototyping in UX design involves creating simplified
- versions of digital products to mimic how they will work and feel."
-        />
-        <PostItem
-          username="Saad Khaliq"
-          companyname="Cargo Line Technologies"
-          description=" We've got something special in store for you!
-         Join our super cool Slack community ."
-        /> */}
+        {tab == 0 ? <FlatList data={data} renderItem={renderItem} /> : <Jobs />}
       </ScrollView>
     </SafeAreaView>
   );

@@ -1,19 +1,20 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
+import {HEIGHT} from '../../utils/contants';
 
 export default StyleSheet.create({
   userView: {
-  justifyContent:'space-between',
+    justifyContent: 'space-between',
     flexDirection: 'row',
-    paddingHorizontal: 20,
     borderTopColor: colors.borderGray,
     borderTopWidth: 1,
     paddingVertical: 20,
   },
   userimage: {
-    height: 36,
-    width: 36,
+    height: 40,
+    width: 40,
     resizeMode: 'contain',
+    marginRight: 10,
   },
   username: {
     fontFamily: fonts.semiBold,
@@ -22,22 +23,25 @@ export default StyleSheet.create({
     marginRight: 5,
   },
   userdesignation: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.light,
     fontSize: 12,
     color: colors.black,
+    marginTop: 2,
   },
   ceetext: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.blue,
+    textDecorationLine: 'underline',
   },
   conectimage: {
     height: 16,
     width: 16,
     resizeMode: 'contain',
+    marginRight: 5,
   },
   conecttext: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.blue,
   },
@@ -46,7 +50,6 @@ export default StyleSheet.create({
     alignItems: 'center',
   },
   levelview: {
-    height: 14,
     width: 53,
     borderWidth: 1,
     borderColor: colors.yellow,
@@ -55,23 +58,23 @@ export default StyleSheet.create({
     alignItems: 'center',
   },
   level: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.bold,
     fontSize: 8,
     color: colors.yellow,
+    paddingVertical: 1,
   },
   description: {
-    fontFamily: fonts.medium,
-    fontSize: 13,
+    fontFamily: fonts.regular,
+    fontSize: 12,
     color: colors.black,
-    textAlign: 'justify',
-    paddingHorizontal: 20,
-    lineHeight: 20,
+    lineHeight: 22,
   },
   languagetext: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.semiBold,
     fontSize: 8,
     color: colors.gray,
     paddingLeft: 5,
+    textDecorationLine: 'underline',
   },
   language: {
     height: 14,
@@ -81,32 +84,30 @@ export default StyleSheet.create({
   languageview: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 25,
     paddingVertical: 10,
   },
   commentView: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 15,
     paddingVertical: 10,
     flex: 1,
+    marginRight: 1,
   },
   workplaceimage: {
-    height: 280,
-    width: 340,
-    resizeMode: 'contain',
-    alignSelf: 'center',
+    height: HEIGHT * 0.35,
+    width: '100%',
+    borderRadius: 10,
+    marginVertical: 5,
   },
   likeview: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 20,
     justifyContent: 'space-between',
     paddingVertical: 10,
   },
   liketext: {
-    fontFamily: fonts.light,
-    fontSize: 11,
+    fontFamily: fonts.medium,
+    fontSize: 10,
     color: colors.gray7,
   },
   dotimage: {
@@ -121,9 +122,17 @@ export default StyleSheet.create({
     resizeMode: 'contain',
   },
   like: {
-    fontFamily: fonts.light,
-    fontSize: 14,
+    fontFamily: fonts.semiBold,
+    fontSize: 11,
     color: colors.blue,
     paddingLeft: 5,
+  },
+  companyView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 3,
+  },
+  itemContainer: {
+    marginHorizontal: 20,
   },
 });

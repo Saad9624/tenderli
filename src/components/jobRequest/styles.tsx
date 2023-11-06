@@ -10,27 +10,29 @@ export default StyleSheet.create({
     borderWidth: 1,
     alignSelf: 'center',
     marginTop: 20,
-    justifyContent:'space-between',
-    flexDirection:'row',
-    alignItems:'center',
-    paddingHorizontal:20
+    marginBottom: 10,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
   },
   jobrequesttext: {
     fontFamily: fonts.semiBold,
     fontSize: 14,
     color: colors.gray1,
-    lineHeight:19
+    lineHeight: 19,
   },
   subtext: {
     fontFamily: fonts.semiBold,
     fontSize: 10,
     color: colors.gray3,
+    marginTop: 3,
   },
   categorytext: {
     fontFamily: fonts.medium,
     fontSize: 10,
     color: colors.gray1,
-    margin:5
+    margin: 5,
   },
   categoryView: {
     height: 34,
@@ -41,11 +43,65 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.category,
-    flexDirection:'row'
+    flexDirection: 'row',
   },
-  arrowimage:{
-    height:4,
-    width:9,
-    resizeMode:'contain'
-  }
+  arrowimage: {
+    height: 4,
+    width: 9,
+    resizeMode: 'contain',
+  },
+  subCatContainer: {
+    borderBottomColor: '#D9D9D9',
+    borderBottomWidth: 1,
+    paddingVertical: 15,
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+  },
+  subCategoryDropDown: {
+    backgroundColor: 'white',
+    marginHorizontal: 20,
+    position: 'absolute',
+    width: '90%',
+    zIndex: 999999999999,
+    top: 100,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+    paddingBottom: 15,
+  },
+  helpCircle: {
+    width: 20,
+    height: 20,
+    resizeMode: 'contain',
+  },
+  categoryText: {
+    color: 'black',
+    fontFamily: fonts.regular,
+    fontSize: 12,
+  },
+  followBtn: {
+    backgroundColor: 'white',
+    borderColor: '#313131',
+    borderWidth: 1,
+    borderRadius: 20,
+  },
+  categoryRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 10,
+    paddingHorizontal: 20,
+  },
+  followText: {
+    paddingHorizontal: 15,
+    paddingVertical: 3,
+    fontSize: 12,
+  },
 });

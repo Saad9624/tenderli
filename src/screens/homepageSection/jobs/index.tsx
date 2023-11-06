@@ -12,7 +12,7 @@ const Jobs = () => {
   const renderItem = ({item}) => {
     return (
       <HiringItem
-      jobtitle={item.main}
+        jobtitle={item.main}
         detail={item.sub}
         location={item.location}
         date={item.date}
@@ -21,55 +21,16 @@ const Jobs = () => {
     );
   };
   return (
-    <SafeAreaView style={styles.pageView}>
-      <HomePageHeader
-        mainText="Search"
-        subText="People.Company.Event"
-        image={images.Frame}
-      />
+    <View style={styles.pageView}>
       <ScrollView>
-        <View style={styles.tabView}>
-          <Tab
-            text="Stream"
-            backgroundcolor={colors.white}
-            image={images.stream}
-            tintColor={colors.blue}
-            borderColor={colors.blue}
-            textcolor={colors.blue}
-          />
-          <Tab
-            text="Jobs"
-            backgroundcolor={colors.blue}
-            image={images.work}
-            borderColor={colors.blue}
-            textcolor={colors.white}
-            tintColor={colors.white}
-          />
-        </View>
         <HomeJobsPortal />
         <JobCategories />
 
         <JobRequest mainText="Job Requests" subText="07 Sub-Categories" />
 
         <FlatList data={data} renderItem={renderItem} />
-        {/* <HiringItem
-          main="Looking for a Graphic Designer"
-          sub="Lorem Ipsum is simply dummy text of the printing and
-        typesetting industry."
-          location="Islamabad, Pakistan"
-          date="18-23 Dec"
-          image={images.graphicCard}
-        />
-         <HiringItem
-          main="Hiring a Digital Marketing Specialist"
-          sub="Lorem Ipsum is simply dummy text of the printing and
-        typesetting industry."
-          location="Lahore, Pakistan"
-          date="01- 05 Sep"
-          image={images.digimarket}
-        /> */}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 

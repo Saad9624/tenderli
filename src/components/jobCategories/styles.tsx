@@ -3,14 +3,12 @@ import {colors, fonts} from '../../utils';
 
 export default StyleSheet.create({
   jobsView: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semiBold,
     fontSize: 12,
-    color: colors.black,
+    color: '#717171',
   },
   categoryView: {
-    paddingHorizontal: 6,
+    paddingRight: 18,
     paddingVertical: 20,
-    borderBottomColor: colors.borderGray,
-    borderBottomWidth: 1,
   },
 });

@@ -1,40 +1,72 @@
-import React from 'react';
-import {View, Text,} from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, Pressable} from 'react-native';
 import styles from './styles';
 import {FlatList} from 'react-native';
+import {colors} from '../../utils';
 
- const categories=[
-{
- text:"Construction" 
-},
-{
-  text:"Insurance" 
- },
+const categories = [
+  {
+    text: 'Construction',
+  },
+  {
+    text: 'Insurance',
+  },
 
- {
-  text:"Agriculture" 
- },
- {
-  text:"Transportation" 
- },
- {
-  text:"Translationn" 
- },
- 
+  {
+    text: 'Agriculture',
+  },
+  {
+    text: 'Transportation',
+  },
+  {
+    text: 'Translationn',
+  },
 ];
- const renderItem = ({item}) => {
-    return (
-<View style={styles.categoryView}>
-    <Text style={styles.jobsView}>{item.text}</Text>
-</View>
-     
-  );
-};   
-const JobCategories = ({}) => {
-  return (
 
-   <FlatList renderItem={renderItem} data={categories} numColumns={5}/>
+const JobCategories = ({}) => {
+  const [selectedTab, setTab] = useState(0);
+  const onPress = val => (e: any) => setTab(val);
+
+  const renderItem = ({item, index}) => {
+    return (
+      <Pressable onPress={onPress(index)} style={styles.categoryView}>
+        <Text
+          style={[
+            styles.jobsView,
+            {
+              color: index == selectedTab ? 'black' : '#717171',
+            },
+          ]}>
+          {item.text}
+        </Text>
+        <View
+          style={{
+            backgroundColor: index == selectedTab ? 'black' : 'transparent',
+            height: 2,
+            width: 45,
+            marginTop: 10,
+            marginBottom: -5,
+            alignSelf: 'center',
+            borderRadius: 5,
+          }}
+        />
+      </Pressable>
     );
+  };
+
+  return (
+    <FlatList
+      style={{
+        borderBottomColor: colors.borderGray,
+        borderBottomWidth: 1,
+        paddingStart: 15,
+      }}
+      showsHorizontalScrollIndicator={false}
+      horizontal
+      renderItem={renderItem}
+      data={categories}
+    />
+  );
 };
 
 export default JobCategories;

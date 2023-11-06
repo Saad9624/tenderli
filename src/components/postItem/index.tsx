@@ -1,7 +1,7 @@
 import React from 'react';
-import {View, Text, Image, SafeAreaView,} from 'react-native';
+import {View, Text, Image, SafeAreaView} from 'react-native';
 import styles from './styles';
-import {images} from '../../utils';
+import {colors, images} from '../../utils';
 import {FlatList} from 'react-native';
 
 const Comment = [
@@ -24,37 +24,62 @@ const Comment = [
   },
 ];
 
-const renderItem = ({item}) => {
+const renderItem = ({item, index}) => {
   return (
-    <View style={styles.commentView}>
+    <View key={item.text} style={styles.commentView}>
       <Image style={styles.likeimage} source={item.image}></Image>
-      <Text style={styles.like}>{item.text}</Text>
+      <Text
+        style={[
+          styles.like,
+          {
+            color: index == 0 ? colors.blue : '#828282',
+          },
+        ]}>
+        {item.text}
+      </Text>
     </View>
   );
 };
 
-const PostItem = ({username, designation, companyname, description,image,connect}) => {
+const PostItem = ({
+  username,
+  designation,
+  companyname,
+  description,
+  image,
+  connect,
+}) => {
   return (
-    <SafeAreaView>
-      <View style={styles.userView}>  
-            <Image style={styles.userimage} source={images.userSaad}></Image>
-        <View style={{flexDirection: 'column', paddingLeft: 20}}>
-          <View style={styles.row}>
-            <Text style={styles.username}>{username}</Text>
-            <View style={styles.levelview}>
-              <Text style={styles.level}>Level 1</Text>
+    <View style={styles.itemContainer}>
+      <View style={styles.userView}>
+        <View
+          style={{
+            flexDirection: 'row',
+          }}>
+          <Image style={styles.userimage} source={images.userSaad}></Image>
+          <View>
+            <View style={styles.row}>
+              <Text style={styles.username}>{username}</Text>
+              <View style={styles.levelview}>
+                <Text style={styles.level}>Level 1</Text>
+              </View>
+            </View>
+            {designation ? (
+              <Text style={styles.userdesignation}>{designation}</Text>
+            ) : null}
+            <View style={styles.companyView}>
+              <Text style={styles.ceetext}>{companyname}</Text>
+              <Image
+                style={styles.conectimage}
+                source={images.arrowupright}></Image>
             </View>
           </View>
-          <Text style={styles.userdesignation}>{designation}</Text>
-          <View style={styles.row}>
-            <Text style={styles.ceetext}>{companyname}</Text>
-            <Image
-              style={styles.conectimage}
-              source={images.arrowupright}></Image>
-          </View>
         </View>
-        <Image style={styles.conectimage} source={images.ProfileAdd}></Image>
-        <Text style={styles.conecttext}>{connect}</Text>
+
+        <View style={{flexDirection: 'row'}}>
+          <Image style={styles.conectimage} source={images.ProfileAdd}></Image>
+          <Text style={styles.conecttext}>{connect}</Text>
+        </View>
       </View>
       <Text style={styles.description}>{description}</Text>
       <View style={styles.languageview}>
@@ -72,7 +97,7 @@ const PostItem = ({username, designation, companyname, description,image,connect
       </View>
 
       <FlatList renderItem={renderItem} data={Comment} numColumns={4} />
-    </SafeAreaView>
+    </View>
   );
 };
 

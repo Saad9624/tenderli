@@ -3,42 +3,43 @@ import {colors, fonts} from '../../utils';
 
 export default StyleSheet.create({
   searchBar: {
-    height: 59,
-    width: '80%',
-    borderRadius:30,
+    height: 60,
+    borderRadius: 30,
     borderColor: colors.borderGray,
-    paddingHorizontal: 20,
+    paddingHorizontal: 25,
     alignItems: 'center',
     justifyContent: 'space-between',
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 1,
     },
-    shadowOpacity: 0.23,
-    shadowRadius: 2.62,
-
-    elevation: 4,
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+    elevation: 3,
     backgroundColor: colors.white,
-    margin: 5,
-    flexDirection:'row'
+    flexDirection: 'row',
+    marginRight: 5,
+    flex: 2,
   },
   searchView: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'center',
     paddingTop: 20,
+    marginHorizontal: 20,
   },
 
   maintext: {
     fontFamily: fonts.semiBold,
-    fontSize: 14,
+    fontSize: 13,
     color: colors.darkgrey,
   },
   subtext: {
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.light,
     fontSize: 12,
     color: colors.lightgrey,
+    paddingTop: 2,
   },
   searchimage: {
     height: 18,
@@ -46,8 +47,8 @@ export default StyleSheet.create({
     resizeMode: 'contain',
   },
   messagecicle: {
-    height: 39,
-    width: 39,
+    height: 35,
+    width: 35,
     resizeMode: 'contain',
   },
 });

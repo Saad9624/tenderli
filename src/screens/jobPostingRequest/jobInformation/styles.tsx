@@ -1,5 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../../utils';
+import {HEIGHT} from '../../../utils/contants';
+import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   pageView: {
@@ -10,25 +12,23 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
+    marginHorizontal: 20,
     borderBottomColor: colors.borderGray,
     borderBottomWidth: 1,
     borderTopColor: colors.borderGray,
     borderTopWidth: 1,
-    paddingTop: 20,
+    paddingVertical: 20,
   },
   jobpostView: {
-    fontFamily: fonts.medium,
-    fontSize: 13,
+    fontFamily: fonts.regular,
+    fontSize: fontSize.medium,
     color: colors.black,
     width: '75%',
-    paddingBottom: 20,
   },
   imageadviser: {
     height: 39,
     width: 39,
     resizeMode: 'contain',
-    paddingBottom: 20,
   },
   meetadviserView: {
     alignSelf: 'center',
@@ -78,5 +78,44 @@ export default StyleSheet.create({
     flexDirection: 'column',
     borderRightColor: colors.borderGray,
     borderRightWidth: 1,
+  },
+  jobPoster: {
+    color: colors.blue,
+    fontFamily: fonts.semiBold,
+  },
+  offerView: {
+    position: 'absolute',
+    bottom: 40,
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderTopColor: '#DCDCDC',
+    borderTopWidth: 1,
+    paddingTop: 20,
+    paddingHorizontal: 20,
+    backgroundColor: 'white',
+  },
+  offerBtn: {
+    backgroundColor: colors.blue,
+    fontFamily: fonts.medium,
+    borderRadius: 5,
+  },
+  submit: {
+    fontFamily: fonts.medium,
+    color: 'black',
+    fontSize: fontSize.small,
+  },
+  date: {
+    fontFamily: fonts.semiBold,
+    color: '#717171',
+    fontSize: fontSize.mini,
+    marginTop: 3,
+  },
+  offerTxt: {
+    color: 'white',
+    fontFamily: fonts.semiBold,
+    fontSize: fontSize.medium,
+    padding: 10,
+    paddingHorizontal: 18,
   },
 });

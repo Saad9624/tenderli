@@ -3,9 +3,9 @@ import {View, Text, Image} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 
-const BreadCrum = ({heading, addmore}) => {
+const BreadCrum = ({heading, addmore, style}) => {
   return (
-    <View style={styles.headingView}>
+    <View style={[styles.headingView, style]}>
       <Text style={styles.headingText}>{heading}</Text>
       {addmore && (
         <View style={styles.row}>

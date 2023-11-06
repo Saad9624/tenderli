@@ -21,7 +21,7 @@ export default StyleSheet.create({
   text: {
     fontFamily: fonts.bold,
     fontSize: 12,
-    color: colors.blue,
+    color: '#717171',
     paddingTop: 8,
   },
 });

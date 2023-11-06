@@ -2,7 +2,14 @@ import React from 'react';
 import {View, Text, Image} from 'react-native';
 import styles from './styles';
 
-const Button = ({text, imagein, backgroundColor, borderColor, textColor}) => {
+const Button = ({
+  text,
+  imagein,
+  backgroundColor,
+  borderColor,
+  textColor,
+  style,
+}) => {
   return (
     <View
       style={[
@@ -11,6 +18,7 @@ const Button = ({text, imagein, backgroundColor, borderColor, textColor}) => {
           backgroundColor: backgroundColor,
           borderColor: borderColor,
         },
+        style,
       ]}>
       <Image style={styles.imageView} source={imagein} />
       <Text

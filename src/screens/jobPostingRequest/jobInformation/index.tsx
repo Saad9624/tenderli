@@ -1,47 +1,80 @@
-import React from 'react';
+import React, {useState} from 'react';
 import styles from './styles';
-import {SafeAreaView, ScrollView, View, Text, Image} from 'react-native';
+import {
+  SafeAreaView,
+  ScrollView,
+  View,
+  Text,
+  Image,
+  ImageBackground,
+  Pressable,
+} from 'react-native';
 import {images} from '../../../utils';
-import {} from '../../../components';
-import BreadCrum from '../../../components/breadCrumb';
-import {data} from './constant';
-
-import {FlatList} from 'react-native';
+import {
+  AdvisorSection,
+  CalendarModal,
+  CustomTabs,
+  HeaderSection,
+  ImageHeader,
+  TenderSecureView,
+} from '../../../components';
+import InformationTab from './informationTab';
+import DocumentTab from './documentTab';
 const JobInformation = () => {
-  const renderItem = ({item}) => {
-    return (
-      <View style={styles.review}>
-        <View style={styles.column}>
-          <View style={styles.rewardview}>
-            <Text style={styles.number}>{item.number}</Text>
-            <Image style={styles.reward} source={images.starblack} />
-          </View>
-          <Text style={styles.subtext}>{item.text}</Text>
-        </View>
-      </View>
-    );
-  };
+  const [visitbility, setVisibility] = useState(false);
+
+  const onSelectDate = () => setVisibility(!visitbility);
   return (
     <SafeAreaView style={styles.pageView}>
-      <ScrollView>
+      <ScrollView style={{marginBottom: 60}}>
+        <ImageHeader />
+        <HeaderSection
+          data={{
+            heading: 'Looking for an Engineer',
+            detail:
+              'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+          }}
+        />
         <View style={styles.row}>
           <Text style={styles.jobpostView}>
-            Job in a Pharma Company is posted by Marriot James
+            Job in a Pharma Company is posted{'\n'}by
+            <Text style={styles.jobPoster}> Marriot James</Text>
           </Text>
           <Image style={styles.imageadviser} source={images.adviser} />
         </View>
-        <BreadCrum heading="Meet the Advertiser" />
-        <View style={styles.meetadviserView}>
-          <Image style={styles.meetadviserimage} source={images.adviser} />
-          <Text style={styles.marriot}>Marriot</Text>
-          <View style={styles.rewardview}>
-            <Image style={styles.reward} source={images.Reward} />
-            <Text style={styles.advisertext}>Advertiser</Text>
-          </View>
-        </View>
-
-        <FlatList data={data} renderItem={renderItem} numColumns={3} />
+        <AdvisorSection />
+        <CustomTabs
+          data={[
+            {
+              id: 1,
+              tabHeading: 'Informaation',
+              image: images.information,
+              isSelected: true,
+            },
+            {
+              id: 2,
+              tabHeading: 'Document',
+              image: images.newDoc,
+              isSelected: false,
+            },
+          ]}
+          informationTab={<InformationTab />}
+          documentTab={<DocumentTab />}
+        />
+        <TenderSecureView />
       </ScrollView>
+
+      <View style={styles.offerView}>
+        <Pressable onPress={onSelectDate}>
+          <Text style={styles.submit}>Submit Before:</Text>
+          <Text style={styles.date}>01 - 05 Sep</Text>
+        </Pressable>
+
+        <Pressable style={styles.offerBtn}>
+          <Text style={styles.offerTxt}>Make an offer</Text>
+        </Pressable>
+      </View>
+      <CalendarModal setVisibility={setVisibility} visitbility={visitbility} />
     </SafeAreaView>
   );
 };

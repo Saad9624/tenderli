@@ -15,7 +15,7 @@ export default StyleSheet.create({
   mainheading: {
     color: colors.black,
     fontSize: 16,
-    fontFamily: fonts.extraBold,
+    fontFamily: fonts.semiBold,
     paddingHorizontal: 10,
   },
 

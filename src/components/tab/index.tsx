@@ -1,6 +1,7 @@
 import React from 'react';
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, Pressable} from 'react-native';
 import styles from './styles';
+import {colors, fonts} from '../../utils';
 
 const Tab = ({
   text,
@@ -9,9 +10,11 @@ const Tab = ({
   backgroundcolor,
   borderColor,
   tintColor,
+  onPress,
 }) => {
   return (
-    <View
+    <Pressable
+      onPress={onPress}
       style={[
         styles.tabView,
         {
@@ -27,11 +30,13 @@ const Tab = ({
           styles.tabtext,
           {
             color: textcolor,
+            fontFamily:
+              textcolor == colors.white ? fonts.semiBold : fonts.regular,
           },
         ]}>
         {text}
       </Text>
-    </View>
+    </Pressable>
   );
 };
 

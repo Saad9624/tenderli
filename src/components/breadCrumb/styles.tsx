@@ -1,10 +1,11 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
+import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   headingText: {
-    fontFamily: fonts.bold,
-    fontSize: 18,
+    fontFamily: fonts.semiBold,
+    fontSize: fontSize.large,
     color: colors.black,
   },
   headingView: {

@@ -17,12 +17,8 @@ const ProfileHeader = ({text, bell, centerheading, mainheading}) => {
           <Image style={styles.imageview} />
         )}
       </View>
-      {centerheading &&(
-        <Text style={styles.heading}>{mainheading}</Text>)
-     
-       }
-        </View>
-    
+      {centerheading && <Text style={styles.heading}>{mainheading}</Text>}
+    </View>
   );
 };
 

@@ -1,54 +1,71 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
+import {HEIGHT} from '../../utils/contants';
 
 export default StyleSheet.create({
   card: {
-    height: 320,
-    width: 340,
-    resizeMode: 'contain',
+    height: HEIGHT * 0.39,
+    width: '100%',
     alignSelf: 'center',
-    marginTop: 20,
+    borderRadius: 15,
   },
   hiringText: {
     fontFamily: fonts.semiBold,
-    fontSize: 16,
+    fontSize: 15,
     color: colors.darkgrey,
-    paddingHorizontal: 20,
     paddingTop: 10,
   },
   detail: {
-    fontFamily: fonts.light,
-    fontSize: 14,
+    fontFamily: fonts.regular,
+    fontSize: 12,
     color: colors.lightgrey,
-    paddingTop: 10,
+    flex: 5,
+    marginTop: 2,
+    lineHeight: 20,
   },
   locationText: {
     fontFamily: fonts.medium,
-    fontSize: 16,
+    fontSize: 15,
     color: colors.blue,
     textDecorationLine: 'underline',
   },
   date: {
     fontFamily: fonts.medium,
-    fontSize: 16,
+    fontSize: 15,
     color: colors.lightBlack,
     textDecorationLine: 'underline',
   },
   row: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingVertical: 5,
+    alignItems: 'flex-end',
   },
   language: {
-    height: 14,
-    width: 14,
+    height: 12,
+    width: 12,
     resizeMode: 'contain',
   },
   translation: {
-    fontFamily: fonts.extraLight,
+    fontFamily: fonts.semiBold,
     fontSize: 8,
     color: colors.gray,
+    textDecorationLine: 'underline',
+  },
+  itemContainer: {
+    marginHorizontal: 20,
+    marginVertical: 10,
+    zIndex: -1,
+  },
+  reviewBtn: {
+    backgroundColor: '#333333',
+    borderRadius: 20,
+  },
+  reviewText: {
+    color: 'white',
+    fontFamily: fonts.bold,
+    fontSize: 12,
+    paddingVertical: 7,
+    paddingHorizontal: 15,
   },
 });
