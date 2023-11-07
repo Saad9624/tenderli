@@ -1,24 +1,23 @@
 import React from 'react';
 import styles from './styles';
 import {SafeAreaView, Text, View, Image} from 'react-native';
-import {ProfileHeader, UserProfilTab} from '../../../components';
-import {images} from '../../../utils';
+import {ProfileHeader, UserBottomTab,LocationTabBar} from '../../../components';
+import {colors, images} from '../../../utils';
 import StepCount from '../../../components/stepCount';
-import TabHeader from '../../../components/tabheader';
 
 const LocationMap = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ProfileHeader mainheading="Providing Experience" />
+      <ProfileHeader centerheading="Providing Experience" />
       <StepCount />
 
       <View style={styles.row}>
-        <TabHeader
+        <LocationTabBar
           tabHeader="Country"
           placeHolder="Select"
           image={images.action}
         />
-        <TabHeader
+        <LocationTabBar
           tabHeader="City"
           placeHolder="Select"
           image={images.action}
@@ -29,7 +28,7 @@ const LocationMap = () => {
         <Text style={styles.curenttext}>Use current location</Text>
       </View>
       <Image style={styles.map} source={images.mapimage} />
-      <UserProfilTab text="Next" />
+      <UserBottomTab text="Next" backgroundcolor={colors.black} />
     </SafeAreaView>
   );
 };

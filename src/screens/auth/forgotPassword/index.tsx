@@ -14,8 +14,19 @@ const ForgotPassword = () => {
         mainHeading="Forgot Password"
         subtext="Enter your email to reset the password again."
       />
-      <Input tabHeader="Email Address" placeHolder="username@example.com"
-      image={images.lock} />
+
+      <Input
+        tabHeader="Email Address"
+        placeHolder="username@example.com"
+        headrefontsize={14}
+        borderheight={52}
+        borderColor={colors.borderGray}
+        textcolor={colors.gray}
+        textfontsize={13}
+        image={images.mail}
+        imageHeight={18}
+        imageWidth={18}
+      />
       <Button
         text="Send"
         borderColor={colors.blue}

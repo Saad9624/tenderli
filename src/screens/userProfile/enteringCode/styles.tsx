@@ -41,6 +41,7 @@ export default StyleSheet.create({
     fontSize: 13,
     color: colors.gray,
     fontWeight: '700',
+    textDecorationLine: 'underline',
   },
   row: {
     flexDirection: 'row',

@@ -10,27 +10,57 @@ const Input = ({
   textin,
   notregister,
   changeremove,
+  headrefontsize,
+  borderheight,
+  borderColor,
+  textcolor,
+  textfontsize,
+  imageHeight,
+  imageWidth,
+  sidetextcolor,
+  tintcolor
+  
 }) => {
   return (
     <View>
       <View style={styles.headerview}>
-        <Text style={styles.tabHeader}>{tabHeader}</Text>
-        {notregister && <Text style={styles.input}>{notregister}</Text>}
+        <View style={{flexDirection:'row',alignItems:'center',}}>
+        <Text style={[styles.tabHeader,{
+          fontSize:headrefontsize,
+          
+        }]}>{tabHeader}</Text>
 
         {helpcircle ? (
-          <Image style={styles.imageView} source={helpcircle} />
+          <Image style={styles.helpcircleimage} source={helpcircle} />
         ) : (
-          <Image style={styles.imageView} />
+          <Image style={styles.helpcircleimage} />
         )}
-      </View>
-      <View style={styles.container}>
-        <TextInput placeholder={placeHolder} style={styles.input} />
+        </View>
+        {notregister && <Text style={styles.register}>{notregister}</Text>}
 
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+      </View>
+      <View style={[styles.container,{
+        height:borderheight,
+        borderColor:borderColor,
+      }]}>
+        <TextInput placeholder={placeHolder} style={[styles.input,{
+        color:textcolor,
+        fontSize:textfontsize
+
+        }]} />
+
+        <View style={{flexDirection: 'row',alignItems:'center'}}>
           {textin && <Text style={styles.textin}>{textin}</Text>}
 
-          {image && <Image style={styles.imageView} source={image}></Image>}
-          {changeremove && <Text style={styles.change}>{changeremove}</Text>}
+          {image && <Image style={[styles.imageView,{
+            height:imageHeight,
+            width:imageWidth,
+            tintColor:tintcolor
+            
+          }]} source={image}></Image>}
+          {changeremove && <Text style={[styles.change,{
+            color:sidetextcolor
+          }]}>{changeremove}</Text>}
         </View>
       </View>
     </View>

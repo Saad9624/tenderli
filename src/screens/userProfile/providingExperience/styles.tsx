@@ -28,7 +28,7 @@ export default StyleSheet.create({
     resizeMode: 'contain',
   },
   add: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.blue,
     textDecorationLine: 'underline',

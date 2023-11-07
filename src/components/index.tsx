@@ -17,7 +17,9 @@ export{default as PostComponents}from'./postComponents';
 export{default as NoticeItem}from'./noticeItem';
 export{default as ProfileHeader}from'./profilHeader';
 export{default as DescriptionBox}from'./descriptionbox';
-export{default as UserProfilTab}from'./userprofilTab';
+export{default as UserBottomTab}from'./userbottomTab';
+export{default as LocationTabBar}from'./locationTabBar';
+export{default as Line}from'./line';
 
 
 

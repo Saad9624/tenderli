@@ -34,5 +34,6 @@ export default StyleSheet.create({
     width: 340,
     resizeMode: 'contain',
     alignSelf: 'center',
+    
   },
 });

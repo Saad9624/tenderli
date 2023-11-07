@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from './styles';
-import {SafeAreaView, Text, View, Image} from 'react-native';
-import {ProfileHeader, UserProfilTab} from '../../../components';
+import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
+import {ProfileHeader, UserBottomTab} from '../../../components';
 import {colors, images} from '../../../utils';
 import {data} from './constant';
 import {FlatList} from 'react-native';
@@ -12,16 +12,20 @@ const renderItem = ({item}) => {
 const BecomeMember = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ProfileHeader mainheading="Become a Premium Member" />
-      <View style={styles.offerView}>
-        <Image style={styles.crown} source={images.crown} />
-        <Text style={styles.monthly}>Monthly Premium Offer</Text>
+      <ProfileHeader
+        centerheading="Become a Premium Member"
+        subheading="Currently you’re using free account."
+      />
+      <ScrollView>
+        <View style={styles.offerView}>
+          <Image style={styles.crown} source={images.crown} />
+          <Text style={styles.monthly}>Monthly Premium Offer</Text>
 
-        <FlatList data={data} renderItem={renderItem} />
-        <Text style={styles.charges}>$ 9.99 / Month</Text>
-
-      </View>
-      <UserProfilTab text="Choose Plan" backgroundcolor={colors.black} />
+          <FlatList data={data} renderItem={renderItem} />
+          <Text style={styles.charges}>$ 9.99 / Month</Text>
+        </View>
+        <UserBottomTab text="Choose Plan" backgroundcolor={colors.black} />
+      </ScrollView>
     </SafeAreaView>
   );
 };

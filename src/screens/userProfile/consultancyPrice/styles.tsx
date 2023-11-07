@@ -6,30 +6,26 @@ export default StyleSheet.create({
     backgroundColor: colors.white,
     flex: 1,
   },
-  count: {
-    fontFamily: fonts.light,
-    fontSize: 12,
-    color: colors.gray3,
-    textAlign: 'right',
-    paddingHorizontal: 20,
-  },
   pricing: {
     fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.black,
     paddingHorizontal: 20,
-    paddingVertical: 20,
+    marginBottom:20
   },
   rowView: {
     flexDirection: 'row',
     paddingHorizontal: 20,
-    alignItems: 'center',
+    width:185,
+    height:30,
+    alignItems:'center',
   },
   points: {
-    fontFamily: fonts.bold,
-    fontSize: 13,
+    fontFamily: fonts.semiBold,
+    fontSize: 12,
     color: colors.black,
-    padding: 8,
+    paddingLeft:5,
+    paddingRight:15
   },
   pointsCircle: {
     height: 22,
@@ -46,4 +42,20 @@ export default StyleSheet.create({
     backgroundColor: colors.blue,
     borderRadius: 4,
   },
+  pointsCircle2:{
+    height: 22,
+    width: 22,
+    borderColor: colors.lightgrey,
+    borderRadius: 11,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  points2:{
+    fontFamily: fonts.semiBold,
+    fontSize: 12,
+    color: colors.lightgrey,
+    paddingLeft:5,
+    paddingRight:10
+  }
 });

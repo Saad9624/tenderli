@@ -4,7 +4,7 @@ import {colors, fonts} from '../../utils';
 export default StyleSheet.create({
   tabHeader: {
     fontSize: 12,
-    color: colors.lightBlack,
+    color: colors.black,
     fontFamily: fonts.semiBold,
     paddingHorizontal: 10,
     paddingBottom: 10,
@@ -14,23 +14,24 @@ export default StyleSheet.create({
     color: colors.gray3,
     fontSize: 12,
     fontFamily: fonts.regular,
+    width: '60%',
+    textAlign:'justify'
   },
   imageView: {
-    height: 18,
-    width: 18,
+    height: 16,
+    width: 16,
     resizeMode: 'contain',
   },
   container: {
-    borderColor: colors.borderGray,
-    flex: 1,
-    height: 38,
+    borderColor: colors.box,
+    height: 40,
     width: 160,
     borderRadius: 4,
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 10,
+    paddingHorizontal: 15,
     margin: 5,
   },
 });

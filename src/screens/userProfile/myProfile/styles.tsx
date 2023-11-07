@@ -17,9 +17,10 @@ export default StyleSheet.create({
     marginTop: 30,
   },
   jtext: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.extraBold,
     fontSize: 28,
     color: colors.white,
+    marginBottom:15
   },
   info: {
     fontFamily: fonts.regular,
@@ -49,63 +50,107 @@ export default StyleSheet.create({
     elevation: 3,
     borderRadius: 8,
     flexDirection: 'row',
-    backgroundColor:colors.white,
-    alignSelf:'center',
-    marginTop:20,
-    marginBottom:20
+    backgroundColor: colors.white,
+    alignSelf: 'center',
+    marginTop: 20,
+    marginBottom: 20,
   },
   columnView: {
     flexDirection: 'column',
-    paddingHorizontal:10
+    paddingHorizontal: 10,
   },
-  phone:{
+  phone: {
     fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.black,
   },
-  text:{
+  text: {
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.gray3,
-    lineHeight:18,
-    width:'70%'
+    lineHeight: 18,
+    width: '70%',
   },
-  row:{
-    flexDirection:'row',
-    paddingHorizontal:20,
-    justifyContent:'space-between',
-    paddingVertical:15
+  row: {
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    justifyContent: 'space-between',
+    paddingVertical: 15,
   },
-  acountsimage:{
+  acountsimage: {
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.black,
   },
-  imageview:{
+  imageview: {
     height: 20,
     width: 20,
     resizeMode: 'contain',
-    tintColor:colors.gray3
+    tintColor: colors.gray3,
   },
-  freeze:{
+  freeze: {
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.black,
-    paddingLeft:10
+    paddingLeft: 10,
   },
-  frezedelet:{
+  frezedelet: {
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.blue,
-    textDecorationLine:'underline'
+    textDecorationLine: 'underline',
   },
-  column:{
-  flexDirection:'row',
+  column: {
+    flexDirection: 'row',
   },
-  delete:{
+  delete: {
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.red,
-    textDecorationLine:'underline'
-  }
+    textDecorationLine: 'underline',
+  },
+  add: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.black,
+    marginLeft: 5,
+  },
+  addtab: {
+    height: 30,
+    width: 77,
+    borderColor: colors.white,
+    borderRadius: 50,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    backgroundColor: colors.white,
+    flexDirection: 'row',
+    position: 'absolute',
+    bottom: 0,
+
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+
+    elevation: 3,
+  },
+  cameraimage: {
+    height: 16,
+    width: 16,
+    resizeMode: 'contain',
+  },
+  edit: {
+    fontFamily: fonts.medium,
+    fontSize: 18,
+    color: colors.black,
+    textDecorationLine: 'underline',
+    textAlign: 'right',
+    paddingHorizontal: 20,
+    marginTop: 20,
+  },
 });

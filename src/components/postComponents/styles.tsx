@@ -10,6 +10,8 @@ export default StyleSheet.create({
     borderRadius: 32,
     alignItems: 'center',
     justifyContent: 'center',
+    position:'absolute',
+    bottom:0
   },
   imageview: {
     height: 28,

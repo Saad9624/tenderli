@@ -34,13 +34,14 @@ export default StyleSheet.create({
     fontSize: 10,
     color: colors.blue,
     textDecorationLine: 'underline',
+    paddingTop: 10,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal:10,
+    paddingHorizontal: 10,
     paddingTop: 20,
-    paddingBottom:10
+    paddingBottom: 10,
   },
 
   box: {

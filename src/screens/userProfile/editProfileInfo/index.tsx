@@ -9,6 +9,11 @@ import {FlatList} from 'react-native';
 const renderItem = ({item}) => {
   return (
     <Input
+      headrefontsize={12}
+      borderheight={50}
+      borderColor={colors.category}
+      textcolor={colors.gray3}
+      textfontsize={12}
       tabHeader={item.header}
       placeHolder={item.inputtext}
       changeremove="Change"
@@ -19,14 +24,15 @@ const renderItem = ({item}) => {
 const EditProfileInfo = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ProfileHeader mainheading="Edit Profile Info" />
+      <ProfileHeader centerheading="Edit Profile Info" />
       <View style={styles.jView}>
         <Text style={styles.jtext}>J</Text>
+        <View style={styles.addtab}>
+          <Image style={styles.cameraimage} source={images.camimage} />
+          <Text style={styles.add}>Add</Text>
+        </View>
       </View>
-      <View style={styles.addtab}>
-        <Image style={styles.camera} source={images.camera} />
-        <Text style={styles.addtext}>Add</Text>
-      </View>
+
       <BreadCrumb heading="About Me" />
       <FlatList data={data} renderItem={renderItem} />
       <Button

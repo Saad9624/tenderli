@@ -43,6 +43,9 @@ export const settings = [
   {
     settingitem: 'Reach your next level',
   },
+ 
+];
+export const support =[
   {
     settingitem: 'Visit the Help Centre',
   },
@@ -56,3 +59,11 @@ export const settings = [
     settingitem: 'Privacy Policy',
   },
 ];
+export const legal =[
+  {
+    settingitem: 'Terms of Service',
+  },
+  {
+    settingitem: 'Privacy Policy',
+  },
+]

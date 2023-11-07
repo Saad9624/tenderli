@@ -48,7 +48,7 @@ import {
 } from './src/screens';
 
 const App = () => {
-  return <Level/>;
+  return <Announcment/>;
 };
 
 export default App;

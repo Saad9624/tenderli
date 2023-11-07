@@ -9,7 +9,8 @@ export default StyleSheet.create({
     borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
-  
+    position:'absolute',
+    bottom:0
   },
   next: {
     fontFamily: fonts.semiBold,
@@ -23,16 +24,16 @@ export default StyleSheet.create({
     textDecorationLine: 'underline',
   },
   tabview: {
-    position: 'absolute',
-    bottom: 10,
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
     paddingHorizontal: 20,
     alignItems: 'center',
+    paddingTop: 20,
+    justifyContent: 'space-between',
+    position: 'absolute',
+    bottom: 0,
   },
   addmore: {
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.medium,
     fontSize: 14,
     color: colors.blue,
   },

@@ -10,7 +10,7 @@ export default StyleSheet.create({
     paddingTop: 20,
   },
   text: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.semiBold,
     fontSize: 16,
     color: colors.black,
   },
@@ -37,11 +37,20 @@ export default StyleSheet.create({
     elevation: 3,
     backgroundColor: colors.white,
   },
-  heading:{
+  heading: {
     fontFamily: fonts.extraBold,
-    fontSize: 24,
-    color: colors.black, 
-    paddingHorizontal:20,
-    paddingVertical:20
-  }
+    fontSize: 20,
+    color: colors.black,
+    paddingHorizontal: 20,
+    marginTop: 20,
+    lineHeight: 28,
+  },
+
+  subheading: {
+    fontFamily: fonts.semiBold,
+    fontSize: 15,
+    color: colors.gray1,
+    paddingHorizontal: 20,
+    paddingVertical:10
+  },
 });

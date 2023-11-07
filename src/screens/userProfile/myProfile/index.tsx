@@ -2,15 +2,37 @@ import React from 'react';
 import styles from './styles';
 import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
 import {DescriptionBox, Input} from '../../../components';
-import {images} from '../../../utils';
+import {images, colors} from '../../../utils';
 import BreadCrum from '../../../components/breadCrumb';
+import {data, company, talent} from './constant';
+import {FlatList} from 'react-native';
+const renderItem = ({item}) => {
+  return (
+    <Input
+      tabHeader={item.tabheader}
+      placeHolder={item.tabinput}
+      headrefontsize={12}
+      borderheight={50}
+      borderColor={colors.category}
+      textcolor={colors.gray3}
+      textfontsize={12}
+    />
+  );
+};
+
 const MyProfile = () => {
   return (
     <SafeAreaView style={styles.pageView}>
+      <Text style={styles.edit}>Edit</Text>
       <ScrollView>
         <View style={styles.jView}>
           <Text style={styles.jtext}>J</Text>
+          <View style={styles.addtab}>
+            <Image style={styles.cameraimage} source={images.camera} />
+            <Text style={styles.add}>Add</Text>
+          </View>
         </View>
+
         <BreadCrum heading="Your Profile" />
         <Text style={styles.info}>
           The information you share will be used across Tenderely to help users
@@ -29,17 +51,16 @@ const MyProfile = () => {
         </View>
         <BreadCrum heading="About Me" />
         <DescriptionBox tabHeader="About" placeHolder="Add about yourself" />
-        <Input tabHeader="Job Title" placeHolder="Add your job title" />
 
-        <Input tabHeader="Education" placeHolder="Add you education" />
+        <FlatList data={data} renderItem={renderItem} />
+
         <BreadCrum heading="Company" />
+        <FlatList data={company} renderItem={renderItem} />
 
-        <Input tabHeader="Company name" placeHolder="Add your company name" />
         <BreadCrum heading="Talent Information" addmore />
 
-        <Input tabHeader="Skill name" placeHolder="Add your skill" />
+        <FlatList data={talent} renderItem={renderItem} />
 
-        <Input tabHeader="Skill name" placeHolder="Add your skill" />
         <BreadCrum heading="Accounts " />
         <View style={styles.row}>
           <View style={styles.column}>

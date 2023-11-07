@@ -2,7 +2,7 @@ import React from 'react';
 import styles from './styles';
 import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
 import {colors, images} from '../../../utils';
-import {data, settings} from './constant';
+import {data, settings, support, legal} from './constant';
 import {FlatList} from 'react-native';
 import BreadCrum from '../../../components/breadCrumb';
 import {Button} from '../../../components';
@@ -17,22 +17,23 @@ const renderSetting = ({item}) => {
 };
 const renderItem = ({item}) => {
   return (
-    <View style={styles.profileItems}>
-      <Text style={styles.items}>{item.profile}</Text>
-      <Text style={styles.details}>{item.details}.</Text>
+    <View style={styles.boxView}>
+      <View style={styles.profileItems}>
+        <Text style={styles.items}>{item.profile}</Text>
+        <Text style={styles.details}>{item.details}.</Text>
+      </View>
     </View>
   );
 };
 const MainProfile = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-        <View style={styles.headerview}>
-      <Text style={styles.text}>Profile</Text>
+      <View style={styles.headerview}>
+        <Text style={styles.text}>Profile</Text>
 
-      <Image style={styles.imageview} source={images.bell} />
-    </View>
+        <Image style={styles.imageview} source={images.bell} />
+      </View>
       <ScrollView>
-
         <View style={styles.rowview}>
           <View style={styles.row}>
             <View style={styles.circleJ}>
@@ -48,6 +49,13 @@ const MainProfile = () => {
         <FlatList data={data} renderItem={renderItem} numColumns={2} />
         <BreadCrum heading="Settings" />
         <FlatList data={settings} renderItem={renderSetting} />
+        <BreadCrum heading="Support" />
+
+        <FlatList data={support} renderItem={renderSetting} />
+        <BreadCrum heading="Legal" />
+
+        <FlatList data={legal} renderItem={renderSetting} />
+
         <Button
           text="Switch to Company Profile"
           borderColor={colors.black}

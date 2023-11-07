@@ -1,9 +1,9 @@
 export default{
-    regular:'Manrope-Regular.ttf',
-    extraBold:'Manrope-ExtraBold.ttf',
-    medium:'Manrope-Medium.ttf',
-    light:'Manrope-Light.ttf',
-    bold:'Manrope-Bold.ttf',
-    extraLight:'Manrope-ExtraLight.ttf',
-    semiBold:'Manrope-SemiBold.ttf',
+    regular:'Manrope-Regular',
+    extraBold:'Manrope-ExtraBold',
+    medium:'Manrope-Medium',
+    light:'Manrope-Light',
+    bold:'Manrope-Bold',
+    extraLight:'Manrope-ExtraLight',
+    semiBold:'Manrope-SemiBold',
     }

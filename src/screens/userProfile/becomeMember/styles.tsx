@@ -10,6 +10,23 @@ export default StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
+    height: 520,
+    width: 320,
+    borderRadius: 14,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 4.65,
+
+    elevation: 8,
+    alignSelf: 'center',
+    backgroundColor: colors.white,
+    marginTop: 30,
+    paddingVertical: 20,
+    paddingHorizontal: 20,
   },
   monthly: {
     fontFamily: fonts.semiBold,
@@ -19,14 +36,15 @@ export default StyleSheet.create({
   },
   priority: {
     fontFamily: fonts.semiBold,
-    fontSize: 14,
+    fontSize: 13,
     color: colors.premierGray,
     borderBottomColor: colors.premierGray,
+    width: 262,
     borderBottomWidth: 1,
     borderStyle: 'dashed',
-    lineHeight: 28,
-    paddingVertical: 20,
-    alignSelf: 'center',
+    textAlign: 'center',
+    paddingTop:15,
+    paddingBottom:15
   },
 
   crown: {
@@ -36,8 +54,8 @@ export default StyleSheet.create({
   },
   charges: {
     fontFamily: fonts.bold,
-    fontSize: 24,
+    fontSize: 22,
     color: colors.blue,
-    paddingVertical: 20,
+  
   },
 });

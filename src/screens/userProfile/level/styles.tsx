@@ -12,14 +12,18 @@ export default StyleSheet.create({
     width: 270,
     height: 8,
     backgroundColor: colors.category,
-    marginTop: 30,
+    borderRadius:60,
+    marginTop:30
+
   },
   level: {
     borderColor: colors.blue,
-    borderWidth: 2,
+    borderWidth:1,
     width: 98,
     height: 8,
     backgroundColor: colors.blue,
+    borderRadius:60,
+
   },
   badge: {
     height: 50,
@@ -30,12 +34,15 @@ export default StyleSheet.create({
     height: 33,
     width: 33,
     resizeMode: 'contain',
+    position:'absolute',
+    left:'35%'
   },
+
   row: {
     flexDirection: 'row',
-    alignItems: 'center',
     paddingHorizontal: 20,
-    flex: 1,
+    marginBottom:40,
+  
   },
   order: {
     fontFamily: fonts.semiBold,
@@ -48,18 +55,15 @@ export default StyleSheet.create({
     color: colors.gray3,
     lineHeight: 22,
     paddingVertical: 10,
-    paddingHorizontal: 20,
-    backgroundColor:'yellow',
+    width:'80%',
+  
   },
   orderview: {
+    width:'100%',
     flexDirection: 'column',
-    borderTopColor: colors.subcategory,
-    borderTopWidth: 1,
-    marginTop: 20,
     paddingVertical: 15,
     alignSelf: 'center',
-    flex: 1,
-    backgroundColor:'pink'
+    paddingHorizontal:20,
   },
   number: {
     fontFamily: fonts.semiBold,
@@ -70,6 +74,13 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
   },
+  levelText:{
+    fontFamily: fonts.semiBold,
+    fontSize: 10,
+    color: colors.black,
+    textAlign:'right',
+    paddingRight:35
+  },
+
 });

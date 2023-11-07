@@ -6,24 +6,24 @@ export default StyleSheet.create({
     backgroundColor: colors.white,
     flex: 1,
   },
-  headerview:{
-    paddingHorizontal:20,
-    justifyContent:'space-between',
-    flexDirection:'row',
-    alignItems:'center',
-    paddingTop:20
-        },
-        text:{
-    fontFamily:fonts.extraBold,
-    fontSize:24,
-    color:colors.black
-        },
-        imageview:{
-    height:24,
-    width:24,
-    resizeMode:'contain'
-        },
-        
+  headerview: {
+    paddingHorizontal: 20,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingTop: 20,
+  },
+  text: {
+    fontFamily: fonts.extraBold,
+    fontSize: 24,
+    color: colors.black,
+  },
+  imageview: {
+    height: 24,
+    width: 24,
+    resizeMode: 'contain',
+  },
+
   rowview: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -73,17 +73,19 @@ export default StyleSheet.create({
   },
   column: {
     flexDirection: 'column',
+    paddingLeft:10
   },
   profileItems: {
     height: 96,
-    width: 170,
+    width: 160,
     borderColor: colors.box,
     borderWidth: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 15,
-    margin: 10,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
     borderRadius: 8,
-    flex: 1,
+  },
+  boxView: {
+    padding: 10,
   },
 
   items: {
@@ -91,26 +93,27 @@ export default StyleSheet.create({
     fontSize: 12,
     color: colors.black,
     lineHeight: 18,
+    fontWeight:'600',
+    paddingBottom:5
   },
   details: {
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.black,
     lineHeight: 16,
-
   },
-  settingsView:{
-justifyContent:'space-between',
-flexDirection:'row',
-paddingHorizontal:20,
-paddingVertical:20,
-borderBottomColor:colors.box,
-borderBottomWidth:1
+  settingsView: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    borderBottomColor: colors.box,
+    borderBottomWidth: 1,
   },
-  itemtext:{
-    fontFamily:fonts.semiBold,
-    fontSize:12,
-    color:colors.black,
-    paddingLeft:20
-  }
+  itemtext: {
+    fontFamily: fonts.semiBold,
+    fontSize: 12,
+    color: colors.black,
+    paddingLeft: 20,
+  },
 });

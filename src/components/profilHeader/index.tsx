@@ -3,26 +3,23 @@ import {View, Text, Image} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 
-const ProfileHeader = ({text, bell, centerheading, mainheading}) => {
+const ProfileHeader = ({heading, bell, centerheading, subheading}) => {
   return (
     <View>
       <View style={styles.headerview}>
         <View style={styles.arrowBox}>
           <Image style={styles.imageview} source={images.backarrow} />
         </View>
-        <Text style={styles.text}>{text}</Text>
+        <Text style={styles.text}>{heading}</Text>
         {bell ? (
           <Image style={styles.imageview} source={images.bell} />
         ) : (
           <Image style={styles.imageview} />
         )}
       </View>
-      {centerheading &&(
-        <Text style={styles.heading}>{mainheading}</Text>)
-     
-       }
-        </View>
-    
+      {centerheading && <Text style={styles.heading}>{centerheading}</Text>}
+      {subheading && <Text style={styles.subheading}>{subheading}</Text>}
+    </View>
   );
 };
 

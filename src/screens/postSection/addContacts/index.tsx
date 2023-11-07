@@ -29,11 +29,16 @@ const renderJobs = ({item}) => {
 const AddContacts = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <PostHeader />
+      <View style={styles.addacountHeader}>
+        <Image style={styles.close} source={images.close} />
+        <Text style={styles.addText}>Add contact</Text>
+        <Text style={styles.addText}></Text>
+      </View>
       <View style={styles.searchbar}>
         <Image style={styles.searchimage} source={images.Frame} />
         <Text style={styles.search}>Search by name</Text>
       </View>
+
       <FlatList renderItem={renderJobs} data={data} />
     </SafeAreaView>
   );
