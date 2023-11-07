@@ -5,15 +5,17 @@ import {colors, images} from '../../utils';
 import {FlatList} from 'react-native';
 import {jobs} from './constant';
 
-const HomeJobsPortal = () => {
+const HomeJobsPortal = ({data, getSelectedTab}) => {
   const [selectedTab, setTab] = useState(0);
-
-  const onPress = val => (e: any) => setTab(val);
+  const onPress = (val, item) => (e: any) => {
+    setTab(val);
+    getSelectedTab(item);
+  };
 
   const renderitem = ({item, tintcolor, index}) => {
     return (
       <Pressable
-        onPress={onPress(index)}
+        onPress={onPress(index, item)}
         key={item.jobs}
         style={styles.jobsView}>
         <Image
@@ -47,7 +49,11 @@ const HomeJobsPortal = () => {
   };
   return (
     <View>
-      <FlatList renderItem={renderitem} data={jobs} numColumns={3} />
+      <FlatList
+        renderItem={renderitem}
+        data={data ? data : jobs}
+        numColumns={3}
+      />
     </View>
   );
 };

@@ -22,8 +22,8 @@ import InformationTab from './informationTab';
 import DocumentTab from './documentTab';
 const JobInformation = () => {
   const [visitbility, setVisibility] = useState(false);
-
   const onSelectDate = () => setVisibility(!visitbility);
+
   return (
     <SafeAreaView style={styles.pageView}>
       <ScrollView style={{marginBottom: 60}}>

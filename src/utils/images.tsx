@@ -89,4 +89,6 @@ export default {
   newDoc: require('../assets/images/newDoc.png'),
   map: require('../assets/images/map.png'),
   docs: require('../assets/images/docs.png'),
+  certificate: require('../assets/images/certificatea.png'),
+  heart: require('../assets/images/heart.png'),
 };

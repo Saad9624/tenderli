@@ -6,14 +6,24 @@ import fontSize from '../../utils/fontSize';
 const HeaderSection = ({data}) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.hiringText}>{data?.heading}</Text>
+      <View style={styles.rowJustify}>
+        <Text style={styles.hiringText}>{data?.heading}</Text>
+        {data?.price && (
+          <View style={styles.rowAlign}>
+            <Text style={styles.price}>{data?.price}</Text>
+            <Text style={styles.perMonth}>/ per month</Text>
+          </View>
+        )}
+      </View>
       <View style={styles.row}>
         <Text style={styles.detail}>{data?.detail}</Text>
       </View>
-      <View style={{flexDirection: 'row', marginTop: 5}}>
-        <Image style={styles.language} source={images.languages} />
-        <Text style={styles.translation}> See Translation</Text>
-      </View>
+      {data?.showTranslation && (
+        <View style={{flexDirection: 'row', marginTop: 5}}>
+          <Image style={styles.language} source={images.languages} />
+          <Text style={styles.translation}> See Translation</Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -25,7 +35,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.semiBold,
     fontSize: fontSize.large,
     color: colors.darkgrey,
-    paddingTop: 10,
   },
   detail: {
     fontFamily: fonts.regular,
@@ -79,5 +88,27 @@ const styles = StyleSheet.create({
     fontSize: 12,
     paddingVertical: 7,
     paddingHorizontal: 15,
+  },
+  price: {
+    fontFamily: fonts.extraBold,
+    color: colors.blue,
+    fontSize: fontSize.xlarge,
+    alignSelf: 'flex-end',
+  },
+  perMonth: {
+    fontFamily: fonts.semiBold,
+    color: '#717171',
+    fontSize: fontSize.mini,
+    paddingLeft: 5,
+  },
+  rowAlign: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  rowJustify: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    paddingTop: 10,
   },
 });

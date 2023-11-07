@@ -27,3 +27,6 @@ export {default as LocationComponent} from './locationComponent';
 export {default as TenderSecureView} from './tenderSecureView';
 export {default as Line} from './line';
 export {default as CalendarModal} from './calendarModal';
+export {default as ConsultancyItem} from './consultancyItem';
+export {default as UserNameView} from './userNameView';
+export {default as OnlineProfileView} from './onlineProfileView';

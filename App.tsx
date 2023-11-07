@@ -1,6 +1,6 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 
-import {View, Text} from 'react-native';
+import {View, Text, LogBox} from 'react-native';
 import {
   SocialLogin,
   SignUp,
@@ -44,10 +44,16 @@ import {
   EditProfileInfo,
   NotificationSettings,
   Level,
+  ServiceLandingScreen,
+  ServicePostDetail,
 } from './src/screens';
 
 const App = () => {
-  return <JobsInformation />;
+  useEffect(() => {
+    LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
+  }, []);
+
+  return <ServiceLandingScreen />;
 };
 
 export default App;

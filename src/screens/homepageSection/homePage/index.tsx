@@ -28,36 +28,34 @@ const HomePage = () => {
   const onPressTab = val => (e: any) => setTab(val);
   return (
     <SafeAreaView style={styles.pageView}>
-      <ScrollView>
-        <SearchBar
-          mainText="Search"
-          subText="People Company . Event"
-          image={images.Frame}
+      <SearchBar
+        mainText="Search"
+        subText="People Company . Event"
+        image={images.Frame}
+      />
+
+      <View style={styles.tabView}>
+        <Tab
+          onPress={onPressTab(0)}
+          text="Stream"
+          image={images.stream}
+          backgroundcolor={tab == 0 ? colors.blue : colors.white}
+          borderColor={colors.blue}
+          textcolor={tab == 0 ? colors.white : colors.blue}
+          tintColor={tab == 0 ? colors.white : colors.blue}
         />
+        <Tab
+          onPress={onPressTab(1)}
+          text="Jobs"
+          backgroundcolor={tab == 1 ? colors.blue : colors.white}
+          image={images.work}
+          borderColor={colors.blue}
+          textcolor={tab == 1 ? colors.white : colors.blue}
+          tintColor={tab == 1 ? colors.white : colors.blue}
+        />
+      </View>
 
-        <View style={styles.tabView}>
-          <Tab
-            onPress={onPressTab(0)}
-            text="Stream"
-            image={images.stream}
-            backgroundcolor={tab == 0 ? colors.blue : colors.white}
-            borderColor={colors.blue}
-            textcolor={tab == 0 ? colors.white : colors.blue}
-            tintColor={tab == 0 ? colors.white : colors.blue}
-          />
-          <Tab
-            onPress={onPressTab(1)}
-            text="Jobs"
-            backgroundcolor={tab == 1 ? colors.blue : colors.white}
-            image={images.work}
-            borderColor={colors.blue}
-            textcolor={tab == 1 ? colors.white : colors.blue}
-            tintColor={tab == 1 ? colors.white : colors.blue}
-          />
-        </View>
-
-        {tab == 0 ? <FlatList data={data} renderItem={renderItem} /> : <Jobs />}
-      </ScrollView>
+      {tab == 0 ? <FlatList data={data} renderItem={renderItem} /> : <Jobs />}
     </SafeAreaView>
   );
 };

@@ -21,16 +21,14 @@ const Jobs = () => {
     );
   };
   return (
-    <View style={styles.pageView}>
-      <ScrollView>
-        <HomeJobsPortal />
-        <JobCategories />
+    <SafeAreaView style={styles.pageView}>
+      <HomeJobsPortal />
+      <JobCategories />
 
-        <JobRequest mainText="Job Requests" subText="07 Sub-Categories" />
+      <JobRequest mainText="Job Requests" subText="07 Sub-Categories" />
 
-        <FlatList data={data} renderItem={renderItem} />
-      </ScrollView>
-    </View>
+      <FlatList data={data} renderItem={renderItem} />
+    </SafeAreaView>
   );
 };
 

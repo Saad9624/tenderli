@@ -3,8 +3,8 @@ import styles from './styles';
 import {SafeAreaView, ScrollView, View, Image, Text} from 'react-native';
 import {images} from '../../../utils';
 import {ReviewDetail} from '../../../components';
-import {data} from './constant';
 import {FlatList} from 'react-native';
+import {REviewData} from '../../../utils/contants';
 
 const renderItem = ({item}) => {
   return (
@@ -27,7 +27,7 @@ const Reviews = () => {
           <Image style={styles.ratingstar} source={images.ratingstar} />
           <Text style={styles.ratingText}>4.94 . 17 Reviews</Text>
         </View>
-        <FlatList data={data} renderItem={renderItem} />
+        <FlatList data={REviewData} renderItem={renderItem} />
       </ScrollView>
     </SafeAreaView>
   );

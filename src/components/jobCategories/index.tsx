@@ -55,17 +55,19 @@ const JobCategories = ({}) => {
   };
 
   return (
-    <FlatList
-      style={{
-        borderBottomColor: colors.borderGray,
-        borderBottomWidth: 1,
-        paddingStart: 15,
-      }}
-      showsHorizontalScrollIndicator={false}
-      horizontal
-      renderItem={renderItem}
-      data={categories}
-    />
+    <View>
+      <FlatList
+        style={{
+          borderBottomColor: colors.borderGray,
+          borderBottomWidth: 1,
+          paddingStart: 15,
+        }}
+        showsHorizontalScrollIndicator={false}
+        horizontal
+        renderItem={renderItem}
+        data={categories}
+      />
+    </View>
   );
 };
 

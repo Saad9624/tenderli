@@ -37,7 +37,7 @@ const AdvistorSection = ({}) => {
   };
 
   return (
-    <View>
+    <View style={styles.container}>
       <BreadCrumb heading="Meet the Advertiser" />
       <View style={styles.meetadviserView}>
         <Image style={styles.meetadviserimage} source={images.adviser} />
@@ -48,6 +48,7 @@ const AdvistorSection = ({}) => {
         </View>
       </View>
       <FlatList
+        nestedScrollEnabled
         style={{marginTop: 30, alignSelf: 'center'}}
         data={data}
         renderItem={renderItem}
@@ -139,5 +140,8 @@ const styles = StyleSheet.create({
   jobPoster: {
     color: colors.blue,
     fontFamily: fonts.semiBold,
+  },
+  container: {
+    paddingBottom: 30,
   },
 });

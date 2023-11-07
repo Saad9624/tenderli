@@ -15,7 +15,8 @@
     "react-native": "0.67.2",
     "react-native-calendars": "^1.1302.0",
     "react-native-maps": "^1.8.0",
-    "react-native-modal": "^13.0.1"
+    "react-native-modal": "^13.0.1",
+    "react-native-ratings": "^8.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7.12.9",

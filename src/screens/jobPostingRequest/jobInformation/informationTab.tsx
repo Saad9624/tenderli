@@ -9,34 +9,10 @@ import {
 } from '../../../components';
 import {colors, fonts, images} from '../../../utils';
 import fontSize from '../../../utils/fontSize';
-import {data} from '../reviews/constant';
 import {WIDTH} from '../../../utils/contants';
+import {ReviewSection} from '../../../common';
 
-const InformationTab = () => {
-  const renderItem = ({item}) => {
-    return (
-      <View style={styles.reviewDetail}>
-        <Text style={styles.detail} numberOfLines={3}>
-          {item.subdetails}
-        </Text>
-        <View style={styles.simpleRow}>
-          <Text style={styles.showMore}>Show more</Text>
-          <Image style={styles.showMoreBtn} source={images.DownArrowkey} />
-        </View>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
-          <Image style={styles.imageView} source={images.courtney} />
-          <View>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Text style={styles.name}>{'Emma'}</Text>
-              <Image style={styles.logo} source={images.tLogo} />
-            </View>
-            <Text style={styles.date}>{'February 2023'}</Text>
-          </View>
-        </View>
-      </View>
-    );
-  };
-
+const InformationTab = ({showMessageBtn, isServiceDetail}) => {
   return (
     <View style={styles.tabContainer}>
       <BreadCrum style={{paddingHorizontal: 0}} heading={'About this Job'} />
@@ -57,38 +33,48 @@ const InformationTab = () => {
         <Pressable style={styles.collapseBtn}>
           <Text style={styles.collapseText}>Collapse</Text>
         </Pressable>
-        <Pressable style={styles.askBtn}>
-          <Text style={styles.askText}>Ask a Question to Advertiser</Text>
-        </Pressable>
+        {showMessageBtn ? (
+          <Pressable style={styles.askBtn}>
+            <Text style={styles.askText}>Message</Text>
+          </Pressable>
+        ) : (
+          <Pressable style={styles.askBtn}>
+            <Text style={styles.askText}>Ask a Question to Advertiser</Text>
+          </Pressable>
+        )}
       </View>
 
-      <View style={styles.deadLine}>
-        <Text style={styles.h1}>Tender Deadline</Text>
-        <Text style={styles.h2}>01 - 05 Sep</Text>
-      </View>
-      <View style={styles.deadLine}>
-        <Text style={styles.h1}>Country & City </Text>
-        <Text style={styles.h2}>Islamabad , Pakistan</Text>
-      </View>
+      {!isServiceDetail && (
+        <View style={styles.deadLine}>
+          <Text style={styles.h1}>Tender Deadline</Text>
+          <Text style={styles.h2}>01 - 05 Sep</Text>
+        </View>
+      )}
+      {!isServiceDetail && (
+        <View style={styles.deadLine}>
+          <Text style={styles.h1}>Country & City </Text>
+          <Text style={styles.h2}>Islamabad , Pakistan</Text>
+        </View>
+      )}
+
+      {isServiceDetail && (
+        <View style={styles.deadLine}>
+          <Text style={styles.h1}>Certifications</Text>
+          <View style={styles.certificationRow}>
+            <Image source={images.certificate} style={styles.certificate} />
+            <View>
+              <Text style={styles.certificteName}>Silver Coin Awarded</Text>
+              <Text style={styles.companyName}>
+                Best Software Company of USA
+              </Text>
+              <Text style={styles.date}>2014 - 2018</Text>
+            </View>
+          </View>
+        </View>
+      )}
       <LocationComponent />
-      <View style={styles.row}>
-        <Image style={styles.ratingstar} source={images.ratingstar} />
-        <Text style={styles.ratingText}>4.94 . 17 Reviews</Text>
-      </View>
 
-      <FlatList
-        nestedScrollEnabled
-        showsHorizontalScrollIndicator={false}
-        horizontal
-        data={data}
-        renderItem={renderItem}
-      />
-
-      <Button
-        textColor={colors.blue}
-        style={styles.btn}
-        text="Show all 17 reviews"
-      />
+      <ReviewSection />
 
       <View style={styles.simpleRow}>
         <Image style={styles.language} source={images.languages} />
@@ -97,6 +83,16 @@ const InformationTab = () => {
           <Text style={styles.originalContent}> Show Original Language</Text>
         </Text>
       </View>
+
+      {isServiceDetail && (
+        <View style={styles.deadLine}>
+          <Text style={styles.h1}>Cancellation Policy</Text>
+          <Text style={styles.h2}>
+            Lorem Ipsum is simply dummy text of the printing and typesetting
+            industry.
+          </Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -107,14 +103,14 @@ const styles = StyleSheet.create({
   desc: {
     lineHeight: 24,
     fontFamily: fonts.regular,
-    fontSize: fontSize.medium,
+    fontSize: fontSize.small,
     color: '#717171',
   },
   rowJustified: {
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
-    marginVertical: 10,
+    marginVertical: 15,
   },
   simpleRow: {
     flexDirection: 'row',
@@ -265,5 +261,27 @@ const styles = StyleSheet.create({
     fontSize: fontSize.small,
     color: 'black',
     textDecorationLine: 'underline',
+  },
+  certificationRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 15,
+  },
+  certificate: {
+    resizeMode: 'contain',
+    height: 60,
+    width: 60,
+    marginRight: 10,
+  },
+  certificteName: {
+    color: 'black',
+    fontFamily: fonts.semiBold,
+    fontSize: fontSize.medium,
+  },
+  companyName: {
+    color: 'black',
+    fontFamily: fonts.regular,
+    fontSize: fontSize.small,
+    marginTop: 2,
   },
 });

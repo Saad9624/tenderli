@@ -41,4 +41,5 @@ export {default as MyProfile} from './userProfile/myProfile';
 export {default as EditProfileInfo} from './userProfile/editProfileInfo';
 export {default as NotificationSettings} from './userProfile/notificationSettings';
 export {default as Level} from './userProfile/level';
-
+export {default as ServiceLandingScreen} from './serviceModule/serviceLandingScreen';
+export {default as ServicePostDetail} from './serviceModule/servicePostDetail';
