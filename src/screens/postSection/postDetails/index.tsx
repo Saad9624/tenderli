@@ -9,9 +9,33 @@ import {
   View,
 } from 'react-native';
 import {colors, images} from '../../../utils';
-import {DescriptionBox, Input, PostHeader} from '../../../components';
-import TabHeader from '../../../components/tabheader';
-
+import {
+  DescriptionBox,
+  Input,
+  PostHeader,
+  LocationTabBar,
+} from '../../../components';
+import {data, details} from './constant';
+import {FlatList} from 'react-native';
+const renderItem = ({item}) => {
+  return (
+    <Input
+      tabHeader={item.tabheader}
+      placeHolder={item.tabinput}
+      headrefontsize={14}
+      borderheight={52}
+      borderColor={colors.borderGray}
+      textcolor={colors.gray}
+      textfontsize={13}
+      image={item.image}
+      imageHeight={18}
+      imageWidth={18}
+      changeremove={item.choose}
+      sidetextcolor={colors.blue}
+      tintcolor={colors.blue}
+    />
+  );
+};
 const PostDetails = () => {
   return (
     <SafeAreaView style={styles.pageView}>
@@ -21,28 +45,23 @@ const PostDetails = () => {
         textcolor={colors.white}
       />
       <ScrollView>
-        <ImageBackground style={styles.rectangle} source={images.Maskgroup}>
-          <Image style={styles.camera} source={images.camera} />
+        <View style={styles.boxview}>
+                  <ImageBackground style={styles.rectangle} source={images.Maskgroup}>
+          <Image style={styles.camera} source={images.camimage} />
           <Text style={styles.text}>Add a new photo or video</Text>
         </ImageBackground>
-        <Input
-          tabHeader="Name of the Job *"
-          placeHolder="Full Stack Developer"
-        />
+        </View>
 
-        <Input
-          tabHeader="Location *"
-          placeHolder="St-14, Main Light Street"
-          image={images.mapPin}
-        />
+      <FlatList data={data} renderItem={renderItem} />
+
         <Text style={styles.locationtext}>use current location</Text>
         <View style={styles.row}>
-          <TabHeader
+          <LocationTabBar
             tabHeader="Country"
             placeHolder="Select"
             image={images.action}
           />
-          <TabHeader
+          <LocationTabBar
             tabHeader="City"
             placeHolder="Select"
             image={images.action}
@@ -51,22 +70,14 @@ const PostDetails = () => {
         <DescriptionBox
           tabHeader="Description *"
           placeHolder="I’m looking for recomme3dations for professionals who
-        can help me with a few projects."
+          can help me with a few projects."
         />
         <View style={styles.rowview}>
           <Text style={styles.botomtext}>25 character minimum</Text>
           <Text style={styles.botomtext}>0/750</Text>
         </View>
-        <Input
-          tabHeader="File types you can add"
-          placeHolder="pdf, word,excel, power point, dwg, kml, kmz"
-        />
+        <FlatList data={details} renderItem={renderItem} />
 
-        <Input
-          tabHeader="Deadline for bidding"
-          placeHolder="12/3/2023"
-          image={images.calendarDays}
-        />
         <View style={styles.bottomtext}>
           <Text style={styles.tendertext}>Tender Secure</Text>
           <View style={styles.row}>

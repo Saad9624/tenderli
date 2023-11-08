@@ -11,10 +11,12 @@ export default StyleSheet.create({
     width:75,
     borderColor:colors.borderGray,
     borderWidth:1,
-    borderRadius:4,
+    borderRadius:6,
     justifyContent:'center',
     alignItems:'center',
-    margin:5,
+   
   },
-
+  code:{
+marginLeft:10,
+  }
 })

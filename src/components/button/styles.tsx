@@ -3,7 +3,7 @@ import {colors, fonts} from '../../utils';
 
 export default StyleSheet.create({
   buttonView: {
-    height: 52,
+    height: 50,
     width: '90%',
     borderColor: colors.black,
     borderWidth: 1,

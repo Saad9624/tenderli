@@ -1,4 +1,3 @@
-import { images } from "../../../utils";
 
 export const data=[
 {
@@ -24,4 +23,11 @@ export const data=[
 
 }
 
+];
+
+export const reminders=[
+    {
+        accountinfo:"Reminders",
+        detail:"On: Email , Push and SMS",
+    },
 ]

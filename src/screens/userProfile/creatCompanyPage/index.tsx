@@ -2,47 +2,69 @@ import React from 'react';
 import styles from './styles';
 import {SafeAreaView, Text, Image, View, ScrollView} from 'react-native';
 import ProfileHeader from '../../../components/profilHeader';
-import {Input, Button, DescriptionBox} from '../../../components';
+import {
+  Input,
+  Button,
+  DescriptionBox,
+  LocationTabBar,
+} from '../../../components';
 import {colors, images} from '../../../utils';
-import TabHeader from '../../../components/tabheader';
+import {data, name, company} from './constant';
+import {FlatList} from 'react-native';
+const renderItem = ({item}) => {
+  return (
+    <Input
+      tabHeader={item.tabheader}
+      placeHolder={item.tabinput}
+      headrefontsize={12}
+      borderheight={50}
+      borderColor={colors.category}
+      textcolor={colors.gray3}
+      textfontsize={12}
+      image={item.image}
+      imageHeight={16}
+      imageWidth={16}
+      helpcircle={item.helpimage}
+    />
+  );
+};
 
 const CreatCompanyPage = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ProfileHeader text="Create company page" />
+      <ProfileHeader heading="Create company page" />
       <ScrollView>
-        <Text style={styles.upload}>Upload Company Logo</Text>
-        <Input placeHolder="Add your organization name" tabHeader="Name" />
+        <View style={styles.rowView}>
+          <View style={styles.uploadlogoBox}>
+            <Image style={styles.rectangle1} source={images.Rectangle} />
+            <Image style={styles.rectangle2} source={images.Rectangle2} />
+            <Image style={styles.rectangle3} source={images.Rectangle} />
+          </View>
+          <Text style={styles.upload}>Upload Company Logo</Text>
+        </View>
+        <FlatList data={name} renderItem={renderItem} />
+
         <DescriptionBox
           tabHeader="About"
           placeHolder="Add about your organization"
         />
-        <Input
-          placeHolder="Add your company address"
-          tabHeader="Company address"
-        />
+        <FlatList data={company} renderItem={renderItem} />
+
         <View style={styles.row}>
-          <TabHeader
+          <LocationTabBar
             tabHeader="Country"
             placeHolder="Select"
             image={images.action}
           />
-          <TabHeader
+          <LocationTabBar
             tabHeader="City"
             placeHolder="Select"
             image={images.action}
           />
         </View>
+        <FlatList data={data} renderItem={renderItem} />
 
-        <Input placeHolder="ex. Information services" tabHeader="Website" />
-        <Input placeHolder="Begin with http:// or www." tabHeader="Industry" />
-        <Input placeHolder="select size" tabHeader="Company size" />
-        <Input
-          placeHolder="Add Tagline"
-          helpcircle={images.helpcircle}
-          tabHeader="Tagline"
-        />
-        <View style={styles.rowView}>
+        <View style={styles.checkview}>
           <Image style={styles.squarechkimage} source={images.checksquare} />
           <Text style={styles.text}>
             I verify that I am an authorized representative of this organization

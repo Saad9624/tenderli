@@ -7,7 +7,7 @@ export default StyleSheet.create({
     flex: 1,
   },
   searchbar: {
-    height: 59,
+    height: 58,
     width: '90%',
     borderColor: colors.jobrequest,
     borderRadius: 28,
@@ -15,12 +15,12 @@ export default StyleSheet.create({
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 6,
     },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    shadowOpacity: 0.39,
+    shadowRadius: 8.3,
 
-    elevation: 5,
+    elevation: 13,
     backgroundColor: colors.white,
     flexDirection: 'row',
     alignItems: 'center',
@@ -29,8 +29,8 @@ export default StyleSheet.create({
     marginBottom: 20,
   },
   searchimage: {
-    height: 15,
-    width: 15,
+    height: 18,
+    width: 18,
     resizeMode: 'contain',
   },
   search: {
@@ -60,13 +60,12 @@ export default StyleSheet.create({
     fontSize: 14,
     color: colors.darkgrey,
     marginRight: 5,
-   
   },
   company: {
     fontFamily: fonts.medium,
     fontSize: 12,
     color: colors.black,
-    paddingLeft: 10
+    paddingLeft: 10,
   },
   addtext: {
     fontFamily: fonts.medium,
@@ -77,7 +76,7 @@ export default StyleSheet.create({
     flexDirection: 'column',
   },
   leveltext: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.medium,
     fontSize: 8,
     color: colors.black,
   },
@@ -94,6 +93,22 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
-  nameview: {flexDirection: 'row',
-   alignItems: 'center', paddingLeft: 10,},
+  nameview: {flexDirection: 'row', alignItems: 'center', paddingLeft: 10},
+
+  addacountHeader: {
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    justifyContent: 'space-between',
+    paddingVertical: 20,
+  },
+  close: {
+    height: 22,
+    width: 22,
+    resizeMode: 'contain',
+  },
+  addText: {
+    fontFamily: fonts.bold,
+    fontSize: 16,
+    color: colors.black,
+  },
 });

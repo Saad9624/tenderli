@@ -16,11 +16,12 @@ export default StyleSheet.create({
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
     paddingHorizontal: 20,
+    alignItems:'center',
+    marginBottom:40
   },
   time: {
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.medium,
     fontSize: 14,
     color: colors.gray3,
   },
@@ -32,11 +33,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderRadius: 60,
-    marginTop: 20,
   },
 
   edit: {
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.medium,
     fontSize: 14,
     color: colors.blue,
     paddingLeft: 5,
@@ -50,4 +50,20 @@ export default StyleSheet.create({
     width: 18,
     resizeMode: 'contain',
   },
+  calenderbox:{
+    height:340,
+    width:340,
+    borderColor:colors.border,
+    borderWidth:1,
+    borderRadius:10,
+    alignSelf:'center',
+    paddingHorizontal:20,
+    paddingVertical:20
+  },
+  calender:{
+    height:300,
+    width:320,
+    resizeMode:'contain',
+    alignSelf:'center'
+  }
 });

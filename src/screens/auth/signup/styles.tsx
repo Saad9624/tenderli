@@ -15,8 +15,6 @@ export default StyleSheet.create({
   forgetView: {
     alignSelf: 'flex-end',
     paddingHorizontal: 20,
- 
-    paddingTop: 20,
     marginBottom: 20,
   },
 });

@@ -8,7 +8,7 @@ export default StyleSheet.create({
   },
   notice: {
     fontFamily: fonts.extraBold,
-    fontSize: 24,
+    fontSize: 22,
     color: colors.black,
     alignSelf: 'center',
     marginTop: 20,

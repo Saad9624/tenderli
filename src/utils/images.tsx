@@ -94,4 +94,9 @@ export default {
   backgroundHeader: require('../assets/images/backgroundHeader.png'),
   company: require('../assets/images/company.png'),
   report: require('../assets/images/report.png'),
+  Rectangle: require('../assets/images/Rectangle1.png'),
+  Rectangle2: require('../assets/images/Rectangle2.png'),
+  screen: require('../assets/images/screen.png'),
+  calender: require('../assets/images/calender.png'),
+  camimage: require('../assets/images/camimage.png'),
 };

@@ -16,15 +16,6 @@ export const data=[
         images:images.barchart
 
     },
-    {
-        jobitem:'Documents',
-        images:images.scrolltext
-
-    },
-    {
-        jobitem:'Events',
-        images:images.calendarDays
-
-    },
+ 
  
 ]

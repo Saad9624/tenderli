@@ -2,7 +2,7 @@ import React from 'react';
 import {View, Text} from 'react-native';
 import styles from './styles';
 
-const UserProfilTab = ({text, back, addtab, backgroundcolor}) => {
+const UserBottomTab = ({text, back, addtab, backgroundcolor}) => {
   return (
     <View style={styles.tabview}>
       {back && <Text style={styles.back}>{back}</Text>}
@@ -10,6 +10,7 @@ const UserProfilTab = ({text, back, addtab, backgroundcolor}) => {
         <View style={styles.addtab}>
           <Text style={styles.addmore}>Add More</Text>
         </View>
+   
       )}
       <View style={[styles.nexttab, {backgroundColor: backgroundcolor}]}>
         <Text style={styles.next}>{text}</Text>
@@ -18,4 +19,4 @@ const UserProfilTab = ({text, back, addtab, backgroundcolor}) => {
   );
 };
 
-export default UserProfilTab;
+export default UserBottomTab;

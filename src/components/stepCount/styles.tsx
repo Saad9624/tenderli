@@ -4,9 +4,9 @@ import {colors, fonts} from '../../utils';
 export default StyleSheet.create({
   stepCountView: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
     flex: 1,
     marginRight: 5,
+    alignSelf: 'center',
   },
   circle: {
     height: 31,
@@ -19,13 +19,12 @@ export default StyleSheet.create({
   },
   numbers: {
     fontFamily: fonts.medium,
-    fontSize: 15,
+    fontSize: 14,
     color: colors.gray3,
   },
   line: {
     backgroundColor: colors.border,
     height: 1,
-    flex: 1,
     width: 20,
   },
   text: {

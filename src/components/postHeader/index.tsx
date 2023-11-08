@@ -1,7 +1,7 @@
 import React from 'react';
 import {View, Text, Image} from 'react-native';
 import styles from './styles';
-import {colors, images} from '../../utils';
+import { images} from '../../utils';
 
 const PostHeader = ({backgroundColor,bordercolor,textcolor}) => {
   return (
@@ -10,6 +10,7 @@ const PostHeader = ({backgroundColor,bordercolor,textcolor}) => {
         <Image style={styles.close} source={images.close} />
         <Image style={styles.postuser} source={images.postuserimage} />
       </View>
+
       <View style={[styles.tabview,{
         backgroundColor:backgroundColor,
         borderColor:bordercolor

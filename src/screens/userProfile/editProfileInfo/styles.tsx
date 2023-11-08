@@ -17,39 +17,53 @@ export default StyleSheet.create({
     marginTop: 30,
   },
   jtext: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.extraBold,
     fontSize: 28,
     color: colors.white,
+    paddingBottom: 10,
   },
-  addtext:{
-    fontFamily:fonts.light,
-    fontSize:12,
-    color:colors.black,
-    paddingLeft:5
+  add: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.black,
+    marginLeft: 5,
   },
-  addtab:{
-    height:31,
-    width:77,
-    borderRadius:50,
-    borderColor:colors.box,
-    shadowColor: "#000",
-shadowOffset: {
-	width: 0,
-	height: 1,
-},
-shadowOpacity: 0.22,
-shadowRadius: 2.22,
+  addtab: {
+    height: 30,
+    width: 77,
+    borderColor: colors.white,
+    borderRadius: 50,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    backgroundColor: colors.white,
+    flexDirection: 'row',
+    position: 'absolute',
+    bottom: 0,
 
-elevation: 3,
-justifyContent:'center',
-alignItems:'center',
-alignSelf:'center',
-backgroundColor:colors.white,
-flexDirection:'row',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.22,
+    shadowRadius: 2.22,
+
+    elevation: 3,
   },
-  camera:{
-    height:16,
-    width:16,
-    resizeMode:'contain'
-  }
-})
+  cameraimage: {
+    height: 16,
+    width: 16,
+    resizeMode: 'contain',
+  },
+  edit: {
+    fontFamily: fonts.medium,
+    fontSize: 18,
+    color: colors.black,
+    textDecorationLine: 'underline',
+    textAlign: 'right',
+    paddingHorizontal: 20,
+    marginTop: 20,
+  },
+});

@@ -9,9 +9,12 @@ import {FlatList} from 'react-native';
 const codes = [{number: '5'}, {number: '2'}, {number: '6'}, {number: '1'}];
 const renderItem = ({item}) => {
   return (
-    <View style={styles.codeView}>
+    <View style={styles.code}>  
+        <View style={styles.codeView}>
       <Text>{item.number}</Text>
     </View>
+    </View>
+
   );
 };
 const Verify = () => {

@@ -4,20 +4,20 @@ import {colors, fonts} from '../../utils';
 export default StyleSheet.create({
   container: {
     borderColor: colors.borderGray,
-    height: 52,
     width: '90%',
-    borderRadius: 4,
-    padding: 5,
+    borderRadius:8,
     alignSelf: 'center',
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    paddingHorizontal: 15,
   },
   input: {
     color: colors.gray3,
     fontSize: 12,
     fontFamily: fonts.regular,
+    width: '80%',
   },
   tabHeader: {
     fontSize: 14,
@@ -33,7 +33,7 @@ export default StyleSheet.create({
   textin: {
     fontSize: 12,
     color: colors.blue,
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.medium,
     textDecorationLine: 'underline',
     paddingRight: 5,
   },
@@ -42,14 +42,27 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingBottom: 10,
+    paddingBottom: 15,
     paddingTop: 15,
     width: '100%',
   },
   change: {
     fontSize: 12,
     color: colors.black,
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.medium,
     textDecorationLine: 'underline',
   },
+  helpcircleimage: {
+    height: 18,
+    width: 18,
+    resizeMode: 'contain',
+    tintColor: colors.blue,
+    marginLeft: 5,
+  },
+  register:{
+    color: colors.gray3,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+
+  }
 });

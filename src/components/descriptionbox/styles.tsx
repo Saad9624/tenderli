@@ -3,22 +3,26 @@ import {colors, fonts} from '../../utils';
 
 export default StyleSheet.create({
   container: {
-    borderColor: colors.borderGray,
-    height: 115,
+    borderColor: colors.category,
+    height: 110,
     width: '90%',
-    borderRadius: 4,
+    borderRadius: 6,
     alignSelf: 'center',
     borderWidth: 1,
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
+    alignItems:'center',
+  
   },
   input: {
     color: colors.gray3,
-    fontSize: 12,
+    fontSize: 10,
     fontFamily: fonts.regular,
+    lineHeight:22,
+    width:'100%',
   },
   tabHeader: {
-    fontSize: 14,
-    color: colors.lightBlack,
+    fontSize: 12,
+    color: colors.black,
     fontFamily: fonts.semiBold,
     paddingHorizontal: 20,
     paddingBottom: 10,
@@ -30,4 +34,12 @@ export default StyleSheet.create({
     width: 18,
     resizeMode: 'contain',
   },
+  countView:{
+    color: colors.gray3,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    textAlign:'right',
+    paddingHorizontal:20,
+    paddingTop:5
+  }
 });

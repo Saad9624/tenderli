@@ -18,7 +18,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
     justifyContent: 'space-between',
-    paddingVertical: 20,
+    paddingVertical: 15,
     alignItems: 'center',
   },
   policyitem: {
@@ -33,7 +33,7 @@ export default StyleSheet.create({
     paddingVertical: 5,
   },
   edit: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.black,
     textDecorationLine: 'underline',

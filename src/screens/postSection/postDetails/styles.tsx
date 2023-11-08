@@ -8,10 +8,9 @@ export default StyleSheet.create({
   },
   rectangle: {
     height: 150,
-    width: 320,
+    width: 325,
     resizeMode: 'contain',
     alignSelf: 'center',
-    marginTop: 20,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -20,18 +19,21 @@ export default StyleSheet.create({
     height: 24,
     width: 24,
     resizeMode: 'contain',
+    tintColor:colors.blue
+
   },
   text: {
     fontFamily: fonts.light,
     fontSize: 11,
     color: colors.black,
+    marginBottom:30
   },
   bottomtext: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingVertical: 30,
+    paddingVertical:20,
   },
   tendertext: {
     fontFamily: fonts.semiBold,
@@ -107,4 +109,13 @@ export default StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
   },
+  boxview:{
+    height:195,
+    width:"90%",
+    borderColor:colors.box,
+    borderRadius:8,
+    borderWidth:1,
+    alignSelf:'center',
+    marginTop:20
+  }
 });
