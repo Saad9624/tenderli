@@ -50,3 +50,7 @@ export {default as CompanyDetail} from './company/companyDetail';
 export {default as MyJobs} from './Jobs/myJobs';
 export {default as JobDetail} from './Jobs/jobDetail';
 export {default as BidRecieve} from './Jobs/bidRecieve';
+export {default as EditJob} from './Jobs/editJob';
+
+//Chat Module
+export {default as Chat} from './chatModule/chat';

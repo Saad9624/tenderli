@@ -8,3 +8,4 @@ export {default as ExperienceItem} from './experienceItem';
 export {default as PortfolioTab} from './portfolioTab';
 export {default as Certificate} from './certificate';
 export {default as BottomSheet} from './bottomSheet';
+export {default as NewInput} from './newInput';

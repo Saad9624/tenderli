@@ -52,6 +52,8 @@ import {
   MyJobs,
   JobDetail,
   BidRecieve,
+  Chat,
+  EditJob,
 } from './src/screens';
 
 const App = () => {
@@ -59,7 +61,7 @@ const App = () => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <JobDetail />;
+  return <EditJob />;
 };
 
 export default App;

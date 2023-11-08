@@ -112,4 +112,12 @@ export default {
   delete: require('../assets/images/delete.png'),
   sort: require('../assets/images/sort.png'),
   unpublished: require('../assets/images/unpublished.png'),
+  video: require('../assets/images/video.png'),
+  sendMsg: require('../assets/images/sendMsg.png'),
+  paperclip: require('../assets/images/paperclip.png'),
+  gallery: require('../assets/images/gallery.png'),
+  downArrow: require('../assets/images/downArrow.png'),
+  calendarBlue: require('../assets/images/calendarBlue.png'),
+  pdf: require('../assets/images/pdf.png'),
+  remove: require('../assets/images/remove.png'),
 };

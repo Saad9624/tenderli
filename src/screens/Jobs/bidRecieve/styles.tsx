@@ -1,6 +1,6 @@
 import {StyleSheet} from 'react-native';
 import fontSize from '../../../utils/fontSize';
-import {fonts} from '../../../utils';
+import {colors, fonts} from '../../../utils';
 import {HEIGHT, normalize} from '../../../utils/contants';
 export default StyleSheet.create({
   jobItemContainer: {
@@ -45,6 +45,7 @@ export default StyleSheet.create({
     fontSize: fontSize.medium,
     color: 'black',
     fontFamily: fonts.semiBold,
+    width: '70%',
   },
   jobDesc: {
     fontSize: fontSize.mini,
@@ -144,5 +145,10 @@ export default StyleSheet.create({
     fontFamily: fonts.regular,
     marginTop: 5,
     fontSize: fontSize.medium,
+  },
+  price: {
+    color: colors.blue,
+    fontSize: fontSize.medium,
+    fontFamily: fonts.extraBold,
   },
 });

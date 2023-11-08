@@ -1,0 +1,169 @@
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import React from 'react';
+import {colors, fonts, images} from '../../utils';
+import fontSize from '../../utils/fontSize';
+
+type Prop = {
+  header?: any;
+  placeHolder?: any;
+  dropdown?: any;
+  multiline?: any;
+  isLarge?: any;
+  maxWords?: any;
+  containerStyle?: any;
+  editable?: any;
+  pdf?: any;
+};
+
+const NewInput = ({
+  header,
+  placeHolder,
+  dropdown,
+  multiline,
+  isLarge,
+  maxWords,
+  containerStyle,
+  pdf,
+  editable,
+  date,
+}: Prop) => {
+  return (
+    <View style={[styles.container, containerStyle]}>
+      <Text style={styles.header}>{header}</Text>
+      <View style={[styles.inputBox]}>
+        <TextInput
+          editable={!dropdown && !pdf && !date}
+          placeholderTextColor={'#828282'}
+          style={[
+            styles.inputText,
+            {
+              minHeight: isLarge ? 120 : undefined,
+              lineHeight: isLarge ? 22 : undefined,
+            },
+          ]}
+          multiline={multiline}
+          placeholder={placeHolder}
+        />
+        {dropdown && (
+          <Pressable>
+            <Image style={styles.image} source={images.downArrow} />
+          </Pressable>
+        )}
+        {pdf && (
+          <Pressable>
+            <Text style={styles.choose}>Choose</Text>
+          </Pressable>
+        )}
+        {date && (
+          <Pressable>
+            <Image style={styles.calendar} source={images.calendarBlue} />
+          </Pressable>
+        )}
+      </View>
+      {pdf && (
+        <View style={styles.pdfView}>
+          <View style={styles.row}>
+            <Image source={images.pdf} style={styles.pdf} />
+            <Text style={styles.pdfName}>House_agreement.pdf</Text>
+          </View>
+
+          <Pressable>
+            <Image source={images.remove} style={styles.removePdf} />
+          </Pressable>
+        </View>
+      )}
+      {maxWords && <Text style={styles.maxWords}>Max 0/750 words</Text>}
+    </View>
+  );
+};
+
+export default NewInput;
+
+const styles = StyleSheet.create({
+  inputBox: {
+    borderColor: '#EFEFEF',
+    borderWidth: 1,
+    width: '100%',
+    alignSelf: 'center',
+    borderRadius: 5,
+    paddingHorizontal: 15,
+    marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  inputText: {
+    paddingVertical: 15,
+    color: '#828282',
+    fontFamily: fonts.regular,
+    fontSize: fontSize.small,
+    textAlignVertical: 'top',
+    flex: 1,
+    paddingRight: 10,
+  },
+  header: {
+    color: 'black',
+    fontFamily: fonts.medium,
+    fontSize: fontSize.medium,
+  },
+  container: {
+    marginHorizontal: 20,
+    marginTop: 15,
+  },
+  image: {
+    width: 20,
+    height: 20,
+    resizeMode: 'contain',
+  },
+  maxWords: {
+    fontStyle: 'italic',
+    color: '#828282',
+    alignSelf: 'flex-end',
+    marginTop: 8,
+    fontSize: fontSize.small,
+  },
+  choose: {
+    color: colors.blue,
+    fontFamily: fonts.bold,
+    fontSize: fontSize.small,
+    textDecorationLine: 'underline',
+  },
+  calendar: {
+    width: 20,
+    height: 20,
+    resizeMode: 'contain',
+  },
+  pdfView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginVertical: 10,
+  },
+  pdfName: {
+    color: '#828282',
+    fontFamily: fonts.medium,
+    fontSize: fontSize.small,
+  },
+  pdf: {
+    width: 25,
+    height: 25,
+    resizeMode: 'contain',
+    marginRight: 10,
+  },
+  removePdf: {
+    width: 20,
+    height: 20,
+    resizeMode: 'contain',
+  },
+  row: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+});

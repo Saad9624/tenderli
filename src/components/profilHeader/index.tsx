@@ -1,20 +1,42 @@
 import React from 'react';
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, Pressable} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 
-const ProfileHeader = ({heading, bell, centerheading, subheading}) => {
+const ProfileHeader = ({
+  heading,
+  bell,
+  centerheading,
+  subheading,
+  style,
+  showClose,
+  showVideoBtn,
+  saveBtn,
+}) => {
   return (
     <View>
-      <View style={styles.headerview}>
-        <View style={styles.arrowBox}>
-          <Image style={styles.imageview} source={images.backarrow} />
-        </View>
-        <Text style={styles.text}>{heading}</Text>
-        {bell ? (
-          <Image style={styles.imageview} source={images.bell} />
+      <View style={[styles.headerview, style]}>
+        {showClose ? (
+          <Pressable>
+            <Image style={styles.close} source={images.close} />
+          </Pressable>
         ) : (
-          <Image style={styles.imageview} />
+          <View style={styles.arrowBox}>
+            <Image style={styles.imageview} source={images.backarrow} />
+          </View>
+        )}
+        <Text style={styles.text}>{heading}</Text>
+        {bell && <Image style={styles.imageview} source={images.bell} />}
+        {showVideoBtn && (
+          <Pressable style={styles.videoBtn}>
+            <Image source={images.video} style={styles.videImage} />
+            <Text style={styles.videText}>Video call</Text>
+          </Pressable>
+        )}
+        {saveBtn && (
+          <Pressable style={styles.saveBtn}>
+            <Text style={styles.saveText}>Save</Text>
+          </Pressable>
         )}
       </View>
       {centerheading && <Text style={styles.heading}>{centerheading}</Text>}

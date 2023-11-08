@@ -18,16 +18,7 @@ const MyJobs = () => {
     <SafeAreaView>
       <ProfileHeader heading={'Bid Recieved'} />
 
-      <View style={styles.jobItemContainer}>
-        <Image source={images.myJob} style={styles.jobImage} />
-        <View style={styles.detailSection}>
-          <Text style={styles.jobName}>Looking fo Account Manager</Text>
-          <Text style={styles.jobDesc}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry.
-          </Text>
-        </View>
-      </View>
+      <BidHeader />
       <View style={styles.actionView}>
         <BreadCrumb h2 style={styles.recieved} heading={'Bid Recieved (13) '} />
         <Pressable onPress={toggleModal} style={styles.actionBtn}>
@@ -102,3 +93,26 @@ const MyJobs = () => {
 };
 
 export default MyJobs;
+
+export const BidHeader = ({style, showPrice}) => {
+  return (
+    <View style={[styles.jobItemContainer, style]}>
+      <Image source={images.myJob} style={styles.jobImage} />
+      <View style={styles.detailSection}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+          }}>
+          <Text style={styles.jobName}>Looking fo Account Manager</Text>
+          {showPrice && <Text style={styles.price}>$ 44.56</Text>}
+        </View>
+        <Text style={styles.jobDesc}>
+          Lorem Ipsum is simply dummy text of the printing and typesetting
+          industry.
+        </Text>
+      </View>
+    </View>
+  );
+};
