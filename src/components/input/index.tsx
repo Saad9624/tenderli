@@ -18,49 +18,76 @@ const Input = ({
   imageHeight,
   imageWidth,
   sidetextcolor,
-  tintcolor
-  
+  tintcolor,
 }) => {
   return (
     <View>
       <View style={styles.headerview}>
-        <View style={{flexDirection:'row',alignItems:'center',}}>
-        <Text style={[styles.tabHeader,{
-          fontSize:headrefontsize,
-          
-        }]}>{tabHeader}</Text>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <Text
+            style={[
+              styles.tabHeader,
+              {
+                fontSize: headrefontsize,
+              },
+            ]}>
+            {tabHeader}
+          </Text>
 
-        {helpcircle ? (
-          <Image style={styles.helpcircleimage} source={helpcircle} />
-        ) : (
-          <Image style={styles.helpcircleimage} />
-        )}
+          {helpcircle ? (
+            <Image style={styles.helpcircleimage} source={helpcircle} />
+          ) : (
+            <Image style={styles.helpcircleimage} />
+          )}
         </View>
         {notregister && <Text style={styles.register}>{notregister}</Text>}
-
       </View>
-      <View style={[styles.container,{
-        height:borderheight,
-        borderColor:borderColor,
-      }]}>
-        <TextInput placeholder={placeHolder} style={[styles.input,{
-        color:textcolor,
-        fontSize:textfontsize
+      <View
+        style={[
+          styles.container,
+          {
+            height: borderheight,
+            borderColor: borderColor,
+          },
+        ]}>
+        <TextInput
+          placeholder={placeHolder}
+          placeholderTextColor={'#828282'}
+          style={[
+            styles.input,
+            {
+              color: textcolor,
+              fontSize: textfontsize,
+            },
+          ]}
+        />
 
-        }]} />
-
-        <View style={{flexDirection: 'row',alignItems:'center'}}>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
           {textin && <Text style={styles.textin}>{textin}</Text>}
 
-          {image && <Image style={[styles.imageView,{
-            height:imageHeight,
-            width:imageWidth,
-            tintColor:tintcolor
-            
-          }]} source={image}></Image>}
-          {changeremove && <Text style={[styles.change,{
-            color:sidetextcolor
-          }]}>{changeremove}</Text>}
+          {image && (
+            <Image
+              style={[
+                styles.imageView,
+                {
+                  height: imageHeight,
+                  width: imageWidth,
+                  tintColor: tintcolor,
+                },
+              ]}
+              source={image}></Image>
+          )}
+          {changeremove && (
+            <Text
+              style={[
+                styles.change,
+                {
+                  color: sidetextcolor,
+                },
+              ]}>
+              {changeremove}
+            </Text>
+          )}
         </View>
       </View>
     </View>

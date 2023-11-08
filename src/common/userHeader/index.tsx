@@ -3,33 +3,48 @@ import React from 'react';
 import styles from './styles';
 import {images} from '../../utils';
 
-const UserHeader = () => {
+const UserHeader = ({data}) => {
   return (
     <View style={styles.headerContainer}>
       <View>
         <Image
-          source={images.backgroundHeader}
+          source={data?.image ? data?.image : images.backgroundHeader}
           style={styles.headerBackground}
         />
         <View style={styles.imageContainer}>
-          <Image source={images.userSaad} style={styles.userImage} />
+          <Image
+            source={data?.userImage ? data?.userImage : images.userSaad}
+            style={styles.userImage}
+          />
         </View>
       </View>
 
       <View style={styles.nameSection}>
         <View style={styles.rowAlign}>
-          <Text style={styles.userName}>Saad Khaliq</Text>
-          <View style={styles.level}>
-            <Text style={styles.levelText}>Level 1</Text>
-          </View>
+          <Text style={styles.userName}>{data?.userName}</Text>
+          {!data?.isCompany && (
+            <View style={styles.level}>
+              <Text style={styles.levelText}>Level 1</Text>
+            </View>
+          )}
         </View>
-        <Pressable style={styles.connectBtn}>
-          <Image style={styles.plusBtn} source={images.plus} />
-          <Text style={styles.connectText}>Connect</Text>
-        </Pressable>
+        {data?.isCompany ? (
+          <Pressable style={styles.followBtn}>
+            <Image
+              style={[styles.plusBtn, {tintColor: 'white'}]}
+              source={images.plus}
+            />
+            <Text style={styles.followText}>Follow</Text>
+          </Pressable>
+        ) : (
+          <Pressable style={styles.connectBtn}>
+            <Image style={styles.plusBtn} source={images.plus} />
+            <Text style={styles.connectText}>Connect</Text>
+          </Pressable>
+        )}
       </View>
-      <Text style={styles.jobRole}>Project Resource Manager</Text>
-      <Text style={styles.company}>CEE Solutions</Text>
+      <Text style={styles.jobRole}>{data?.provider}</Text>
+      {!data?.isCompany && <Text style={styles.company}>CEE Solutions</Text>}
 
       <View style={styles.locationView}>
         <Text style={styles.location}>Karachi, Pakistan</Text>

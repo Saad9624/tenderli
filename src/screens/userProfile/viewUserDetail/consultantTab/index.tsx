@@ -21,8 +21,8 @@ const Consultant = () => {
             style={styles.breadCrumb}
             heading={'Consultancy service'}
           />
-          {[1, 2, 3].map(res => (
-            <ConsultancyItem />
+          {[images.c1, images.c2, images.c3].map(res => (
+            <ConsultancyItem item={res} key={res} />
           ))}
         </View>
         <ReviewSection />

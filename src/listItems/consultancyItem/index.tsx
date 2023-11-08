@@ -6,8 +6,8 @@ import {Rating} from 'react-native-ratings';
 
 const ConsultancyItem = ({item}) => {
   return (
-    <View style={styles.itemContainer}>
-      <Image style={styles.card} source={item?.image}></Image>
+    <View key={item} style={styles.itemContainer}>
+      <Image style={styles.card} source={item}></Image>
       <View style={{width: '64%'}}>
         <Text style={styles.role}>{'Property Advisor'}</Text>
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.hiringText}>

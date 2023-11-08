@@ -3,7 +3,7 @@ import React, {useState} from 'react';
 import {colors, fonts} from '../../utils';
 import fontSize from '../../utils/fontSize';
 
-const ProfileTabs = ({data, informationTab, documentTab}) => {
+const ProfileTabs = ({data, getTab}) => {
   const [tabsData, setTabsData] = useState(data);
   const [tab, setTab] = useState(data[0].tabHeading);
 
@@ -14,6 +14,7 @@ const ProfileTabs = ({data, informationTab, documentTab}) => {
     }));
     setTab(item.tabHeading);
     setTabsData(updatedData);
+    getTab(item.tabHeading);
   };
   return (
     <View>
@@ -54,8 +55,6 @@ const ProfileTabs = ({data, informationTab, documentTab}) => {
           }}
         />
       </View>
-      {tab == data[0].tabHeading && informationTab}
-      {tab == data[1].tabHeading && documentTab}
     </View>
   );
 };
@@ -74,7 +73,7 @@ const styles = StyleSheet.create({
   },
   tabText: {
     fontFamily: fonts.semiBold,
-    fontSize: fontSize.medium,
+    fontSize: fontSize.small,
   },
   tabView: {
     flex: 1,

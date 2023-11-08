@@ -5,7 +5,7 @@ import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   card: {
-    width: '25%',
+    width: '23%',
     alignSelf: 'center',
     borderRadius: 5,
     backgroundColor: '#f5f5f5',

@@ -1,11 +1,12 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
+import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   container: {
     borderColor: colors.borderGray,
     width: '90%',
-    borderRadius:8,
+    borderRadius: 8,
     alignSelf: 'center',
     borderWidth: 1,
     flexDirection: 'row',
@@ -15,8 +16,8 @@ export default StyleSheet.create({
   },
   input: {
     color: colors.gray3,
-    fontSize: 12,
-    fontFamily: fonts.regular,
+    fontSize: fontSize.small,
+    fontFamily: fonts.medium,
     width: '80%',
   },
   tabHeader: {
@@ -59,10 +60,9 @@ export default StyleSheet.create({
     tintColor: colors.blue,
     marginLeft: 5,
   },
-  register:{
+  register: {
     color: colors.gray3,
     fontSize: 12,
     fontFamily: fonts.regular,
-
-  }
+  },
 });

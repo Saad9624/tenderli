@@ -5,3 +5,5 @@ export {default as SimilarConsultants} from './similarConsultants';
 export {default as UserHeader} from './userHeader';
 export {default as ProfileTabs} from './profileTabs';
 export {default as ExperienceItem} from './experienceItem';
+export {default as PortfolioTab} from './portfolioTab';
+export {default as Certificate} from './certificate';

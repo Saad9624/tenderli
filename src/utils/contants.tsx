@@ -39,15 +39,34 @@ export const userTabs = [
     isSelected: true,
   },
   {
-    tabHeading: 'About',
+    tabHeading: 'Post',
     isSelected: false,
   },
   {
-    tabHeading: 'About',
+    tabHeading: 'Consultant',
     isSelected: false,
   },
   {
     tabHeading: 'Portfolio',
+    isSelected: false,
+  },
+];
+
+export const companyTabs = [
+  {
+    tabHeading: 'About',
+    isSelected: true,
+  },
+  {
+    tabHeading: 'Posts',
+    isSelected: false,
+  },
+  {
+    tabHeading: 'Services',
+    isSelected: false,
+  },
+  {
+    tabHeading: 'Rental',
     isSelected: false,
   },
 ];

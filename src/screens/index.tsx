@@ -44,3 +44,4 @@ export {default as Level} from './userProfile/level';
 export {default as ServiceLandingScreen} from './serviceModule/serviceLandingScreen';
 export {default as ServicePostDetail} from './serviceModule/servicePostDetail';
 export {default as ViewUserDetail} from './userProfile/viewUserDetail';
+export {default as CompanyDetail} from './company/companyDetail';

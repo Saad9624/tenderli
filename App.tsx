@@ -48,6 +48,7 @@ import {
   ServiceLandingScreen,
   ServicePostDetail,
   ViewUserDetail,
+  CompanyDetail,
 } from './src/screens';
 
 const App = () => {
@@ -55,7 +56,7 @@ const App = () => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <ViewUserDetail />;
+  return <ProvidingExperience />;
 };
 
 export default App;

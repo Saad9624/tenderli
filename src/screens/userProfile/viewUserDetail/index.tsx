@@ -1,12 +1,13 @@
 import {View, Text, SafeAreaView, FlatList} from 'react-native';
-import React from 'react';
+import React, {useState} from 'react';
 import styles from './styles';
 import {PostItem, ProfileHeader} from '../../../components';
-import {ProfileTabs, UserHeader} from '../../../common';
+import {PortfolioTab, ProfileTabs, UserHeader} from '../../../common';
 import {postData, userTabs} from '../../../utils/contants';
 import About from './about';
 import Consultant from './consultantTab';
 const ViewUserDetail = () => {
+  const [tab, setTab] = useState(userTabs[0].tabHeading);
   const renderItem = ({item}) => {
     return (
       <PostItem
@@ -21,14 +22,19 @@ const ViewUserDetail = () => {
       />
     );
   };
+  const getTab = e => setTab(e);
+
   return (
     <SafeAreaView style={{flex: 1}}>
-      {/* <ProfileHeader /> */}
-      {/* <UserHeader /> */}
-      {/* <ProfileTabs data={userTabs} /> */}
-      {/* <About /> */}
-      {/* <FlatList data={postData} renderItem={renderItem} /> */}
-      <Consultant />
+      <ProfileHeader />
+      <UserHeader />
+      <ProfileTabs getTab={getTab} data={userTabs} />
+      {tab == userTabs[0].tabHeading && <About />}
+      {tab == userTabs[1].tabHeading && (
+        <FlatList data={postData} renderItem={renderItem} />
+      )}
+      {tab == userTabs[2].tabHeading && <Consultant />}
+      {tab == userTabs[3].tabHeading && <PortfolioTab />}
     </SafeAreaView>
   );
 };

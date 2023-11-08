@@ -99,4 +99,11 @@ export default {
   screen: require('../assets/images/screen.png'),
   calender: require('../assets/images/calender.png'),
   camimage: require('../assets/images/camimage.png'),
+  portfolio: require('../assets/images/portfolio.png'),
+  c1: require('../assets/images/c1.png'),
+  c2: require('../assets/images/c2.png'),
+  c3: require('../assets/images/c3.png'),
+  companyHeader: require('../assets/images/companyHeader.png'),
+  prodcut: require('../assets/images/prodcut.png'),
+  tick: require('../assets/images/tick.png'),
 };

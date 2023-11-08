@@ -17,6 +17,7 @@ export default StyleSheet.create({
     height: 70,
     resizeMode: 'contain',
     borderRadius: 40,
+    backgroundColor: 'black',
   },
   imageContainer: {
     width: 80,
@@ -63,6 +64,14 @@ export default StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 10,
   },
+  followBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.blue,
+    borderRadius: 210,
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
   plusBtn: {
     width: 15,
     height: 15,
@@ -73,6 +82,12 @@ export default StyleSheet.create({
   connectText: {
     padding: 5,
     color: colors.blue,
+    fontFamily: fonts.bold,
+    fontSize: fontSize.small,
+  },
+  followText: {
+    padding: 5,
+    color: colors.white,
     fontFamily: fonts.bold,
     fontSize: fontSize.small,
   },
@@ -96,7 +111,7 @@ export default StyleSheet.create({
   locationView: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 8,
+    marginTop: 10,
   },
   location: {
     color: 'black',
