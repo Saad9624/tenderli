@@ -45,3 +45,8 @@ export {default as ServiceLandingScreen} from './serviceModule/serviceLandingScr
 export {default as ServicePostDetail} from './serviceModule/servicePostDetail';
 export {default as ViewUserDetail} from './userProfile/viewUserDetail';
 export {default as CompanyDetail} from './company/companyDetail';
+
+//My JOBS
+export {default as MyJobs} from './Jobs/myJobs';
+export {default as JobDetail} from './Jobs/jobDetail';
+export {default as BidRecieve} from './Jobs/bidRecieve';

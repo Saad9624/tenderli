@@ -106,4 +106,10 @@ export default {
   companyHeader: require('../assets/images/companyHeader.png'),
   prodcut: require('../assets/images/prodcut.png'),
   tick: require('../assets/images/tick.png'),
+  myJob2: require('../assets/images/myJob2.png'),
+  myJob: require('../assets/images/myJob.png'),
+  publish: require('../assets/images/publish.png'),
+  delete: require('../assets/images/delete.png'),
+  sort: require('../assets/images/sort.png'),
+  unpublished: require('../assets/images/unpublished.png'),
 };
