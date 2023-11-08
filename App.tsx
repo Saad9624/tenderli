@@ -51,15 +51,11 @@ import {
 } from './src/screens';
 
 const App = () => {
-<<<<<<< HEAD:App.tsx
   useEffect(() => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
   return <ViewUserDetail />;
-=======
-  return <Announcment/>;
->>>>>>> d048d6cbdb2bf18a154a6c9d48b66d446aef5a57:App.js
 };
 
 export default App;
