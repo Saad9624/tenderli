@@ -26,7 +26,14 @@ const Comment = [
 
 const renderItem = ({item, index}) => {
   return (
-    <View key={item.text} style={styles.commentView}>
+    <View
+      key={item.text}
+      style={[
+        styles.commentView,
+        {
+          justifyContent: index > 1 ? 'flex-end' : 'flex-start',
+        },
+      ]}>
       <Image style={styles.likeimage} source={item.image}></Image>
       <Text
         style={[
@@ -48,9 +55,12 @@ const PostItem = ({
   description,
   image,
   connect,
+  style,
+  userPost,
+  postImageStyle,
 }) => {
   return (
-    <View style={styles.itemContainer}>
+    <View style={[styles.itemContainer, style]}>
       <View style={styles.userView}>
         <View
           style={{
@@ -67,26 +77,42 @@ const PostItem = ({
             {designation ? (
               <Text style={styles.userdesignation}>{designation}</Text>
             ) : null}
-            <View style={styles.companyView}>
-              <Text style={styles.ceetext}>{companyname}</Text>
-              <Image
-                style={styles.conectimage}
-                source={images.arrowupright}></Image>
-            </View>
+            {userPost && (
+              <Text style={[styles.userdesignation, {color: '#828282'}]}>
+                {'Technical Recruiter'}
+              </Text>
+            )}
+            {!userPost && (
+              <View style={styles.companyView}>
+                <Text style={styles.ceetext}>{companyname}</Text>
+                <Image
+                  style={styles.conectimage}
+                  source={images.arrowupright}></Image>
+              </View>
+            )}
           </View>
         </View>
 
-        <View style={{flexDirection: 'row'}}>
-          <Image style={styles.conectimage} source={images.ProfileAdd}></Image>
-          <Text style={styles.conecttext}>{connect}</Text>
-        </View>
+        {connect && (
+          <View style={{flexDirection: 'row'}}>
+            <Image
+              style={styles.conectimage}
+              source={images.ProfileAdd}></Image>
+            <Text style={styles.conecttext}>{connect}</Text>
+          </View>
+        )}
+        {userPost && <Text style={styles.monthAgo}>{'2 months ago'}</Text>}
       </View>
       <Text style={styles.description}>{description}</Text>
-      <View style={styles.languageview}>
-        <Image style={styles.language} source={images.languages}></Image>
-        <Text style={styles.languagetext}>See Translation</Text>
-      </View>
-      <Image style={styles.workplaceimage} source={image}></Image>
+      {!userPost && (
+        <View style={styles.languageview}>
+          <Image style={styles.language} source={images.languages}></Image>
+          <Text style={styles.languagetext}>See Translation</Text>
+        </View>
+      )}
+      <Image
+        style={[styles.workplaceimage, postImageStyle]}
+        source={image}></Image>
       <View style={styles.likeview}>
         <Text style={styles.liketext}>31 Liked</Text>
         <View style={styles.row}>

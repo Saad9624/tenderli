@@ -33,6 +33,25 @@ export const consultingHeader = [
   },
 ];
 
+export const userTabs = [
+  {
+    tabHeading: 'About',
+    isSelected: true,
+  },
+  {
+    tabHeading: 'About',
+    isSelected: false,
+  },
+  {
+    tabHeading: 'About',
+    isSelected: false,
+  },
+  {
+    tabHeading: 'Portfolio',
+    isSelected: false,
+  },
+];
+
 export const REviewData = [
   {
     username: 'Emma',
@@ -69,5 +88,34 @@ export const REviewData = [
     userimage: images.WWarren,
     image: images.languages,
     translate: 'Translate into original',
+  },
+];
+
+export const postData = [
+  {
+    username: 'Saad Khaliq',
+    image: images.workplace,
+    text: 'Connect',
+    designation: 'Project Resource Manager |',
+    companyname: 'CEE Solutions',
+    monthAgo: '2 months ago',
+    description:
+      'Prototyping in UX design involves creating simplified versions of digital products to mimic how they will work and feel.',
+  },
+  {
+    username: 'Saad Khaliq',
+    image: images.comunityimage,
+    companyname: 'Cargo Line Technologies',
+    text: 'Connect',
+    monthAgo: '2 months ago',
+    description:
+      " We've got something special in store for you!Join our super cool Slack community .",
+  },
+  {
+    username: 'Amaze Tech.co',
+    companyname: 'IT Services and IT Consulting',
+    text: 'Follow',
+    monthAgo: '2 months ago',
+    description: 'Take our poll and join the discussion.',
   },
 ];

@@ -5,11 +5,11 @@ import {colors, fonts} from '../../utils';
 
 export default StyleSheet.create({
   image: {
-    width: 40,
+    width: 30,
     backgroundColor: '#D9D9D9',
     borderRadius: 25,
     marginRight: 10,
-    height: 40,
+    height: 30,
   },
   nameView: {
     flexDirection: 'row',

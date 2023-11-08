@@ -8,6 +8,7 @@ import SearchBar from '../../../components/searchBar';
 import {data} from './constant';
 import {FlatList} from 'react-native';
 import Jobs from '../jobs';
+import {postData} from '../../../utils/contants';
 
 const HomePage = () => {
   const [tab, setTab] = useState(0);
@@ -55,7 +56,11 @@ const HomePage = () => {
         />
       </View>
 
-      {tab == 0 ? <FlatList data={data} renderItem={renderItem} /> : <Jobs />}
+      {tab == 0 ? (
+        <FlatList data={postData} renderItem={renderItem} />
+      ) : (
+        <Jobs />
+      )}
     </SafeAreaView>
   );
 };

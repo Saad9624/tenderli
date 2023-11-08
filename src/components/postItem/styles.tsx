@@ -1,14 +1,15 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
 import {HEIGHT} from '../../utils/contants';
+import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   userView: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    borderTopColor: colors.borderGray,
-    borderTopWidth: 1,
-    paddingVertical: 20,
+    // borderTopColor: colors.borderGray,
+    // borderTopWidth: 1,
+    paddingVertical: 5,
   },
   userimage: {
     height: 40,
@@ -68,6 +69,7 @@ export default StyleSheet.create({
     fontSize: 12,
     color: colors.black,
     lineHeight: 22,
+    marginVertical: 5,
   },
   languagetext: {
     fontFamily: fonts.semiBold,
@@ -98,6 +100,7 @@ export default StyleSheet.create({
     width: '100%',
     borderRadius: 10,
     marginVertical: 5,
+    backgroundColor: '#f5f5f5',
   },
   likeview: {
     flexDirection: 'row',
@@ -134,5 +137,10 @@ export default StyleSheet.create({
   },
   itemContainer: {
     marginHorizontal: 20,
+  },
+  monthAgo: {
+    color: '#828282',
+    fontFamily: fonts.regular,
+    fontSize: fontSize.mini,
   },
 });

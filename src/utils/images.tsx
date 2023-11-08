@@ -91,4 +91,7 @@ export default {
   docs: require('../assets/images/docs.png'),
   certificate: require('../assets/images/certificatea.png'),
   heart: require('../assets/images/heart.png'),
+  backgroundHeader: require('../assets/images/backgroundHeader.png'),
+  company: require('../assets/images/company.png'),
+  report: require('../assets/images/report.png'),
 };

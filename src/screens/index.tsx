@@ -43,3 +43,4 @@ export {default as NotificationSettings} from './userProfile/notificationSetting
 export {default as Level} from './userProfile/level';
 export {default as ServiceLandingScreen} from './serviceModule/serviceLandingScreen';
 export {default as ServicePostDetail} from './serviceModule/servicePostDetail';
+export {default as ViewUserDetail} from './userProfile/viewUserDetail';

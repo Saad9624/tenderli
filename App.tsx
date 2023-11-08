@@ -44,8 +44,10 @@ import {
   EditProfileInfo,
   NotificationSettings,
   Level,
+  //service module
   ServiceLandingScreen,
   ServicePostDetail,
+  ViewUserDetail,
 } from './src/screens';
 
 const App = () => {
@@ -53,7 +55,7 @@ const App = () => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <ServiceLandingScreen />;
+  return <ViewUserDetail />;
 };
 
 export default App;

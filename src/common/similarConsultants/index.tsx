@@ -4,14 +4,14 @@ import styles from './styles';
 import BreadCrum from '../../components/breadCrumb';
 import {images} from '../../utils';
 
-const OtherServices = () => {
+const OtherServices = ({heading}) => {
   return (
     <View>
-      <BreadCrum heading={'Similar Consultants'} />
-      <ScrollView
-        style={{paddingStart: 20}}
-        showsHorizontalScrollIndicator={false}
-        horizontal>
+      <BreadCrum
+        style={{paddingHorizontal: 0}}
+        heading={heading ? heading : 'Similar Consultants'}
+      />
+      <ScrollView showsHorizontalScrollIndicator={false} horizontal>
         {[1, 2, 3].map(res => {
           return (
             <View style={styles.container} key={res}>
