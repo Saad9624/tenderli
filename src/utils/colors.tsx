@@ -22,5 +22,6 @@ export default {
     blackback:'#1E1D1D',
     premierGray:'#8F969E',
     red:'#FF002E',
-    rectangle:'#B2B5B8'
+    rectangle:'#B2B5B8',
+    greyamount:'#F5F5F5'
     }

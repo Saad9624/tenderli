@@ -6,7 +6,7 @@ import fontSize from '../../utils/fontSize';
 const HeaderSection = ({data}) => {
   return (
     <View style={styles.container}>
-      <View style={styles.rowJustify}>
+      <View style={styles.rowJustify}>s
         <Text style={styles.hiringText}>{data?.heading}</Text>
         {data?.price && (
           <View style={styles.rowAlign}>

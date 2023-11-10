@@ -31,3 +31,6 @@ export {default as ConsultancyItem} from './consultancyItem';
 export {default as UserNameView} from './userNameView';
 export {default as OnlineProfileView} from './onlineProfileView';
 export {default as UserBottomTab} from './userbottomTab';
+export {default as PaymentTitle} from './paymentTitle';
+export {default as PaymentBottomBar} from './paymentbottomBar';
+

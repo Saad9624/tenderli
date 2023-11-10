@@ -106,4 +106,7 @@ export default {
   companyHeader: require('../assets/images/companyHeader.png'),
   prodcut: require('../assets/images/prodcut.png'),
   tick: require('../assets/images/tick.png'),
+  Payment:require('../assets/images/Payment.png'),
+  bank:require('../assets/images/bank.png'),
+  paypal:require('../assets/images/paypal.png'),
 };

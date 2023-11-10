@@ -51,6 +51,7 @@ const Jobs = () => {
                 seeTranslation={false}
                 showRating
                 showLocation
+                item={item}
                 jobtitle={item.main}
                 detail={item.sub}
                 location={item.location}

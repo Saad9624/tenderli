@@ -53,4 +53,10 @@ export default StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical:10
   },
+  usd:{
+    fontFamily: fonts.semiBold,
+    fontSize: 12,
+    color: colors.black,
+    textDecorationLine:'underline'
+  }
 });

@@ -45,3 +45,8 @@ export {default as ServiceLandingScreen} from './serviceModule/serviceLandingScr
 export {default as ServicePostDetail} from './serviceModule/servicePostDetail';
 export {default as ViewUserDetail} from './userProfile/viewUserDetail';
 export {default as CompanyDetail} from './company/companyDetail';
+export {default as Payouts} from './payment/payouts';
+export {default as Method} from './payment/method';
+export {default as CreditsCoupons} from './payment/credits&coupons';
+export {default as MyWallet} from './payment/myWallet';
+
