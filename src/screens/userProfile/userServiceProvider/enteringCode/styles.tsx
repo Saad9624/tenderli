@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import {colors, fonts} from '../../../../utils';
 
 export default StyleSheet.create({
   pageView: {
@@ -24,6 +24,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     marginLeft: 20,
     marginTop: 30,
+    justifyContent: 'space-between',
   },
   input: {
     fontFamily: fonts.bold,

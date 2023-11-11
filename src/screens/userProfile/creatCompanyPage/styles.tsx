@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../../utils';
+import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   pageView: {
@@ -7,8 +8,8 @@ export default StyleSheet.create({
     flex: 1,
   },
   upload: {
-    fontFamily: fonts.semiBold,
-    fontSize: 12,
+    fontFamily: fonts.bold,
+    fontSize: fontSize.medium,
     color: colors.blue,
     textDecorationLine: 'underline',
     paddingLeft: 20,
@@ -30,7 +31,7 @@ export default StyleSheet.create({
     color: colors.gray3,
     paddingLeft: 5,
     width: '95%',
-    lineHeight: 20,
+    lineHeight: 24,
   },
   row: {
     flexDirection: 'row',
@@ -70,5 +71,12 @@ export default StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 20,
+  },
+  row1: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  input: {
+    flex: 1,
   },
 });

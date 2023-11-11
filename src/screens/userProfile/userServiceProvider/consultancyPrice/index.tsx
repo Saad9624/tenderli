@@ -1,12 +1,13 @@
 import React from 'react';
 import styles from './styles';
 import {SafeAreaView, Text, View} from 'react-native';
-import {Input, ProfileHeader, UserBottomTab} from '../../../components';
-import {colors} from '../../../utils';
-import StepCount from '../../../components/stepCount';
+import {Input, ProfileHeader, UserBottomTab} from '../../../../components';
+import {colors} from '../../../../utils';
+import StepCount from '../../../../components/stepCount';
 
 import {data, price} from './constant';
 import {FlatList} from 'react-native';
+import {NewInput} from '../../../../common';
 const renderItem = ({item}) => {
   return (
     <Input
@@ -28,9 +29,7 @@ const renderItem = ({item}) => {
 const ConsultancyPrice = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ProfileHeader centerheading="Providing Experience" />
-      <StepCount />
-      <FlatList data={price} renderItem={renderItem} />
+      <NewInput header={'Fixed Pricing'} placeHolder={'Add price'} />
       <Text style={styles.pricing}>Pricing Method</Text>
       <View style={styles.rowView}>
         <View style={styles.pointsCircle}>
@@ -42,8 +41,6 @@ const ConsultancyPrice = () => {
         <Text style={styles.points2}>Work-based Pricing</Text>
       </View>
       <FlatList data={data} renderItem={renderItem} />
-
-      <UserBottomTab text="Next" backgroundcolor={colors.black} />
     </SafeAreaView>
   );
 };

@@ -26,32 +26,6 @@ const ScheduleProduct = () => {
         </Text>
 
         <Text style={styles.selectDate}>Select Date & Day</Text>
-        <View style={styles.calendarView}>
-          <Calendar
-            theme={{
-              arrowColor: 'black',
-              arrowStyle: {},
-              backgroundColor: '#ffffff',
-              calendarBackground: 'white',
-              textSectionTitleColor: '#858585',
-              selectedDayBackgroundColor: '#00adf5',
-              selectedDayTextColor: '#ffffff',
-              todayTextColor: colors.blue,
-              dayTextColor: 'black',
-              textDayFontSize: fontSize.medium,
-              textDayFontFamily: fonts.medium,
-              textDayHeaderFontFamily: fonts.bold,
-              textMonthFontFamily: fonts.bold,
-              textMonthFontSize: fontSize.medium,
-              textMonthFontWeight: '600',
-              monthTextColor: 'black',
-            }}
-            style={{width: WIDTH / 1.2, marginTop: 20}}
-            onDayPress={day => {
-              console.log('selected day', day);
-            }}
-          />
-        </View>
 
         <Text style={styles.selectDate}>Select Time</Text>
         <View style={styles.timeView}>
@@ -69,3 +43,34 @@ const ScheduleProduct = () => {
 };
 
 export default ScheduleProduct;
+
+export const CalendarView = () => {
+  return (
+    <View style={styles.calendarView}>
+      <Calendar
+        theme={{
+          arrowColor: 'black',
+          arrowStyle: {},
+          backgroundColor: '#ffffff',
+          calendarBackground: 'white',
+          textSectionTitleColor: '#858585',
+          selectedDayBackgroundColor: '#00adf5',
+          selectedDayTextColor: '#ffffff',
+          todayTextColor: colors.blue,
+          dayTextColor: 'black',
+          textDayFontSize: fontSize.medium,
+          textDayFontFamily: fonts.medium,
+          textDayHeaderFontFamily: fonts.bold,
+          textMonthFontFamily: fonts.bold,
+          textMonthFontSize: fontSize.medium,
+          textMonthFontWeight: '600',
+          monthTextColor: 'black',
+        }}
+        style={{width: WIDTH / 1.2, marginTop: 20}}
+        onDayPress={day => {
+          console.log('selected day', day);
+        }}
+      />
+    </View>
+  );
+};

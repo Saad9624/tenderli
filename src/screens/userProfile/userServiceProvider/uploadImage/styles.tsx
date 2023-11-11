@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import {colors, fonts} from '../../../../utils';
 
 export default StyleSheet.create({
   pageView: {
@@ -10,11 +10,10 @@ export default StyleSheet.create({
     fontFamily: fonts.bold,
     fontSize: 13,
     color: colors.black,
-    paddingHorizontal: 20,
   },
   uploadbox: {
     height: 153,
-    width: 330,
+    width: '100%',
     borderColor: colors.blue,
     borderStyle: 'dashed',
     borderWidth: 2,
@@ -39,7 +38,6 @@ export default StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
     paddingTop: 20,
     paddingBottom: 10,
   },

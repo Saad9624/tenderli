@@ -32,15 +32,15 @@ import {
   //User  Profile
   MainProfile,
   CreatCompanyPage,
-  ProvidingStartScreen,
-  ProvidingExperience,
-  ConsultancyPrice,
-  Availability,
-  LocationMap,
-  UploadImage,
-  AddingPhoneNumber,
-  EnteringCode,
-  Published,
+  // ProvidingStartScreen,
+  // ProvidingExperience,
+  // ConsultancyPrice,
+  // Availability,
+  // LocationMap,
+  // UploadImage,
+  // AddingPhoneNumber,
+  // EnteringCode,
+  // Published,
   BecomeMember,
   MyProfile,
   EditProfileInfo,
@@ -64,6 +64,7 @@ import {
   Review,
   RentalLandingScreen,
   RentalSection,
+  UserServiceProvider,
 } from './src/screens';
 import OfferStatus from './src/screens/myOffers/offerStatus';
 import Filter from './src/screens/filter';
@@ -76,7 +77,7 @@ const App = () => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <MainProfile />;
+  return <UserServiceProvider />;
 };
 
 export default App;

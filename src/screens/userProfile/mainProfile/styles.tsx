@@ -1,13 +1,15 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../../utils';
+import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   pageView: {
     backgroundColor: colors.white,
     flex: 1,
+    marginHorizontal: 10,
   },
   headerview: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
     justifyContent: 'space-between',
     flexDirection: 'row',
     alignItems: 'center',
@@ -32,9 +34,11 @@ export default StyleSheet.create({
     borderColor: colors.box,
     width: '100%',
     height: 80,
-    borderWidth: 1,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
     marginTop: 20,
     marginBottom: 20,
+    marginHorizontal: 10,
   },
   circleJ: {
     height: 56,
@@ -57,10 +61,11 @@ export default StyleSheet.create({
     lineHeight: 24,
   },
   profile: {
-    fontFamily: fonts.semiBold,
+    fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.black,
     paddingLeft: 10,
+    marginTop: 5,
   },
   rightarrow: {
     height: 24,
@@ -73,19 +78,22 @@ export default StyleSheet.create({
   },
   column: {
     flexDirection: 'column',
-    paddingLeft:10
+    paddingLeft: 10,
   },
   profileItems: {
     height: 96,
-    width: 160,
     borderColor: colors.box,
     borderWidth: 1,
     paddingHorizontal: 15,
     paddingVertical: 10,
     borderRadius: 8,
+    flex: 1,
+    marginHorizontal: 10,
+    marginVertical: 10,
   },
   boxView: {
-    padding: 10,
+    // padding: 10,
+    flex: 1,
   },
 
   items: {
@@ -93,11 +101,11 @@ export default StyleSheet.create({
     fontSize: 12,
     color: colors.black,
     lineHeight: 18,
-    fontWeight:'600',
-    paddingBottom:5
+    fontWeight: '600',
+    paddingBottom: 5,
   },
   details: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.light,
     fontSize: 10,
     color: colors.black,
     lineHeight: 16,
@@ -105,15 +113,18 @@ export default StyleSheet.create({
   settingsView: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    paddingHorizontal: 20,
+    marginHorizontal: 10,
     paddingVertical: 20,
     borderBottomColor: colors.box,
     borderBottomWidth: 1,
   },
   itemtext: {
-    fontFamily: fonts.semiBold,
-    fontSize: 12,
+    fontFamily: fonts.regular,
+    fontSize: fontSize.small,
     color: colors.black,
     paddingLeft: 20,
+  },
+  breadCrumb: {
+    paddingHorizontal: 20,
   },
 });

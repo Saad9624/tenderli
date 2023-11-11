@@ -5,6 +5,7 @@ import {Button, ProfileHeader} from '../../../components';
 import {colors, images} from '../../../utils';
 import {data} from './constant';
 import {FlatList} from 'react-native';
+import {TenderHeader} from '../../rentalModule/rentalLandingScreen';
 
 const renderItem = ({item}) => {
   return (
@@ -18,14 +19,7 @@ const renderItem = ({item}) => {
 const ProvidingStartScreen = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <View style={styles.backView}>
-        <ProfileHeader />
-        <Image style={styles.screen} source={images.screen} />
-      </View>
-      <View style={styles.logoView}>
-        <Image style={styles.logo} source={images.tenderly} />
-        <Text style={styles.text}>Providing an Unforgettable Experience</Text>
-      </View>
+      <TenderHeader />
       <FlatList data={data} renderItem={renderItem} />
 
       <Button

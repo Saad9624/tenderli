@@ -5,8 +5,7 @@ import {data} from './constant';
 import {normalize} from '../../utils/contants';
 import fontSize from '../../utils/fontSize';
 
-const StepCount = ({isProfile}) => {
-  const count = 0;
+const StepCount = ({isProfile, count}) => {
   return (
     <View
       style={{
@@ -107,10 +106,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   currentItem: {
-    fontSize: normalize(8),
+    fontSize: fontSize.mini,
     fontFamily: fonts.medium,
     color: 'black',
-    marginTop: 5,
+    marginTop: 10,
   },
   tick: {
     width: 16,

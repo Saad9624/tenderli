@@ -1,13 +1,13 @@
 import React from 'react';
 import styles from './styles';
 import {SafeAreaView, Text, Image} from 'react-native';
-import {ProfileHeader} from '../../../components';
-import {images} from '../../../utils';
+import {ProfileHeader} from '../../../../components';
+import {images} from '../../../../utils';
 
 const Published = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ProfileHeader mainheading="Providing Experience" />
+      {/* <ProfileHeader mainheading="Providing Experience" /> */}
       <Image style={styles.tenderlylogo} source={images.tLogo}></Image>
       <Text style={styles.offer}>
         Your consultancy information has reached us.

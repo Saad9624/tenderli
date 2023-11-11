@@ -1,26 +1,29 @@
 import React from 'react';
 import styles from './styles';
 import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
-import {ProfileHeader, UserBottomTab} from '../../../components';
-import {colors, images} from '../../../utils';
-import StepCount from '../../../components/stepCount';
-import BreadCrum from '../../../components/breadCrumb';
+import {
+  CalendarModal,
+  ProfileHeader,
+  UserBottomTab,
+} from '../../../../components';
+import {colors, images} from '../../../../utils';
+import StepCount from '../../../../components/stepCount';
+import BreadCrum from '../../../../components/breadCrumb';
+import {CalendarView} from '../../../rentalModule/scheduleProduct';
 
 const Availability = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ProfileHeader centerheading="Providing Experience" />
-      <ScrollView>
-        <StepCount />
-        <BreadCrum heading="Availability (24 hours)" />
+      <ScrollView style={{marginBottom: 60}}>
+        <BreadCrum h2 heading="Availability (24 hours)" />
         <Text style={styles.details}>
           If there is a day and time you do not want to provide consultancy
           services, please select it. You can make changes later from the
           Providing Service section on your profile page.
         </Text>
-        <BreadCrum heading="Select Date & Day" />
+        <BreadCrum h2 heading="Select Date & Day" />
         <View style={styles.calenderbox}>
-          <Image style={styles.calender} source={images.calender} />
+          <CalendarView />
         </View>
         <BreadCrum heading="Select Time" />
         <View style={styles.row}>
@@ -32,7 +35,6 @@ const Availability = () => {
             <Text style={styles.edit}>Edit</Text>
           </View>
         </View>
-        <UserBottomTab back="Back" text="Next" backgroundcolor={colors.black} />
       </ScrollView>
     </SafeAreaView>
   );

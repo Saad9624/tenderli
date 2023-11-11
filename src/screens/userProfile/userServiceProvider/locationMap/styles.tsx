@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import {colors, fonts} from '../../../../utils';
 
 export default StyleSheet.create({
   pageView: {
@@ -34,6 +34,15 @@ export default StyleSheet.create({
     width: 340,
     resizeMode: 'contain',
     alignSelf: 'center',
-    
+  },
+  row1: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  input: {
+    flex: 1,
+  },
+  locationMap: {
+    marginHorizontal: 20,
   },
 });

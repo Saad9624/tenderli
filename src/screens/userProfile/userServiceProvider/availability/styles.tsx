@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import {colors, fonts} from '../../../../utils';
 
 export default StyleSheet.create({
   pageView: {
@@ -17,8 +17,8 @@ export default StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    alignItems:'center',
-    marginBottom:40
+    alignItems: 'center',
+    marginBottom: 40,
   },
   time: {
     fontFamily: fonts.medium,
@@ -50,20 +50,14 @@ export default StyleSheet.create({
     width: 18,
     resizeMode: 'contain',
   },
-  calenderbox:{
-    height:340,
-    width:340,
-    borderColor:colors.border,
-    borderWidth:1,
-    borderRadius:10,
-    alignSelf:'center',
-    paddingHorizontal:20,
-    paddingVertical:20
+  calenderbox: {
+    paddingHorizontal: 20,
+    marginTop: -10,
   },
-  calender:{
-    height:300,
-    width:320,
-    resizeMode:'contain',
-    alignSelf:'center'
-  }
+  calender: {
+    height: 300,
+    width: 320,
+    resizeMode: 'contain',
+    alignSelf: 'center',
+  },
 });

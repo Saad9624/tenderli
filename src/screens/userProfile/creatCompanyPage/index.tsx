@@ -11,6 +11,7 @@ import {
 import {colors, images} from '../../../utils';
 import {data, name, company} from './constant';
 import {FlatList} from 'react-native';
+import {NewInput} from '../../../common';
 const renderItem = ({item}) => {
   return (
     <Input
@@ -42,28 +43,44 @@ const CreatCompanyPage = () => {
           </View>
           <Text style={styles.upload}>Upload Company Logo</Text>
         </View>
-        <FlatList data={name} renderItem={renderItem} />
 
-        <DescriptionBox
-          tabHeader="About"
-          placeHolder="Add about your organization"
+        <NewInput header={'Name'} placeHolder={'Add your organization name'} />
+        <NewInput
+          isLarge
+          multiline
+          header={'About'}
+          placeHolder={'Add about your organization'}
         />
-        <FlatList data={company} renderItem={renderItem} />
+        <NewInput
+          header={'Company address'}
+          placeHolder={'Add your company address'}
+        />
 
-        <View style={styles.row}>
-          {/* <LocationTabBar
-            tabHeader="Country"
-            placeHolder="Select"
-            image={images.action}
+        <View style={styles.row1}>
+          <NewInput
+            containerStyle={styles.input}
+            dropdown
+            header="Country"
+            placeHolder={'select '}
           />
-          <LocationTabBar
-            tabHeader="City"
-            placeHolder="Select"
-            image={images.action}
-          /> */}
+          <NewInput
+            containerStyle={styles.input}
+            dropdown
+            header="City"
+            placeHolder={'select '}
+          />
         </View>
-        <FlatList data={data} renderItem={renderItem} />
-
+        <NewInput
+          header={'Industry'}
+          placeHolder={'ex. Information services'}
+          dropdown
+        />
+        <NewInput
+          header={'Website'}
+          placeHolder={'Begin with http:// or www.'}
+        />
+        <NewInput header={'Tagline'} placeHolder={'Add Tagline'} />
+        <NewInput header={'Company size'} placeHolder={'select size'} />
         <View style={styles.checkview}>
           <Image style={styles.squarechkimage} source={images.checksquare} />
           <Text style={styles.text}>

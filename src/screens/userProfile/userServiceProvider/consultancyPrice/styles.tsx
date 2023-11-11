@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import {colors, fonts} from '../../../../utils';
 
 export default StyleSheet.create({
   pageView: {
@@ -11,21 +11,21 @@ export default StyleSheet.create({
     fontSize: 12,
     color: colors.black,
     paddingHorizontal: 20,
-    marginBottom:20
+    marginVertical: 20,
   },
   rowView: {
     flexDirection: 'row',
     paddingHorizontal: 20,
-    width:185,
-    height:30,
-    alignItems:'center',
+    width: 185,
+    height: 30,
+    alignItems: 'center',
   },
   points: {
     fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.black,
-    paddingLeft:5,
-    paddingRight:15
+    paddingLeft: 5,
+    paddingRight: 15,
   },
   pointsCircle: {
     height: 22,
@@ -42,7 +42,7 @@ export default StyleSheet.create({
     backgroundColor: colors.blue,
     borderRadius: 4,
   },
-  pointsCircle2:{
+  pointsCircle2: {
     height: 22,
     width: 22,
     borderColor: colors.lightgrey,
@@ -51,11 +51,11 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  points2:{
+  points2: {
     fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.lightgrey,
-    paddingLeft:5,
-    paddingRight:10
-  }
+    paddingLeft: 5,
+    paddingRight: 10,
+  },
 });

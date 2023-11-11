@@ -38,7 +38,13 @@ const NewInput = ({
 }: Prop) => {
   return (
     <View style={[styles.container, containerStyle]}>
-      <Text style={styles.header}>{header}</Text>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <Text style={styles.header}>{header}</Text>
+        {header == 'Tagline' && (
+          <Image source={images.helpcircle} style={styles.helpCircle} />
+        )}
+      </View>
+
       <View style={[styles.inputBox]}>
         <TextInput
           editable={!dropdown && !pdf && !date}
@@ -177,5 +183,12 @@ const styles = StyleSheet.create({
   row: {
     alignItems: 'center',
     flexDirection: 'row',
+  },
+  helpCircle: {
+    width: 15,
+    height: 15,
+    resizeMode: 'contain',
+    marginLeft: 10,
+    tintColor: colors.blue,
   },
 });

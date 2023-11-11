@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import {colors, fonts} from '../../../../utils';
 
 export default StyleSheet.create({
   pageView: {
@@ -19,7 +19,6 @@ export default StyleSheet.create({
   layoutview: {
     flexDirection: 'row',
     paddingHorizontal: 20,
-    paddingVertical: 20,
     alignItems: 'center',
   },
   layoutimage: {
@@ -41,5 +40,4 @@ export default StyleSheet.create({
     textAlign: 'right',
     paddingHorizontal: 20,
   },
-
 });

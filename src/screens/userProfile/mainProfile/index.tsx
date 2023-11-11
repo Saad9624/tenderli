@@ -17,11 +17,9 @@ const renderSetting = ({item}) => {
 };
 const renderItem = ({item}) => {
   return (
-    <View style={styles.boxView}>
-      <View style={styles.profileItems}>
-        <Text style={styles.items}>{item.profile}</Text>
-        <Text style={styles.details}>{item.details}.</Text>
-      </View>
+    <View style={styles.profileItems}>
+      <Text style={styles.items}>{item.profile}</Text>
+      <Text style={styles.details}>{item.details}.</Text>
     </View>
   );
 };
@@ -30,10 +28,9 @@ const MainProfile = () => {
     <SafeAreaView style={styles.pageView}>
       <View style={styles.headerview}>
         <Text style={styles.text}>Profile</Text>
-
         <Image style={styles.imageview} source={images.bell} />
       </View>
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.rowview}>
           <View style={styles.row}>
             <View style={styles.circleJ}>
@@ -46,16 +43,21 @@ const MainProfile = () => {
           </View>
           <Image style={styles.rightarrow} source={images.chevronRight} />
         </View>
-        <FlatList data={data} renderItem={renderItem} numColumns={2} />
-        <BreadCrum heading="Settings" />
+        <FlatList
+          // contentContainerStyle={{}}
+          data={data}
+          renderItem={renderItem}
+          numColumns={2}
+        />
+        <BreadCrum style={styles.breadCrumb} heading="Settings" />
         <FlatList data={settings} renderItem={renderSetting} />
-        <BreadCrum heading="Support" />
+        <BreadCrum style={styles.breadCrumb} heading="Support" />
 
         <FlatList data={support} renderItem={renderSetting} />
-        <BreadCrum heading="Legal" />
+        <BreadCrum style={styles.breadCrumb} heading="Legal" />
 
         <FlatList data={legal} renderItem={renderSetting} />
-
+        <View style={{marginTop: 30}} />
         <Button
           text="Switch to Company Profile"
           borderColor={colors.black}

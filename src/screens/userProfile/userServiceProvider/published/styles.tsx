@@ -1,12 +1,14 @@
 import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import {colors, fonts} from '../../../../utils';
 
 export default StyleSheet.create({
   pageView: {
     backgroundColor: colors.white,
     paddingHorizontal: 20,
-
     flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    
   },
   tenderlylogo: {
     height: 102,
