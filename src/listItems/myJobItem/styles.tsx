@@ -15,7 +15,7 @@ export default StyleSheet.create({
   },
   jobImage: {
     backgroundColor: '#f5f5f5',
-    width: '30%',
+    width: '33%',
     height: '100%',
     resizeMode: 'stretch',
   },
@@ -40,7 +40,7 @@ export default StyleSheet.create({
   },
   detailSection: {
     paddingLeft: 10,
-    width: '69%',
+    width: '66%',
   },
   jobName: {
     fontSize: fontSize.small,

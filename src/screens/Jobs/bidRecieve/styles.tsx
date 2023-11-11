@@ -13,7 +13,7 @@ export default StyleSheet.create({
   jobImage: {
     backgroundColor: '#f5f5f5',
     width: 80,
-    height: 80,
+    height: '100%',
     resizeMode: 'cover',
     borderRadius: 10,
   },
@@ -40,6 +40,7 @@ export default StyleSheet.create({
   detailSection: {
     paddingLeft: 15,
     width: '75%',
+    paddingVertical: 5,
   },
   jobName: {
     fontSize: fontSize.medium,
@@ -140,6 +141,12 @@ export default StyleSheet.create({
     fontSize: fontSize.small,
     paddingVertical: 14,
   },
+  progressText: {
+    color: colors.blue,
+    fontFamily: fonts.regular,
+    padding: 5,
+    fontSize: fontSize.mini,
+  },
   sortHeading: {
     color: 'black',
     fontFamily: fonts.regular,
@@ -150,5 +157,14 @@ export default StyleSheet.create({
     color: colors.blue,
     fontSize: fontSize.medium,
     fontFamily: fonts.extraBold,
+  },
+  progressBtn: {
+    borderColor: colors.blue,
+    borderWidth: 1,
+    width: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 10,
+    borderRadius: 5,
   },
 });

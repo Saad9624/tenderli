@@ -51,4 +51,19 @@ export default StyleSheet.create({
     width: 35,
     resizeMode: 'contain',
   },
+  filterImage: {
+    height: 25,
+    width: 25,
+    resizeMode: 'contain',
+  },
+  filterBtn: {
+    flex: 0.4,
+    borderColor: '#ECECEC',
+    borderWidth: 1,
+    height: 50,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 200,
+    marginLeft: 10,
+  },
 });

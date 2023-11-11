@@ -20,7 +20,7 @@ const Button = ({
         },
         style,
       ]}>
-      <Image style={styles.imageView} source={imagein} />
+      {imagein && <Image style={styles.imageView} source={imagein} />}
       <Text
         style={[
           styles.text,

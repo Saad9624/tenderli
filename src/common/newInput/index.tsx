@@ -33,6 +33,8 @@ const NewInput = ({
   pdf,
   editable,
   date,
+  showPdf,
+  isLocation,
 }: Prop) => {
   return (
     <View style={[styles.container, containerStyle]}>
@@ -67,7 +69,7 @@ const NewInput = ({
           </Pressable>
         )}
       </View>
-      {pdf && (
+      {showPdf && (
         <View style={styles.pdfView}>
           <View style={styles.row}>
             <Image source={images.pdf} style={styles.pdf} />
@@ -80,6 +82,9 @@ const NewInput = ({
         </View>
       )}
       {maxWords && <Text style={styles.maxWords}>Max 0/750 words</Text>}
+      {isLocation && (
+        <Text style={styles.useCurrent}>use current location</Text>
+      )}
     </View>
   );
 };
@@ -128,6 +133,13 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     marginTop: 8,
     fontSize: fontSize.small,
+  },
+  useCurrent: {
+    color: colors.blue,
+    marginVertical: 8,
+    fontSize: fontSize.small,
+    fontFamily: fonts.bold,
+    textDecorationLine: 'underline',
   },
   choose: {
     color: colors.blue,

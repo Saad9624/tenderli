@@ -55,21 +55,27 @@ const Chat = () => {
           <Text style={styles.addContactPerson}>Add Contact Persons</Text>
         </Pressable>
       </View>
-      <View style={styles.bottomView}>
-        <Pressable style={styles.clipBtn}>
-          <Image style={styles.clipImage} source={images.paperclip} />
-        </Pressable>
-        <View style={styles.inputBox}>
-          <TextInput
-            placeholderTextColor={'#828282'}
-            style={styles.inputMsg}
-            placeholder="Write a message"
-          />
-          <Image style={styles.sendImage} source={images.sendMsg} />
-        </View>
-      </View>
+      <EnterMessage />
     </SafeAreaView>
   );
 };
 
 export default Chat;
+
+export const EnterMessage = () => {
+  return (
+    <View style={styles.bottomView}>
+      <Pressable style={styles.clipBtn}>
+        <Image style={styles.clipImage} source={images.paperclip} />
+      </Pressable>
+      <View style={styles.inputBox}>
+        <TextInput
+          placeholderTextColor={'#828282'}
+          style={styles.inputMsg}
+          placeholder="Write a message"
+        />
+        <Image style={styles.sendImage} source={images.sendMsg} />
+      </View>
+    </View>
+  );
+};

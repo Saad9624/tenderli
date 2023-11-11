@@ -28,6 +28,8 @@ import {
   AddContacts,
   Notice,
   Announcment,
+
+  //User  Profile
   MainProfile,
   CreatCompanyPage,
   ProvidingStartScreen,
@@ -54,14 +56,27 @@ import {
   BidRecieve,
   Chat,
   EditJob,
+  Offers,
+  OfferDetail,
+  CreateOffer,
+  AddJobOwner,
+  Progress,
+  Review,
+  RentalLandingScreen,
+  RentalSection,
 } from './src/screens';
+import OfferStatus from './src/screens/myOffers/offerStatus';
+import Filter from './src/screens/filter';
+import Filteration from './src/screens/filter/filteration';
+import ChatLandingScreen from './src/screens/chatModule';
+import Notification from './src/screens/notifications';
 
 const App = () => {
   useEffect(() => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <EditJob />;
+  return <MainProfile />;
 };
 
 export default App;

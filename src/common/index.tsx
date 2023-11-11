@@ -9,3 +9,7 @@ export {default as PortfolioTab} from './portfolioTab';
 export {default as Certificate} from './certificate';
 export {default as BottomSheet} from './bottomSheet';
 export {default as NewInput} from './newInput';
+export {default as OfferOption} from './option';
+export {default as TabBar} from './tabBar';
+export {default as ExtandableTab} from './extandableTab';
+export {default as RatingView} from './ratingView';

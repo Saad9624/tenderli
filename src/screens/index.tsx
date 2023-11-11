@@ -54,3 +54,16 @@ export {default as EditJob} from './Jobs/editJob';
 
 //Chat Module
 export {default as Chat} from './chatModule/chat';
+
+//Offer Moduke
+
+export {default as Offers} from './myOffers/offers';
+export {default as OfferDetail} from './myOffers/offerDetail';
+export {default as CreateOffer} from './myOffers/createOffer';
+export {default as AddJobOwner} from './myOffers/addJobOwner';
+export {default as Progress} from './myOffers/progress';
+export {default as Review} from './myOffers/review';
+
+//Rental Modul
+export {default as RentalLandingScreen} from './rentalModule/rentalLandingScreen';
+export {default as RentalSection} from './rentalModule/rentalSection';

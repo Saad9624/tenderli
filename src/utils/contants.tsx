@@ -138,3 +138,96 @@ export const postData = [
     description: 'Take our poll and join the discussion.',
   },
 ];
+
+export const mainCategoryArray = [
+  {
+    name: 'House Rental',
+    image: images.house,
+    isSelected: false,
+  },
+  {
+    name: 'Vehicle Rental',
+    image: images.car,
+    isSelected: false,
+  },
+  {
+    name: 'Equipment Rental',
+    image: images.equipment,
+    isSelected: false,
+  },
+];
+
+export const operatorFee = [
+  {
+    name: 'Hourly',
+    desc: 'Receive fee by hour',
+    image: images.house,
+    isSelected: false,
+  },
+  {
+    name: 'Daily',
+    image: images.car,
+    desc: 'Receive fee by daily',
+    isSelected: false,
+  },
+  {
+    name: 'Weekly',
+    image: images.equipment,
+    isSelected: false,
+    desc: 'Receive fee by weekly',
+  },
+  {
+    name: 'Monthly',
+    image: images.equipment,
+    isSelected: false,
+    desc: 'Receive fee by monthly',
+  },
+];
+
+export const subCategories = [
+  {
+    name: 'Car',
+    image: images.house,
+    isSelected: false,
+  },
+  {
+    name: 'SUV & Pickup',
+    image: images.car,
+    isSelected: false,
+  },
+  {
+    name: 'Minivan & Panelvan',
+    image: images.equipment,
+    isSelected: false,
+  },
+  {
+    name: 'Bus & Minibus',
+    image: images.house,
+    isSelected: false,
+  },
+  {
+    name: 'Truck & Trailer',
+    image: images.car,
+    isSelected: false,
+  },
+  {
+    name: 'Construction',
+    image: images.equipment,
+    isSelected: false,
+  },
+  {
+    name: 'Industry machine',
+    image: images.house,
+    isSelected: false,
+  },
+  {
+    name: 'Boring & bored pile',
+    image: images.car,
+    isSelected: false,
+  },
+  {
+    name: 'Agriculture machine',
+    image: images.equipment,
+    isSelected: false,
+  },
+];

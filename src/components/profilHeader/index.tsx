@@ -12,6 +12,8 @@ const ProfileHeader = ({
   showClose,
   showVideoBtn,
   saveBtn,
+  btnText,
+  saveAndExit,
 }) => {
   return (
     <View>
@@ -35,7 +37,12 @@ const ProfileHeader = ({
         )}
         {saveBtn && (
           <Pressable style={styles.saveBtn}>
-            <Text style={styles.saveText}>Save</Text>
+            <Text style={styles.saveText}>{btnText ? btnText : 'Save'}</Text>
+          </Pressable>
+        )}
+        {saveAndExit && (
+          <Pressable style={styles.saveAndExit}>
+            <Text style={styles.saveAndExitText}>{'Save & exit'}</Text>
           </Pressable>
         )}
       </View>

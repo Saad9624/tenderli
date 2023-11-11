@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
+import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   buttonView: {
@@ -21,8 +22,8 @@ export default StyleSheet.create({
   },
   text: {
     color: colors.black,
-    fontSize: 13,
-    fontFamily: fonts.semiBold,
+    fontSize: fontSize.medium,
+    fontFamily: fonts.bold,
     margin: 10,
   },
 });

@@ -8,6 +8,13 @@ export default StyleSheet.create({
     fontSize: fontSize.large,
     color: colors.black,
   },
+  headLine: {
+    fontFamily: fonts.bold,
+    fontSize: fontSize.large,
+    color: colors.blue,
+    lineHeight: 30,
+  },
+
   headingView: {
     paddingHorizontal: 20,
     paddingVertical: 20,

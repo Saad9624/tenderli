@@ -76,6 +76,16 @@ export default StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
   },
+  saveAndExit: {
+    backgroundColor: 'white',
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 25,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderColor: '#ECECEC',
+    borderWidth: 1,
+  },
   videImage: {
     height: 15,
     width: 15,
@@ -91,5 +101,10 @@ export default StyleSheet.create({
     color: 'white',
     fontFamily: fonts.semiBold,
     fontSize: fontSize.medium,
+  },
+  saveAndExitText: {
+    color: 'black',
+    fontFamily: fonts.semiBold,
+    fontSize: fontSize.mini,
   },
 });

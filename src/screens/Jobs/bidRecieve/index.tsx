@@ -94,7 +94,7 @@ const MyJobs = () => {
 
 export default MyJobs;
 
-export const BidHeader = ({style, showPrice}) => {
+export const BidHeader = ({style, showPrice, inProgress}) => {
   return (
     <View style={[styles.jobItemContainer, style]}>
       <Image source={images.myJob} style={styles.jobImage} />
@@ -112,6 +112,11 @@ export const BidHeader = ({style, showPrice}) => {
           Lorem Ipsum is simply dummy text of the printing and typesetting
           industry.
         </Text>
+        {inProgress && (
+          <Pressable style={styles.progressBtn}>
+            <Text style={styles.progressText}>In Progress</Text>
+          </Pressable>
+        )}
       </View>
     </View>
   );

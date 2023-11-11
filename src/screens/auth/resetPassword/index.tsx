@@ -24,7 +24,6 @@ const renderItem = ({item}) => {
   );
 };
 
-
 const ResetPassword = () => {
   return (
     <SafeAreaView style={styles.pageView}>
@@ -33,11 +32,8 @@ const ResetPassword = () => {
         mainHeading="Reset Password"
         subtext="Enter your new password to reset it to access your account."
       />
-   
-
 
       <FlatList data={data} renderItem={renderItem} />
-
 
       <Button
         text="Reset Password"
