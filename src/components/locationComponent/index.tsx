@@ -1,19 +1,31 @@
-import {Image, StyleSheet, Text, View} from 'react-native';
+import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import BreadCrum from '../breadCrumb';
-import {fonts, images} from '../../utils';
+import {colors, fonts, images} from '../../utils';
 import fontSize from '../../utils/fontSize';
 
-const LocationComponent = () => {
+const LocationComponent = ({style, showLocation}) => {
   return (
-    <View>
-      <BreadCrum style={{paddingHorizontal: 0}} heading={'Job Location'} />
+    <View style={style}>
+      {showLocation && (
+        <BreadCrum style={{paddingHorizontal: 0}} heading={'Job Location'} />
+      )}
+
+      {!showLocation && (
+        <Pressable>
+          <Text style={styles.userCurrent}>Use Current Location</Text>
+        </Pressable>
+      )}
       <Image source={images.map} style={styles.map} />
-      <Text style={styles.country}>Islamabad , Pakistan</Text>
-      <Text style={styles.desc}>
-        Lorem Ipsum is simply dummy text of the printing and typesetting
-        industry.{' '}
-      </Text>
+      {showLocation && (
+        <>
+          <Text style={styles.country}>Islamabad , Pakistan</Text>
+          <Text style={styles.desc}>
+            Lorem Ipsum is simply dummy text of the printing and typesetting
+            industry.{' '}
+          </Text>
+        </>
+      )}
     </View>
   );
 };
@@ -39,5 +51,12 @@ const styles = StyleSheet.create({
     marginTop: 5,
     color: '#717171',
     lineHeight: 20,
+  },
+  userCurrent: {
+    marginVertical: 20,
+    color: colors.blue,
+    textDecorationLine: 'underline',
+    fontFamily: fonts.bold,
+    fontSize: fontSize.small,
   },
 });

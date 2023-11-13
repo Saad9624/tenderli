@@ -6,7 +6,7 @@ import {
   Input,
   Button,
   DescriptionBox,
-  LocationTabBar,
+  // LocationTabBar,
 } from '../../../components';
 import {colors, images} from '../../../utils';
 import {data, name, company} from './constant';
@@ -51,7 +51,7 @@ const CreatCompanyPage = () => {
         <FlatList data={company} renderItem={renderItem} />
 
         <View style={styles.row}>
-          <LocationTabBar
+          {/* <LocationTabBar
             tabHeader="Country"
             placeHolder="Select"
             image={images.action}
@@ -60,7 +60,7 @@ const CreatCompanyPage = () => {
             tabHeader="City"
             placeHolder="Select"
             image={images.action}
-          />
+          /> */}
         </View>
         <FlatList data={data} renderItem={renderItem} />
 

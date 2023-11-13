@@ -3,17 +3,17 @@ import { images } from "../../../utils";
 export const data=[
     {
         jobitem:'Photo/Video',
-        images:images.camera
+        image:images.camera
 
     },
     {
         jobitem:'Job Posting',
-        images:images.briefcase
+        image:images.briefcase
 
     },
     {
         jobitem:'Polls',
-        images:images.barchart
+        image:images.barchart
 
     },
  

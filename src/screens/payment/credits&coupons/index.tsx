@@ -1,10 +1,18 @@
-import React from 'react';
+import React, {useState} from 'react';
 import styles from './styles';
-import {SafeAreaView, Text, View, Image} from 'react-native';
-import {PaymentTitle, ProfileHeader} from '../../../components';
+import {SafeAreaView, Text, View, Pressable} from 'react-native';
+import {
+  PaymentTitle,
+  ProfileHeader,
+  PaymentBottomBar,
+  TransactionHistoryBar,
+} from '../../../components';
 import BreadCrum from '../../../components/breadCrumb';
-import {images} from '../../../utils';
+import {BottomSheet} from '../../../common';
+
 const CreditsCoupons = () => {
+  const [visiblity, setVisibility] = useState(false);
+  const toggleModal = () => setVisibility(!visiblity);
   return (
     <SafeAreaView style={styles.pageView}>
       <ProfileHeader />
@@ -19,9 +27,17 @@ const CreditsCoupons = () => {
         <Text style={styles.coupons}>Your Coupons</Text>
         <Text style={styles.number}>0</Text>
       </View>
-      <View style={styles.addtab}>
+      <Pressable onPress={toggleModal} style={styles.addtab}>
         <Text style={styles.tabtext}>Add coupons</Text>
-      </View>
+      </Pressable>
+
+      <BottomSheet
+        heading="Coupons"
+        visiblity={visiblity}
+        setVisibility={toggleModal}
+        children={<PaymentBottomBar entertab />}
+      />
+ 
     </SafeAreaView>
   );
 };

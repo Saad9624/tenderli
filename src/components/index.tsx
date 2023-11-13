@@ -13,7 +13,7 @@ export {default as BreadCrumb} from './breadCrumb';
 export {default as ReviewDetail} from './reviewDetail';
 export {default as DocumentHeader} from './documentsHeader';
 export {default as PostHeader} from './postHeader';
-export {default as PostComponents} from './postComponents';
+export {default as PostComponent} from './postComponents';
 export {default as NoticeItem} from './noticeItem';
 export {default as ProfileHeader} from './profilHeader';
 export {default as DescriptionBox} from './descriptionbox';
@@ -33,4 +33,9 @@ export {default as OnlineProfileView} from './onlineProfileView';
 export {default as UserBottomTab} from './userbottomTab';
 export {default as PaymentTitle} from './paymentTitle';
 export {default as PaymentBottomBar} from './paymentbottomBar';
+export {default as CardDetials} from './cardetails';
+export {default as TransactionHistoryBar} from './transactionhistorybar';
+export {default as LocationTabBar} from './locationTabBar';
+
+
 

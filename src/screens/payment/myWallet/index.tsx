@@ -4,6 +4,25 @@ import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
 import {Line, PaymentTitle, ProfileHeader} from '../../../components';
 import {images} from '../../../utils';
 import BreadCrum from '../../../components/breadCrumb';
+import {data} from './constant';
+import {FlatList} from 'react-native';
+
+const renderItem = ({item}) => {
+  return (
+    <View style={styles.amountandDate}>
+      <View style={styles.banksview}>
+        <Text style={styles.date}>{item.date}</Text>
+        <Text style={styles.date}>New Project Title</Text>
+      </View>
+      <View style={styles.tabandrates}>
+        <View style={styles.recivedbox}>
+          <Text style={styles.recvtext}>Received</Text>
+        </View>
+        <Text style={styles.rate}>{item.charges}</Text>
+      </View>
+    </View>
+  );
+};
 const MyWallet = () => {
   return (
     <SafeAreaView style={styles.pageView}>
@@ -50,8 +69,8 @@ const MyWallet = () => {
               <Text style={styles.banks}>Pay Pal </Text>
             </View>
             <View style={styles.banktransfr}>
-              <Image style={styles.imageview} source={images.paypal} />
-              <Text style={styles.banks}>Pay Pal </Text>
+              <Image style={styles.cardimage} source={images.bank} />
+              <Text style={styles.banks}>Bank Transfer</Text>
             </View>
           </View>
         </View>
@@ -79,18 +98,7 @@ const MyWallet = () => {
             <Text style={styles.amount}>Title</Text>
           </View>
         </View>
-        <View style={styles.amountandDate}>
-          <View style={styles.banksview}>
-            <Text style={styles.date}>10/9/2022</Text>
-            <Text style={styles.date}>New Project Title</Text>
-          </View>
-          <View style={styles.tabandrates}>
-            <View style={styles.recivedbox}>
-              <Text style={styles.recvtext}>Received</Text>
-            </View>
-            <Text style={styles.rate}>$ 180.00</Text>
-          </View>
-        </View>
+        <FlatList data={data} renderItem={renderItem} />
       </ScrollView>
     </SafeAreaView>
   );

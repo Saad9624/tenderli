@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
+import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   headerview: {
@@ -15,8 +16,14 @@ export default StyleSheet.create({
     color: colors.black,
   },
   imageview: {
-    height: 21,
+    height: 20,
     width: 20,
+    resizeMode: 'contain',
+    tintColor: colors.black,
+  },
+  close: {
+    height: 15,
+    width: 15,
     resizeMode: 'contain',
     tintColor: colors.black,
   },
@@ -51,7 +58,39 @@ export default StyleSheet.create({
     fontSize: 15,
     color: colors.gray1,
     paddingHorizontal: 20,
-    paddingVertical:10
+    paddingVertical: 10,
+  },
+  videoBtn: {
+    backgroundColor: colors.blue,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  saveBtn: {
+    backgroundColor: colors.blue,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 5,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+  },
+  videImage: {
+    height: 15,
+    width: 15,
+    resizeMode: 'contain',
+    marginRight: 5,
+  },
+  videText: {
+    color: 'white',
+    fontFamily: fonts.medium,
+    fontSize: fontSize.mini,
+  },
+  saveText: {
+    color: 'white',
+    fontFamily: fonts.semiBold,
+    fontSize: fontSize.medium,
   },
   usd:{
     fontFamily: fonts.semiBold,

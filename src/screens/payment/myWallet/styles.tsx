@@ -31,13 +31,13 @@ export default StyleSheet.create({
     alignItems: 'center',
   },
   withdrawtext: {
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semiBold,
     fontSize: fontSize.mini,
     color: colors.white,
   },
   funds: {
-    fontFamily: fonts.bold,
-    fontSize: fontSize.large,
+    fontFamily: fonts.extraBold,
+    fontSize: fontSize.xlarge,
     color: colors.black,
   },
   manage: {
@@ -50,7 +50,6 @@ export default StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 5,
   },
   paymentView: {
     height: 190,
@@ -62,8 +61,8 @@ export default StyleSheet.create({
     alignSelf: 'center',
   },
   charges: {
-    fontFamily: fonts.bold,
-    fontSize: fontSize.large,
+    fontFamily: fonts.extraBold,
+    fontSize: fontSize.xlarge,
     color: colors.black,
     paddingVertical: 10,
   },
@@ -75,7 +74,7 @@ export default StyleSheet.create({
     paddingVertical: 15,
   },
   withdrawl: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semiBold,
     fontSize: fontSize.medium,
     color: colors.black,
   },
@@ -85,9 +84,10 @@ export default StyleSheet.create({
     borderColor: colors.rectangle,
     borderWidth: 1,
     borderRadius: 2,
-    paddingHorizontal: 10,
+    paddingHorizontal: 5,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
   },
   imageview: {
     height: 13,
@@ -96,9 +96,8 @@ export default StyleSheet.create({
   },
   banks: {
     fontFamily: fonts.medium,
-    fontSize: fontSize.mini,
+    fontSize: fontSize.small,
     color: colors.black,
-    paddingLeft: 10,
   },
   banksview: {
     flexDirection: 'row',
@@ -112,19 +111,21 @@ export default StyleSheet.create({
     borderRadius: 2,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     marginLeft: 8,
+    paddingHorizontal: 5,
   },
   datetab: {
     height: 23,
-    width: 98,
+    width: 100,
     borderColor: colors.rectangle,
     borderWidth: 1,
     borderRadius: 2,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     marginLeft: 8,
+    paddingHorizontal: 5,
   },
   recivedtab: {
     height: 23,
@@ -134,8 +135,9 @@ export default StyleSheet.create({
     borderRadius: 2,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     marginLeft: 8,
+    paddingHorizontal: 5,
   },
   arrowimage: {
     height: 11,
@@ -153,6 +155,7 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     flexDirection: 'row',
     paddingHorizontal: 20,
+    alignSelf: 'center',
   },
   text: {
     fontFamily: fonts.semiBold,
@@ -173,7 +176,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     marginTop: 10,
     flexDirection: 'row',
-    paddingHorizontal:20,
+    paddingHorizontal: 20,
     borderColor: colors.borderGray,
     paddingVertical: 10,
     width: '100%',
@@ -199,23 +202,28 @@ export default StyleSheet.create({
     fontFamily: fonts.semiBold,
     fontSize: fontSize.small,
     color: colors.black,
-    padding:5
+    padding: 5,
   },
   recvtext: {
     fontFamily: fonts.light,
     fontSize: fontSize.mini,
     color: colors.gray3,
   },
-  rate:{
+  rate: {
     fontFamily: fonts.semiBold,
     fontSize: fontSize.mini,
     color: colors.blue,
-    paddingLeft:25
+    paddingLeft: 25,
   },
-  tabandrates:{
-    flexDirection:'row',
-    alignItems:'center',
-    justifyContent:'flex-start',
-    width:'50%',
+  tabandrates: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    width: '50%',
+  },
+  cardimage: {
+    height: 18,
+    width: 18,
+    resizeMode: 'contain',
   },
 });

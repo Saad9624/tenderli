@@ -1,10 +1,18 @@
-import React, { useState} from 'react';
+import React, {useState} from 'react';
 import styles from './styles';
-import {SafeAreaView, Text, View, Image} from 'react-native';
-import {PaymentBottomBar, PaymentTitle, ProfileHeader} from '../../../components';
+import {SafeAreaView, Text, View, Image, Pressable} from 'react-native';
+import {
+  PaymentBottomBar,
+  PaymentTitle,
+  ProfileHeader,
+  CardDetials,
+} from '../../../components';
 import {images} from '../../../utils';
-const Method = () => {
-  const [visitbility, setVisibility] = useState(false);
+import {BottomSheet} from '../../../common';
+
+const PaymentMethod = () => {
+  const [visiblity, setVisibility] = useState(false);
+  const toggleModal = () => setVisibility(!visiblity);
 
   return (
     <SafeAreaView style={styles.pageView}>
@@ -14,14 +22,9 @@ const Method = () => {
         subTitle="Add payment method using our secure payment system, 
         then start using our services."
       />
-      <View style={styles.addtab}>
+      <Pressable onPress={toggleModal} style={styles.addtab}>
         <Text style={styles.tabtext}>Add payment method</Text>
-        <PaymentBottomBar
-        isService
-        setVisibility={setVisibility}
-        visitbility={visitbility}
-      />
-      </View>
+      </Pressable>
       <View style={styles.paymentdetail}>
         <Image style={styles.paymentsimage} source={images.Payment} />
         <Text style={styles.makeText}>Make all payments through Tenderely</Text>
@@ -32,9 +35,21 @@ const Method = () => {
         </Text>
         <Text style={styles.learn}>Learn More</Text>
       </View>
- 
+
+      <BottomSheet
+        heading="Pay with"
+        visiblity={visiblity}
+        setVisibility={toggleModal}
+        children={<PaymentBottomBar bankCredit />}
+      />
+      {/* <BottomSheet
+        heading="Add card details"
+        visiblity={visiblity}
+        setVisibility={toggleModal}
+        children={<CardDetials />}
+      /> */}
     </SafeAreaView>
   );
 };
 
-export default Method;
+export default PaymentMethod;

@@ -50,9 +50,16 @@ import {
   ViewUserDetail,
   CompanyDetail,
   Payouts,
-  Method,
+  PaymentMethod,
+  CardDetials,
   CreditsCoupons,
-  MyWallet
+  CompletePayouts,
+  MyWallet,
+  MyJobs,
+  JobDetail,
+  BidRecieve,
+  Chat,
+  EditJob,
 } from './src/screens';
 
 const App = () => {
@@ -60,7 +67,9 @@ const App = () => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <Method />;
+  return <Post 
+
+  />;
 };
 
 export default App;

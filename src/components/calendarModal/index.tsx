@@ -4,7 +4,7 @@ import {colors, fonts, images} from '../../utils';
 import fontSize from '../../utils/fontSize';
 import {WIDTH} from '../../utils/contants';
 import Modal from 'react-native-modal';
-import {Calendar, LocaleConfig} from 'react-native-calendars';
+import {Calendar} from 'react-native-calendars';
 
 const index = ({visitbility, setVisibility, isService}) => {
   const [selected, setSelected] = useState('');

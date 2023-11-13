@@ -45,4 +45,40 @@ export default StyleSheet.create({
     color: colors.white,
   },
 
+  row:{
+    flexDirection:'row',
+    alignItems:'center',
+    paddingHorizontal:10,
+    paddingVertical:20,
+    justifyContent:'space-between',
+    width:'90%'
+  },
+  compltetext:{
+    fontFamily: fonts.semiBold,
+    fontSize: fontSize.large,
+    color: colors.blue, 
+  },
+  upcomingtext:{
+    fontFamily: fonts.semiBold,
+    fontSize: fontSize.large,
+    color: colors.black,
+  },
+  notrans:{
+    fontFamily: fonts.medium,
+    fontSize: fontSize.medium,
+    color: colors.gray3,
+    paddingHorizontal:10,
+    paddingVertical:10
+  },
+  linegrey:{
+    width:330,
+    height:3,
+    backgroundColor:colors.box
+
+  },
+  blueline:{
+    width:'50%',
+backgroundColor:colors.blue,
+    height:3
+  }
 })

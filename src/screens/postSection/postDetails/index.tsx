@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import styles from './styles';
 import {
   SafeAreaView,
@@ -7,6 +7,7 @@ import {
   ImageBackground,
   ScrollView,
   View,
+  Pressable,
 } from 'react-native';
 import {colors, images} from '../../../utils';
 import {
@@ -14,9 +15,14 @@ import {
   Input,
   PostHeader,
   LocationTabBar,
+  CalendarModal,
 } from '../../../components';
 import {data, details} from './constant';
 import {FlatList} from 'react-native';
+
+const [visitbility, setVisibility] = useState(false);
+const onSelectDate = () => setVisibility(!visitbility);
+
 const renderItem = ({item}) => {
   return (
     <Input
@@ -32,7 +38,6 @@ const renderItem = ({item}) => {
       imageWidth={18}
       changeremove={item.choose}
       sidetextcolor={colors.blue}
-      tintcolor={colors.blue}
     />
   );
 };
@@ -46,16 +51,16 @@ const PostDetails = () => {
       />
       <ScrollView>
         <View style={styles.boxview}>
-                  <ImageBackground style={styles.rectangle} source={images.Maskgroup}>
-          <Image style={styles.camera} source={images.camimage} />
-          <Text style={styles.text}>Add a new photo or video</Text>
-        </ImageBackground>
+          <ImageBackground style={styles.rectangle} source={images.Maskgroup}>
+            <Image style={styles.camera} source={images.camimage} />
+            <Text style={styles.text}>Add a new photo or video</Text>
+          </ImageBackground>
         </View>
 
-      <FlatList data={data} renderItem={renderItem} />
+        <FlatList data={data} renderItem={renderItem} />
 
         <Text style={styles.locationtext}>use current location</Text>
-        <View style={styles.row}>
+        <Pressable onPress={onSelectDate} style={styles.row}>
           <LocationTabBar
             tabHeader="Country"
             placeHolder="Select"
@@ -66,7 +71,8 @@ const PostDetails = () => {
             placeHolder="Select"
             image={images.action}
           />
-        </View>
+        </Pressable>
+
         <DescriptionBox
           tabHeader="Description *"
           placeHolder="I’m looking for recomme3dations for professionals who
@@ -90,6 +96,11 @@ const PostDetails = () => {
           <Text style={styles.addtext}>Add Contacts</Text>
           <Image style={styles.camera} source={images.helpcircle} />
         </View>
+
+        {/* <CalendarModal
+          setVisibility={setVisibility}
+          visitbility={visitbility}
+        /> */}
       </ScrollView>
     </SafeAreaView>
   );
