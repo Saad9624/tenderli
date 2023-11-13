@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../utils';
+import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   container: {
@@ -15,10 +16,11 @@ export default StyleSheet.create({
   },
   input: {
     color: colors.gray3,
-    fontSize: 10,
+    fontSize:fontSize.small,
     fontFamily: fonts.regular,
-    lineHeight:22,
-    width:'100%',
+    width:'95%',
+    lineHeight:20
+
   },
   tabHeader: {
     fontSize: 12,

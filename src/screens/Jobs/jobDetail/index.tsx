@@ -4,7 +4,7 @@ import styles from './styles';
 import {BreadCrumb, HeaderSection, ProfileHeader} from '../../../components';
 import {MyJobItem} from '../../../listItems';
 import {colors, images} from '../../../utils';
-import {BottomSheet} from '../../../common';
+import {} from '../../../common';
 
 const MyJobs = () => {
   const [visiblity, setVisibility] = useState(false);

@@ -67,7 +67,7 @@ const App = () => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <Post 
+  return <PostPhotos 
 
   />;
 };

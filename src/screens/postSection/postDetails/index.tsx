@@ -19,9 +19,7 @@ import {
 } from '../../../components';
 import {data, details} from './constant';
 import {FlatList} from 'react-native';
-
-const [visitbility, setVisibility] = useState(false);
-const onSelectDate = () => setVisibility(!visitbility);
+import {BottomSheet} from '../../../common';
 
 const renderItem = ({item}) => {
   return (
@@ -42,6 +40,10 @@ const renderItem = ({item}) => {
   );
 };
 const PostDetails = () => {
+  const [visitbility, setVisibility] = useState(false);
+  const onSelectDate = () => setVisibility(!visitbility);
+  const toggleModal = () => setVisibility(!visitbility);
+
   return (
     <SafeAreaView style={styles.pageView}>
       <PostHeader
@@ -83,7 +85,6 @@ const PostDetails = () => {
           <Text style={styles.botomtext}>0/750</Text>
         </View>
         <FlatList data={details} renderItem={renderItem} />
-
         <View style={styles.bottomtext}>
           <Text style={styles.tendertext}>Tender Secure</Text>
           <View style={styles.row}>
@@ -91,17 +92,34 @@ const PostDetails = () => {
             <Image style={styles.onoff} source={images.onoff} />
           </View>
         </View>
-        <View style={styles.rowView}>
-          <Image style={styles.camera} source={images.ProfileAdd} />
-          <Text style={styles.addtext}>Add Contacts</Text>
-          <Image style={styles.camera} source={images.helpcircle} />
-        </View>
-
-        {/* <CalendarModal
-          setVisibility={setVisibility}
-          visitbility={visitbility}
-        /> */}
       </ScrollView>
+
+      <Pressable onPress={toggleModal} style={styles.rowView}>
+        <Image style={styles.camera} source={images.ProfileAdd} />
+        <Text style={styles.addtext}>Add Contacts</Text>
+        <Image style={styles.camera} source={images.helpcircle} />
+      </Pressable>
+      <CalendarModal
+        title="Calendar"
+        setVisibility={setVisibility}
+        visitbility={visitbility}
+        isService
+      />
+      <BottomSheet
+        heading="Add Contact"
+        visiblity={visitbility}
+        setVisibility={toggleModal}
+        children={
+          <View style={styles.textview}>
+            <Text style={styles.acounttext}>
+              The people you add will not appear in your job posting. However,
+              they can see the offers you receive and message the bidders with
+              you. “By adding your partner or teammate, you can let them see all
+              the offers.
+            </Text>
+          </View>
+        }
+      />
     </SafeAreaView>
   );
 };

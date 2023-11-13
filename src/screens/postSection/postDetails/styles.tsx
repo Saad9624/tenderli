@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../../utils';
+import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   pageView: {
@@ -8,7 +9,7 @@ export default StyleSheet.create({
   },
   rectangle: {
     height: 150,
-    width: 325,
+    width:"100%",
     resizeMode: 'contain',
     alignSelf: 'center',
     justifyContent: 'center',
@@ -117,5 +118,15 @@ export default StyleSheet.create({
     borderWidth:1,
     alignSelf:'center',
     marginTop:20
+  },
+  textview:{
+    paddingHorizontal:20,
+    paddingVertical:20
+  },
+  acounttext:{
+    fontFamily: fonts.medium,
+    fontSize: fontSize.medium,
+    color: colors.gray,
+    lineHeight:30
   }
 });

@@ -6,7 +6,7 @@ import {WIDTH} from '../../utils/contants';
 import Modal from 'react-native-modal';
 import {Calendar} from 'react-native-calendars';
 
-const index = ({visitbility, setVisibility, isService}) => {
+const index = ({visitbility, setVisibility, isService,title}) => {
   const [selected, setSelected] = useState('');
 
   const toggleModal = () => setVisibility(!visitbility);
@@ -24,7 +24,7 @@ const index = ({visitbility, setVisibility, isService}) => {
           <Pressable style={styles.closeBtn} onPress={toggleModal}>
             <Image source={images.close} style={styles.helpCircle} />
           </Pressable>
-          <Text style={styles.category}>Select Date</Text>
+          <Text style={styles.category}>{title}</Text>
         </View>
         <Calendar
           markedDates={{
@@ -142,7 +142,8 @@ const styles = StyleSheet.create({
   },
   category: {
     fontFamily: fonts.semiBold,
-    fontSize: fontSize.medium,
+    fontSize: fontSize.large,
+    color:colors.black
   },
   closeBtn: {
     position: 'absolute',
