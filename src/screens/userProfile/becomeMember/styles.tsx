@@ -10,7 +10,6 @@ export default StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    height: 520,
     width: 320,
     borderRadius: 14,
     shadowColor: '#000',
@@ -43,8 +42,8 @@ export default StyleSheet.create({
     borderBottomWidth: 1,
     borderStyle: 'dashed',
     textAlign: 'center',
-    paddingTop:15,
-    paddingBottom:15
+    paddingTop: 15,
+    paddingBottom: 15,
   },
 
   crown: {
@@ -56,6 +55,11 @@ export default StyleSheet.create({
     fontFamily: fonts.bold,
     fontSize: 22,
     color: colors.blue,
-  
+  },
+  btun: {
+    marginTop: 30,
+    backgroundColor: 'black',
+    width: 130,
+    height: 40,
   },
 });

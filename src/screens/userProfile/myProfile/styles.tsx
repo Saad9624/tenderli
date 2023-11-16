@@ -20,7 +20,7 @@ export default StyleSheet.create({
     fontFamily: fonts.extraBold,
     fontSize: 28,
     color: colors.white,
-    marginBottom:15
+    marginBottom: 15,
   },
   info: {
     fontFamily: fonts.regular,
@@ -34,7 +34,7 @@ export default StyleSheet.create({
     resizeMode: 'contain',
   },
   verifyView: {
-    width: 330,
+    width: '90%',
     height: 87,
     borderColor: colors.box,
     paddingHorizontal: 10,

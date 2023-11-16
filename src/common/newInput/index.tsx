@@ -35,6 +35,7 @@ const NewInput = ({
   date,
   showPdf,
   isLocation,
+  isChange,
 }: Prop) => {
   return (
     <View style={[styles.container, containerStyle]}>
@@ -67,6 +68,11 @@ const NewInput = ({
         {pdf && (
           <Pressable>
             <Text style={styles.choose}>Choose</Text>
+          </Pressable>
+        )}
+        {isChange && (
+          <Pressable>
+            <Text style={styles.isChange}>isChange</Text>
           </Pressable>
         )}
         {date && (
@@ -149,6 +155,12 @@ const styles = StyleSheet.create({
   },
   choose: {
     color: colors.blue,
+    fontFamily: fonts.bold,
+    fontSize: fontSize.small,
+    textDecorationLine: 'underline',
+  },
+  isChange: {
+    color: colors.black,
     fontFamily: fonts.bold,
     fontSize: fontSize.small,
     textDecorationLine: 'underline',

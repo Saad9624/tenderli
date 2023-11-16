@@ -231,3 +231,26 @@ export const subCategories = [
     isSelected: false,
   },
 ];
+
+export const onBoardingContent = [
+  {
+    id: 1,
+    heading: 'Connect Globally',
+    subHeading: `Join to connect with professionals worldwide. Expand your network and stay industry-ready.`,
+    // image: images.on1
+  },
+  {
+    id: 2,
+    heading: 'Build Your Profile',
+    subHeading:
+      'Highlight skills, experience, and achievements. Stand out and forge meaningful connections.',
+    // image: images.on2
+  },
+  {
+    id: 3,
+    heading: 'Explore Possibilities',
+    subHeading:
+      'Find jobs, insights, and tailored content. Engage, share, and advance in your profession.',
+    // image: images.on3
+  },
+];

@@ -6,6 +6,7 @@ import {images, colors} from '../../../utils';
 import BreadCrum from '../../../components/breadCrumb';
 import {data, company, talent} from './constant';
 import {FlatList} from 'react-native';
+import {NewInput} from '../../../common';
 const renderItem = ({item}) => {
   return (
     <Input
@@ -50,16 +51,23 @@ const MyProfile = () => {
           </View>
         </View>
         <BreadCrum heading="About Me" />
-        <DescriptionBox tabHeader="About" placeHolder="Add about yourself" />
+        <NewInput
+          header="About"
+          isLarge
+          multiline
+          placeHolder="Add about yourself"
+        />
 
-        <FlatList data={data} renderItem={renderItem} />
+        <NewInput header="Job Title" placeHolder="Add your job title" />
+        <NewInput header="Education" placeHolder="Add you education" />
 
         <BreadCrum heading="Company" />
-        <FlatList data={company} renderItem={renderItem} />
+        <NewInput header="Company name" placeHolder="Add your company name" />
 
         <BreadCrum heading="Talent Information" addmore />
 
-        <FlatList data={talent} renderItem={renderItem} />
+        <NewInput header="Skill name" placeHolder="Add your skill" />
+        <NewInput header="Skill name" placeHolder="Add your skill" />
 
         <BreadCrum heading="Accounts " />
         <View style={styles.row}>

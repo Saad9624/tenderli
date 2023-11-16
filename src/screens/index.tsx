@@ -70,3 +70,4 @@ export {default as RentalSection} from './rentalModule/rentalSection';
 
 //
 export {default as UserServiceProvider} from './userProfile/userServiceProvider';
+export {default as OnBoarding} from './auth/onBoarding';

@@ -9,7 +9,7 @@ const HomeJobsPortal = ({data, getSelectedTab}) => {
   const [selectedTab, setTab] = useState(0);
   const onPress = (val, item) => (e: any) => {
     setTab(val);
-    getSelectedTab(item);
+    getSelectedTab && getSelectedTab(item);
   };
 
   const renderitem = ({item, tintcolor, index}) => {

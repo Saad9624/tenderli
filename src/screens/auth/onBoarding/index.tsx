@@ -1,0 +1,84 @@
+import {FlatList, Image, Text, View, StatusBar, Pressable} from 'react-native';
+import React, {useState, useRef, useEffect} from 'react';
+import styles from './styles';
+import {images} from '../../../utils';
+import {ActiveDot, DeActiveDot} from '../../../components/dots';
+import {onBoardingContent} from '../../../utils/contants';
+
+const OnBoarding = ({navigation}) => {
+  const [scrollValue, setScrollVue] = useState(1);
+  const [user, setUser] = useState(null);
+  const flatList = useRef(null);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    StatusBar.setHidden(true);
+  }, []);
+
+  const renderItem = ({item}) => {
+    return (
+      <View key={item.id} style={styles.textView}>
+        <Text style={styles.heading}>{item?.heading}</Text>
+        <Text style={styles.subHeading}>{item?.subHeading}</Text>
+      </View>
+    );
+  };
+
+  const onViewCallBack = React.useCallback(viewableItems => {
+    console.log(viewableItems?.changed[0]?.item?.id);
+    setScrollVue(viewableItems?.changed[0].item?.id);
+    setIndex(viewableItems?.changed[0].index);
+  }, []);
+
+  const viewConfigRef = React.useRef({viewAreaCoveragePercentThreshold: 150});
+
+  const onBack = () => {};
+  const onNext = () => {
+    if (index >= 2) flatList?.current?.scrollToIndex({index: 0});
+    else flatList?.current?.scrollToIndex({index: index + 1});
+  };
+  return (
+    <View style={{flex: 1}}>
+      <View style={{flex: 5}}>
+        <View style={{flex: 2.8, backgroundColor: '#104AF3'}}>
+          <Pressable style={styles.skipView}>
+            <Text style={styles.skipText}>Skip</Text>
+          </Pressable>
+          <Image source={images.onBoarding} style={styles.iphone} />
+        </View>
+
+        <View style={styles.textContainer}>
+          <FlatList
+            ref={flatList}
+            keyExtractor={item => item.id.toString()}
+            showsHorizontalScrollIndicator={false}
+            onViewableItemsChanged={onViewCallBack.current}
+            viewabilityConfig={viewConfigRef.current}
+            pagingEnabled
+            horizontal
+            data={onBoardingContent}
+            renderItem={renderItem}
+          />
+        </View>
+      </View>
+      <View style={styles.bottomView}>
+        {index > 0 && (
+          <Pressable style={styles.goBackView} onPress={onBack}>
+            <Image style={styles.btn} source={images.goBack} />
+          </Pressable>
+        )}
+        <View style={styles.row}>
+          {onBoardingContent?.map(res => {
+            if (res?.id == scrollValue) return <ActiveDot />;
+            return <DeActiveDot />;
+          })}
+        </View>
+        <Pressable style={styles.nextBtnView} onPress={onNext}>
+          <Image style={styles.rightBtn} source={images.nextBtn} />
+        </Pressable>
+      </View>
+    </View>
+  );
+};
+
+export default OnBoarding;

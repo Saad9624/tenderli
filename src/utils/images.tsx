@@ -145,4 +145,7 @@ export default {
   job2: require('../assets/images/job2.png'),
   job1: require('../assets/images/job1.png'),
   penSquare: require('../assets/images/penSquare.png'),
+  nextBtn: require('../assets/images/nextBtn.png'),
+  goBack: require('../assets/images/goBack.png'),
+  onBoarding: require('../assets/images/onBoarding.png'),
 };

@@ -65,19 +65,21 @@ import {
   RentalLandingScreen,
   RentalSection,
   UserServiceProvider,
+  OnBoarding,
 } from './src/screens';
 import OfferStatus from './src/screens/myOffers/offerStatus';
 import Filter from './src/screens/filter';
 import Filteration from './src/screens/filter/filteration';
 import ChatLandingScreen from './src/screens/chatModule';
 import Notification from './src/screens/notifications';
+import UserServiceProvier from './src/screens/userProfile/userServiceProvider';
 
 const App = () => {
   useEffect(() => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <UserServiceProvider />;
+  return <OnBoarding />;
 };
 
 export default App;

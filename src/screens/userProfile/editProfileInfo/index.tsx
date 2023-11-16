@@ -1,40 +1,55 @@
 import React from 'react';
 import styles from './styles';
-import {SafeAreaView, Text, View, Image} from 'react-native';
-import {BreadCrumb, Button, Input, ProfileHeader} from '../../../components';
+import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
+import {BreadCrumb, Button, ProfileHeader} from '../../../components';
 import {colors, images} from '../../../utils';
-import {data} from './constant';
-import {FlatList} from 'react-native';
-
-const renderItem = ({item}) => {
-  return (
-    <Input
-      headrefontsize={12}
-      borderheight={50}
-      borderColor={colors.category}
-      textcolor={colors.gray3}
-      textfontsize={12}
-      tabHeader={item.header}
-      placeHolder={item.inputtext}
-      changeremove="Change"
-    />
-  );
-};
+import {NewInput} from '../../../common';
 
 const EditProfileInfo = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ProfileHeader centerheading="Edit Profile Info" />
-      <View style={styles.jView}>
-        <Text style={styles.jtext}>J</Text>
-        <View style={styles.addtab}>
-          <Image style={styles.cameraimage} source={images.camimage} />
-          <Text style={styles.add}>Add</Text>
+      <ScrollView>
+        <ProfileHeader centerheading="Edit Profile Info" />
+        <View style={styles.jView}>
+          <Text style={styles.jtext}>J</Text>
+          <View style={styles.addtab}>
+            <Image style={styles.cameraimage} source={images.camimage} />
+            <Text style={styles.add}>Add</Text>
+          </View>
         </View>
-      </View>
 
-      <BreadCrumb heading="About Me" />
-      <FlatList data={data} renderItem={renderItem} />
+        <BreadCrumb heading="About Me" />
+        <NewInput header={'First Name'} placeHolder={'John'} />
+        <NewInput header={'Last Name'} placeHolder={'Dailey'} />
+        <NewInput
+          isChange
+          header={'Email Address'}
+          placeHolder={'JohnDailey@gmail.com'}
+        />
+        <NewInput
+          isChange
+          header={'Phone Number'}
+          placeHolder={'+180 8900 7856 6778'}
+        />
+        <NewInput isRemove header={'Government ID'} placeHolder={'Provided'} />
+        <NewInput
+          header={'About'}
+          isLarge
+          multiline
+          placeHolder={'Add about yourself'}
+        />
+        <NewInput header={'Education'} placeHolder={'Add you education'} />
+        <BreadCrumb heading="Company Details" />
+        <NewInput header={'Job Title'} placeHolder={'Add your job title'} />
+        <NewInput
+          header={'Company name'}
+          placeHolder={'Add your company name'}
+        />
+        <BreadCrumb heading="Company Details" />
+        <NewInput header={'Skill name'} placeHolder={'Add your skill'} />
+        <NewInput header={'Skill name'} placeHolder={'Add your skill'} />
+      </ScrollView>
+
       <Button
         text="Save Profile"
         backgroundColor={colors.blue}
