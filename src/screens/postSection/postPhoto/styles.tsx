@@ -1,22 +1,102 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../../utils';
+import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   pageView: {
     backgroundColor: colors.white,
     flex: 1,
   },
-  text:{
-    fontFamily:fonts.semiBold,
-    fontSize:16,
-    color:colors.black,
-    paddingHorizontal:20,
-    paddingVertical:20
+  text: {
+    fontFamily: fonts.semiBold,
+    fontSize: 15,
+    color: colors.black,
+    paddingVertical: 20,
+    paddingHorizontal: 20,
   },
-  camp:{
-    height:180,
-    width:320,
-    resizeMode:'contain',
+  camp: {
+    height: 180,
+    width: '90%',
+    resizeMode: 'contain',
+    alignSelf: 'center',
+  },
+  postView: {
+    height: 60,
+    width: 60,
+    borderColor: colors.box,
+    borderWidth: 1,
+    borderRadius: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  imageview: {
+    height: 25,
+    width: 25,
+    resizeMode: 'contain',
+  },
+
+  post: {
+    paddingHorizontal: 10,
+    margin: 10,
+    alignItems: 'center',
+    paddingTop: 40,
+  },
+  itemtext: {
+    fontFamily: fonts.medium,
+    fontSize: fontSize.medium,
+    color: colors.black,
+  },
+  categoryview: {
+    height: 100,
+    width: '45%',
+    paddingHorizontal: 20,
+    borderColor: colors.box,
+    borderRadius: 10,
+    borderWidth: 1,
+    margin: 8,
+    justifyContent: 'center',
+    marginTop: 30,
+    alignItems: 'flex-start',
+  },
+  imageView: {
+    height: 35,
+    width: 35,
+    resizeMode: 'contain',
+    tintColor: colors.blue,
+  },
+  categryText: {
+    fontFamily: fonts.medium,
+    fontSize: fontSize.medium,
+    color: colors.black,
+    width: '110%',
+    paddingVertical: 5,
+  },
+  row: {
+    flexDirection: 'row',
+    paddingHorizontal: 10,
+  },
+  categroies:{
+    flexDirection:'row',
+    justifyContent:'space-between',
+    alignItems:'center',
+    paddingHorizontal:20,
+    width:'90%',
+    paddingTop:20,
+    borderBottomColor:colors.jobrequest,
+    borderBottomWidth:1,
     alignSelf:'center'
+
+  },
+  arrowdown:{
+    height:16,
+    width:16,
+    resizeMode:'contain',
+    tintColor:colors.gray1
+  },
+  sub:{
+    fontFamily: fonts.semiBold,
+    fontSize: fontSize.large,
+    color: colors.black, 
+    paddingVertical:10
   }
-})
+});

@@ -106,6 +106,9 @@ export default {
   companyHeader: require('../assets/images/companyHeader.png'),
   prodcut: require('../assets/images/prodcut.png'),
   tick: require('../assets/images/tick.png'),
+  Payment: require('../assets/images/Payment.png'),
+  bank: require('../assets/images/bank.png'),
+  paypal: require('../assets/images/paypal.png'),
   myJob2: require('../assets/images/myJob2.png'),
   myJob: require('../assets/images/myJob.png'),
   publish: require('../assets/images/publish.png'),
@@ -148,4 +151,8 @@ export default {
   nextBtn: require('../assets/images/nextBtn.png'),
   goBack: require('../assets/images/goBack.png'),
   onBoarding: require('../assets/images/onBoarding.png'),
+  banknote: require('../assets/images/BankNotes.png'),
+  landmark: require('../assets/images/LandMarkBank.png'),
+  laptop: require('../assets/images/laptop.png'),
+  renthouse: require('../assets/images/renthouse.png'),
 };

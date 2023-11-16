@@ -24,4 +24,5 @@ export default {
   red: '#FF002E',
   rectangle: '#B2B5B8',
   borderColor: '#EFEFEF',
+  greyamount: '#F5F5F5',
 };

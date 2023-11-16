@@ -107,4 +107,10 @@ export default StyleSheet.create({
     fontFamily: fonts.semiBold,
     fontSize: fontSize.mini,
   },
+  usd: {
+    fontFamily: fonts.semiBold,
+    fontSize: 12,
+    color: colors.black,
+    textDecorationLine: 'underline',
+  },
 });

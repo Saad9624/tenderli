@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../../utils';
+import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   pageView: {
@@ -8,32 +9,34 @@ export default StyleSheet.create({
   },
   rectangle: {
     height: 150,
-    width: 325,
+    width: '100%',
     resizeMode: 'contain',
     alignSelf: 'center',
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  input: {
+    flex: 1,
   },
 
   camera: {
     height: 24,
     width: 24,
     resizeMode: 'contain',
-    tintColor:colors.blue
-
+    tintColor: colors.blue,
   },
   text: {
     fontFamily: fonts.light,
     fontSize: 11,
     color: colors.black,
-    marginBottom:30
+    marginBottom: 30,
   },
   bottomtext: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 20,
-    paddingVertical:20,
+    paddingVertical: 20,
   },
   tendertext: {
     fontFamily: fonts.semiBold,
@@ -50,6 +53,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
+  },
+  rowLocation: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   rowView: {
     flexDirection: 'row',
@@ -72,7 +79,7 @@ export default StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
   },
- 
+
   descriptionbox: {
     height: 100,
     width: '90%',
@@ -109,13 +116,23 @@ export default StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
   },
-  boxview:{
-    height:195,
-    width:"90%",
-    borderColor:colors.box,
-    borderRadius:8,
-    borderWidth:1,
-    alignSelf:'center',
-    marginTop:20
-  }
+  boxview: {
+    height: 195,
+    width: '90%',
+    borderColor: colors.box,
+    borderRadius: 8,
+    borderWidth: 1,
+    alignSelf: 'center',
+    marginTop: 20,
+  },
+  textview: {
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+  },
+  acounttext: {
+    fontFamily: fonts.medium,
+    fontSize: fontSize.medium,
+    color: colors.gray,
+    lineHeight: 30,
+  },
 });

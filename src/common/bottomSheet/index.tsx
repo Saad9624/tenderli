@@ -190,7 +190,8 @@ const styles = StyleSheet.create({
   },
   category: {
     fontFamily: fonts.semiBold,
-    fontSize: fontSize.medium,
+    fontSize: fontSize.large,
+    color:colors.black
   },
   closeBtn: {
     position: 'absolute',

@@ -14,6 +14,7 @@ const ProfileHeader = ({
   saveBtn,
   btnText,
   saveAndExit,
+  usd,
 }) => {
   return (
     <View>
@@ -45,6 +46,7 @@ const ProfileHeader = ({
             <Text style={styles.saveAndExitText}>{'Save & exit'}</Text>
           </Pressable>
         )}
+        {usd && <Text style={styles.usd}>$ USD</Text>}
       </View>
       {centerheading && <Text style={styles.heading}>{centerheading}</Text>}
       {subheading && <Text style={styles.subheading}>{subheading}</Text>}

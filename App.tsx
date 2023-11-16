@@ -51,6 +51,12 @@ import {
   ServicePostDetail,
   ViewUserDetail,
   CompanyDetail,
+  Payouts,
+  PaymentMethod,
+  CardDetials,
+  CreditsCoupons,
+  CompletePayouts,
+  MyWallet,
   MyJobs,
   JobDetail,
   BidRecieve,
@@ -79,7 +85,7 @@ const App = () => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <OnBoarding />;
+  return <PostDetails />;
 };
 
 export default App;

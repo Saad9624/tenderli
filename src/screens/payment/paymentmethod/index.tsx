@@ -1,0 +1,55 @@
+import React, {useState} from 'react';
+import styles from './styles';
+import {SafeAreaView, Text, View, Image, Pressable} from 'react-native';
+import {
+  PaymentBottomBar,
+  PaymentTitle,
+  ProfileHeader,
+  CardDetials,
+} from '../../../components';
+import {images} from '../../../utils';
+import {BottomSheet} from '../../../common';
+
+const PaymentMethod = () => {
+  const [visiblity, setVisibility] = useState(false);
+  const toggleModal = () => setVisibility(!visiblity);
+
+  return (
+    <SafeAreaView style={styles.pageView}>
+      <ProfileHeader />
+      <PaymentTitle
+        title="Payment Method"
+        subTitle="Add payment method using our secure payment system, 
+        then start using our services."
+      />
+      <Pressable onPress={toggleModal} style={styles.addtab}>
+        <Text style={styles.tabtext}>Add payment method</Text>
+      </Pressable>
+      <View style={styles.paymentdetail}>
+        <Image style={styles.paymentsimage} source={images.Payment} />
+        <Text style={styles.makeText}>Make all payments through Tenderely</Text>
+        <Text style={styles.details}>
+          Always pay and communicate through Tenderely to ensure you’re
+          protected under our Terms of Service, Payments Terms of Service,
+          cancellation and other safeguards.
+        </Text>
+        <Text style={styles.learn}>Learn More</Text>
+      </View>
+
+      <BottomSheet
+        heading="Pay with"
+        visiblity={visiblity}
+        setVisibility={toggleModal}
+        children={<PaymentBottomBar bankCredit />}
+      />
+      {/* <BottomSheet
+        heading="Add card details"
+        visiblity={visiblity}
+        setVisibility={toggleModal}
+        children={<CardDetials />}
+      /> */}
+    </SafeAreaView>
+  );
+};
+
+export default PaymentMethod;

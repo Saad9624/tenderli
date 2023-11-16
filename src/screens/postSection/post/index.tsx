@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import styles from './styles';
 import {SafeAreaView, Text} from 'react-native';
 import {PostHeader} from '../../../components';
@@ -6,10 +6,17 @@ import PostComponent from '../../../components/postComponents';
 import {data} from './constant';
 import {FlatList} from 'react-native';
 import { colors } from '../../../utils';
+import {BottomSheet} from '../../../common';
+
+const [visiblity, setVisibility] = useState(false);
+
+const toggleModal = () => setVisibility(!visiblity);
 
 const renderItem = ({item}) => {
-  return(
-     <PostComponent text={item.jobitem} image={item.images} />
+  return (
+     <PostComponent
+     text={item.jobitem} 
+ image={item.image}/>
      );
 };
 const Post = () => {
