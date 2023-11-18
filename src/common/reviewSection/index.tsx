@@ -44,6 +44,7 @@ const ReviewSection = () => {
         renderItem={renderItem}
       />
       <Button
+        route={'Reviews'}
         textColor={colors.blue}
         style={styles.btn}
         text="Show all 17 reviews"

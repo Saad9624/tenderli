@@ -3,6 +3,7 @@ import {View, Text, Image, ImageBackground, Pressable} from 'react-native';
 import styles from './styles';
 import {colors, images} from '../../utils';
 import {Rating} from 'react-native-ratings';
+import {useNavigation} from '@react-navigation/native';
 
 const HiringItem = ({
   image,
@@ -17,8 +18,11 @@ const HiringItem = ({
   position,
   showLocation,
 }) => {
+  const navigation = useNavigation();
+
+  const onPress = () => navigation.navigate('JobsDetail');
   return (
-    <View style={styles.itemContainer}>
+    <Pressable onPress={onPress} style={styles.itemContainer}>
       {/* <Image style={styles.card} source={image}></Image> */}
       <ImageBackground style={styles.card} source={image}>
         <Pressable>
@@ -75,7 +79,7 @@ const HiringItem = ({
           <Text style={styles.date}>{date}</Text>
         )}
       </View>
-    </View>
+    </Pressable>
   );
 };
 

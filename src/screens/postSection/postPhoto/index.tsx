@@ -11,12 +11,16 @@ import {BottomSheet} from '../../../common';
 
 const PostPhotos = () => {
   const toggleModal = () => setVisibility(!visiblity);
+  const toggleModal1 = () => setJobVisibility(!jobVisibility);
   const [visiblity, setVisibility] = useState(false);
+  const [jobVisibility, setJobVisibility] = useState(false);
   const selectcategory = () => setVisibility(!visiblity);
 
   const renderItem = ({item}) => {
     return (
-      <Pressable onPress={toggleModal} style={styles.post}>
+      <Pressable
+        onPress={item.jobitem == 'Photo/Video' ? toggleModal1 : toggleModal}
+        style={styles.post}>
         <View style={styles.postView}>
           <Image style={styles.imageview} source={item.image} />
         </View>
@@ -30,11 +34,19 @@ const PostPhotos = () => {
 
       <Text style={styles.text}>What do you want to post with us?</Text>
       <Image style={styles.camp} source={images.camp} />
+      <FlatList
+        style={{bottom: 40, position: 'absolute'}}
+        contentContainerStyle={{paddingHorizontal: 20}}
+        data={data}
+        renderItem={renderItem}
+        numColumns={3}
+      />
 
       <BottomSheet
+        isModal
         heading="Job Category"
-        visiblity={visiblity}
-        setVisibility={toggleModal}
+        visiblity={jobVisibility}
+        setVisibility={toggleModal1}
         children={
           <View>
             <Pressable onPress={selectcategory} style={styles.row}>
@@ -58,6 +70,7 @@ const PostPhotos = () => {
       />
 
       <BottomSheet
+        isModal
         heading="Job Request Categories"
         visiblity={visiblity}
         setVisibility={selectcategory}
@@ -68,8 +81,6 @@ const PostPhotos = () => {
           </View>
         }
       />
-
-      <FlatList data={data} renderItem={renderItem} numColumns={3} />
     </SafeAreaView>
   );
 };

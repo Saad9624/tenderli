@@ -9,6 +9,8 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingTop: 20,
+    borderBottomColor: '#DCDCDC',
+    paddingBottom: 20,
   },
   text: {
     fontFamily: fonts.semiBold,

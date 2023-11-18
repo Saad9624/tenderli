@@ -2,13 +2,14 @@ import React from 'react';
 import styles from './styles';
 import {SafeAreaView, View, Text, ScrollView} from 'react-native';
 import {images} from '../../../utils';
-import {DocumentHeader} from '../../../components';
+import {DocumentHeader, ProfileHeader} from '../../../components';
 import BreadCrum from '../../../components/breadCrumb';
 
 const MakingOffer = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <DocumentHeader heading="Make an offer" image={images.close} />
+      <ProfileHeader showClose heading={'Make an offer'} showBottomBorder />
+      {/* <DocumentHeader heading="Make an offer" image={images.close} /> */}
       <ScrollView>
         <View style={styles.row}>
           <View style={styles.box}></View>

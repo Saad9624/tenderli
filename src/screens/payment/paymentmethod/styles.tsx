@@ -25,12 +25,11 @@ export default StyleSheet.create({
   },
   tabtext: {
     fontFamily: fonts.semiBold,
-    fontSize: fontSize.large,
+    fontSize: fontSize.medium,
     color: colors.white,
   },
   paymentdetail: {
-    height: 190,
-    width: 330,
+    width: '90%',
     borderColor: colors.box,
     paddingHorizontal: 15,
     borderWidth: 1,
@@ -46,7 +45,7 @@ export default StyleSheet.create({
   },
   makeText: {
     fontFamily: fonts.semiBold,
-    fontSize: fontSize.large,
+    fontSize: fontSize.medium,
     color: colors.black,
     paddingVertical: 10,
   },
@@ -54,12 +53,20 @@ export default StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: fontSize.small,
     color: colors.lightgrey,
-    lineHeight: 18,
+    lineHeight: 20,
   },
   learn: {
     fontFamily: fonts.medium,
     fontSize: fontSize.small,
     color: colors.black,
     paddingTop: 5,
+    textDecorationLine: 'underline',
+  },
+  headLine: {
+    marginHorizontal: 20,
+    fontFamily: fonts.regular,
+    fontSize: fontSize.small,
+    color: 'black',
+    lineHeight: 22,
   },
 });

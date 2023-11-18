@@ -17,7 +17,7 @@ export default StyleSheet.create({
   camp: {
     height: 180,
     width: '90%',
-    resizeMode: 'contain',
+    resizeMode: 'stretch',
     alignSelf: 'center',
   },
   postView: {
@@ -36,15 +36,18 @@ export default StyleSheet.create({
   },
 
   post: {
-    paddingHorizontal: 10,
-    margin: 10,
     alignItems: 'center',
     paddingTop: 40,
+    width: '32.3%',
+    marginRight: 5,
+    marginBottom: 5,
+    // flex: 1,
   },
   itemtext: {
     fontFamily: fonts.medium,
     fontSize: fontSize.medium,
     color: colors.black,
+    marginTop: 8,
   },
   categoryview: {
     height: 100,
@@ -65,38 +68,37 @@ export default StyleSheet.create({
     tintColor: colors.blue,
   },
   categryText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
     fontSize: fontSize.medium,
     color: colors.black,
     width: '110%',
-    paddingVertical: 5,
+    marginTop: 8,
   },
   row: {
     flexDirection: 'row',
     paddingHorizontal: 10,
   },
-  categroies:{
-    flexDirection:'row',
-    justifyContent:'space-between',
-    alignItems:'center',
-    paddingHorizontal:20,
-    width:'90%',
-    paddingTop:20,
-    borderBottomColor:colors.jobrequest,
-    borderBottomWidth:1,
-    alignSelf:'center'
-
+  categroies: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    width: '90%',
+    paddingTop: 20,
+    borderBottomColor: colors.jobrequest,
+    borderBottomWidth: 1,
+    alignSelf: 'center',
   },
-  arrowdown:{
-    height:16,
-    width:16,
-    resizeMode:'contain',
-    tintColor:colors.gray1
+  arrowdown: {
+    height: 16,
+    width: 16,
+    resizeMode: 'contain',
+    tintColor: colors.gray1,
   },
-  sub:{
+  sub: {
     fontFamily: fonts.semiBold,
     fontSize: fontSize.large,
-    color: colors.black, 
-    paddingVertical:10
-  }
+    color: colors.black,
+    paddingVertical: 10,
+  },
 });

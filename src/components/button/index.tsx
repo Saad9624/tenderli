@@ -1,6 +1,7 @@
 import React from 'react';
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, Pressable} from 'react-native';
 import styles from './styles';
+import {useNavigation} from '@react-navigation/native';
 
 const Button = ({
   text,
@@ -9,9 +10,13 @@ const Button = ({
   borderColor,
   textColor,
   style,
+  route,
 }) => {
+  const navigation = useNavigation();
+  const handleOnPress = () => navigation.navigate(route);
   return (
-    <View
+    <Pressable
+      onPress={handleOnPress}
       style={[
         styles.buttonView,
         {
@@ -30,7 +35,7 @@ const Button = ({
         ]}>
         {text}
       </Text>
-    </View>
+    </Pressable>
   );
 };
 

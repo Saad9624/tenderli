@@ -1,10 +1,18 @@
 import React from 'react';
 import {View, Text, Image} from 'react-native';
 import styles from './styles';
-import {images} from '../../utils';
+import {colors, images} from '../../utils';
 import fontSize from '../../utils/fontSize';
 
-const BreadCrum = ({heading, addmore, style, h2, headLine, h3}) => {
+const BreadCrum = ({
+  heading,
+  addmore,
+  style,
+  h2,
+  headLine,
+  h3,
+  headLineColor,
+}) => {
   return (
     <View style={[styles.headingView, style]}>
       <Text
@@ -20,7 +28,13 @@ const BreadCrum = ({heading, addmore, style, h2, headLine, h3}) => {
         ]}>
         {heading}
         {headLine && (
-          <Text style={styles.headLine}>
+          <Text
+            style={[
+              styles.headLine,
+              {
+                color: headLineColor ? headLineColor : colors.blue,
+              },
+            ]}>
             {'\n'}
             {headLine}
           </Text>

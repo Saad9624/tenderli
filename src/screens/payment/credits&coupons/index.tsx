@@ -16,20 +16,22 @@ const CreditsCoupons = () => {
   return (
     <SafeAreaView style={styles.pageView}>
       <ProfileHeader />
-      <PaymentTitle
-        title="Credit & Coupons"
-        subTitle="Add coupon codes to get discounts
+      <View style={{paddingHorizontal: 5}}>
+        <PaymentTitle
+          title="Credit & Coupons"
+          subTitle="Add coupon codes to get discounts
          on rental experiences and services."
-      />
-      <BreadCrum heading="Coupons" />
+        />
+        <BreadCrum heading="Coupons" />
 
-      <View style={styles.couponView}>
-        <Text style={styles.coupons}>Your Coupons</Text>
-        <Text style={styles.number}>0</Text>
+        <View style={styles.couponView}>
+          <Text style={styles.coupons}>Your Coupons</Text>
+          <Text style={styles.number}>0</Text>
+        </View>
+        <Pressable onPress={toggleModal} style={styles.addtab}>
+          <Text style={styles.tabtext}>Add coupons</Text>
+        </Pressable>
       </View>
-      <Pressable onPress={toggleModal} style={styles.addtab}>
-        <Text style={styles.tabtext}>Add coupons</Text>
-      </Pressable>
 
       <BottomSheet
         heading="Coupons"
@@ -37,7 +39,6 @@ const CreditsCoupons = () => {
         setVisibility={toggleModal}
         children={<PaymentBottomBar entertab />}
       />
- 
     </SafeAreaView>
   );
 };

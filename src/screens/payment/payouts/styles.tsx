@@ -18,8 +18,8 @@ export default StyleSheet.create({
     paddingVertical: 15,
   },
   text: {
-    fontFamily: fonts.semiBold,
-    fontSize: fontSize.medium,
+    fontFamily: fonts.regular,
+    fontSize: fontSize.small,
     color: colors.black,
     paddingLeft: 20,
   },

@@ -1,23 +1,14 @@
-import React from 'react';
-import styles from './styles';
-import {SafeAreaView, View, Text} from 'react-native';
+import React, {useState} from 'react';
+import {SafeAreaView} from 'react-native';
+import OTPTextInput from 'react-native-otp-textinput';
 import AuthHeader from '../../../components/authHeader';
 import Button from '../../../components/button';
 import {colors} from '../../../utils';
-import {FlatList} from 'react-native';
+import styles from './styles';
 
-const codes = [{number: '5'}, {number: '2'}, {number: '6'}, {number: '1'}];
-const renderItem = ({item}) => {
-  return (
-    <View style={styles.code}>  
-        <View style={styles.codeView}>
-      <Text>{item.number}</Text>
-    </View>
-    </View>
-
-  );
-};
 const Verify = () => {
+  const [userOTP, setUserOTP] = useState('');
+
   return (
     <SafeAreaView style={styles.pageView}>
       <AuthHeader
@@ -25,9 +16,30 @@ const Verify = () => {
         mainHeading="Verification Code"
         subtext="Enter the 4 digit code which has been sent to your email."
       />
-      <FlatList renderItem={renderItem} data={codes} numColumns={4} />
+
+      <OTPTextInput
+        containerStyle={{
+          marginHorizontal: 20,
+          marginVertical: 10,
+          marginBottom: 20,
+        }}
+        textInputStyle={{
+          borderColor: colors.border,
+          borderWidth: 1,
+          borderBottomWidth: 1,
+          borderRadius: 5,
+        }}
+        handleTextChange={e => {
+          setUserOTP(e);
+          console.log('e', e);
+        }}
+        offTintColor={colors.border}
+        tintColor={colors.blue}
+        inputCount={4}
+      />
 
       <Button
+        route="ResetPassword"
         text="Verify"
         borderColor={colors.blue}
         backgroundColor={colors.blue}

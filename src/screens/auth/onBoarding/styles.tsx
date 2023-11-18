@@ -233,7 +233,7 @@ export default StyleSheet.create({
   },
   skipView: {
     position: 'absolute',
-    top: 30,
+    top: 50,
     right: 30,
   },
   skipText: {

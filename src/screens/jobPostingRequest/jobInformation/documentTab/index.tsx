@@ -11,7 +11,7 @@ const DocumentTab = () => {
       <ScrollView style={{paddingStart: 20, paddingVertical: 10}} horizontal>
         {[1, 2, 3].map(res => {
           return (
-            <View style={styles.docView}>
+            <View key={res} style={styles.docView}>
               <Image source={images.docs} style={styles.doc} />
             </View>
           );
@@ -23,7 +23,7 @@ const DocumentTab = () => {
       <ScrollView style={{paddingStart: 20, paddingVertical: 10}} horizontal>
         {[1, 2, 3].map(res => {
           return (
-            <View style={styles.docView}>
+            <View key={res} style={styles.docView}>
               <Image source={images.docs} style={styles.doc} />
             </View>
           );

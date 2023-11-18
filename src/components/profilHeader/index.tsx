@@ -2,6 +2,7 @@ import React from 'react';
 import {View, Text, Image, Pressable} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
+import {useNavigation} from '@react-navigation/native';
 
 const ProfileHeader = ({
   heading,
@@ -15,18 +16,28 @@ const ProfileHeader = ({
   btnText,
   saveAndExit,
   usd,
+  showBottomBorder,
 }) => {
+  const navigation = useNavigation();
+  const goBack = () => navigation.goBack();
   return (
     <View>
-      <View style={[styles.headerview, style]}>
+      <View
+        style={[
+          styles.headerview,
+          style,
+          {
+            borderBottomWidth: showBottomBorder ? 1 : 0,
+          },
+        ]}>
         {showClose ? (
-          <Pressable>
+          <Pressable onPress={goBack}>
             <Image style={styles.close} source={images.close} />
           </Pressable>
         ) : (
-          <View style={styles.arrowBox}>
+          <Pressable onPress={goBack} style={styles.arrowBox}>
             <Image style={styles.imageview} source={images.backarrow} />
-          </View>
+          </Pressable>
         )}
         <Text style={styles.text}>{heading}</Text>
         {bell && <Image style={styles.imageview} source={images.bell} />}

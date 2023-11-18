@@ -14,18 +14,18 @@ export default StyleSheet.create({
     color: colors.gray1,
     lineHeight: 24,
   },
-  couponView:{
-    flexDirection:'row',
-    alignItems:'center',
-    justifyContent:'space-between',
-    paddingHorizontal:20
+  couponView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
   },
-  coupons:{
+  coupons: {
     fontFamily: fonts.medium,
     fontSize: fontSize.medium,
     color: colors.gray1,
   },
-  number:{
+  number: {
     fontFamily: fonts.medium,
     fontSize: fontSize.medium,
     color: colors.black,
@@ -41,44 +41,43 @@ export default StyleSheet.create({
   },
   tabtext: {
     fontFamily: fonts.semiBold,
-    fontSize: fontSize.large,
+    fontSize: fontSize.medium,
     color: colors.white,
   },
 
-  row:{
-    flexDirection:'row',
-    alignItems:'center',
-    paddingHorizontal:10,
-    paddingVertical:20,
-    justifyContent:'space-between',
-    width:'90%'
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    justifyContent: 'space-between',
+    width: '90%',
   },
-  compltetext:{
+  compltetext: {
     fontFamily: fonts.semiBold,
     fontSize: fontSize.large,
-    color: colors.blue, 
+    color: colors.blue,
   },
-  upcomingtext:{
+  upcomingtext: {
     fontFamily: fonts.semiBold,
     fontSize: fontSize.large,
     color: colors.black,
   },
-  notrans:{
+  notrans: {
     fontFamily: fonts.medium,
     fontSize: fontSize.medium,
     color: colors.gray3,
-    paddingHorizontal:10,
-    paddingVertical:10
+    paddingHorizontal: 10,
+    paddingVertical: 10,
   },
-  linegrey:{
-    width:330,
-    height:3,
-    backgroundColor:colors.box
-
+  linegrey: {
+    width: 330,
+    height: 3,
+    backgroundColor: colors.box,
   },
-  blueline:{
-    width:'50%',
-backgroundColor:colors.blue,
-    height:3
-  }
-})
+  blueline: {
+    width: '50%',
+    backgroundColor: colors.blue,
+    height: 3,
+  },
+});

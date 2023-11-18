@@ -1,28 +1,11 @@
 import React from 'react';
-import styles from './styles';
-import {SafeAreaView} from 'react-native';
+import {SafeAreaView, ScrollView} from 'react-native';
+import {NewInput, Spacer} from '../../../common';
 import AuthHeader from '../../../components/authHeader';
 import Button from '../../../components/button';
-import {colors} from '../../../utils';
-import Input from '../../../components/input';
-import {data} from './constant';
-import {FlatList} from 'react-native';
-const renderItem = ({item}) => {
-  return (
-    <Input
-      tabHeader={item.tabheader}
-      placeHolder={item.tabinput}
-      headrefontsize={14}
-      borderheight={52}
-      borderColor={colors.borderGray}
-      textcolor={colors.gray}
-      textfontsize={13}
-      image={item.image}
-      imageHeight={18}
-      imageWidth={18}
-    />
-  );
-};
+import {colors, images} from '../../../utils';
+import styles from './styles';
+
 const Register = () => {
   return (
     <SafeAreaView style={styles.pageView}>
@@ -31,14 +14,34 @@ const Register = () => {
         mainHeading="Register an account"
         subtext="Access your account by entering your credentials."
       />
-      <FlatList data={data} renderItem={renderItem} />
+      <ScrollView>
+        <NewInput header={'Full name'} placeHolder={'John Darry'} />
+        <NewInput
+          inputImage={images.mail}
+          header={'Email Address'}
+          placeHolder={'username@example.com'}
+        />
+        <NewInput header={'Contact Number'} placeHolder={'+76 6383 673873'} />
+        <NewInput
+          inputImage={images.lock}
+          header={'Password'}
+          placeHolder={'**********'}
+        />
+        <NewInput
+          inputImage={images.lock}
+          header={'Confirm Password'}
+          placeHolder={'**********'}
+        />
 
-      <Button
-        text="Register an account"
-        borderColor={colors.blue}
-        backgroundColor={colors.blue}
-        textColor={colors.white}
-      />
+        <Spacer />
+
+        <Button
+          text="Register an account"
+          borderColor={colors.blue}
+          backgroundColor={colors.blue}
+          textColor={colors.white}
+        />
+      </ScrollView>
     </SafeAreaView>
   );
 };

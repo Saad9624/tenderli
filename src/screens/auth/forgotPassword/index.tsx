@@ -5,6 +5,7 @@ import AuthHeader from '../../../components/authHeader';
 import Button from '../../../components/button';
 import {colors, images} from '../../../utils';
 import Input from '../../../components/input';
+import {NewInput, Spacer} from '../../../common';
 
 const ForgotPassword = () => {
   return (
@@ -15,19 +16,14 @@ const ForgotPassword = () => {
         subtext="Enter your email to reset the password again."
       />
 
-      <Input
-        tabHeader="Email Address"
+      <NewInput
+        header="Email Address"
         placeHolder="username@example.com"
-        headrefontsize={14}
-        borderheight={52}
-        borderColor={colors.borderGray}
-        textcolor={colors.gray}
-        textfontsize={13}
-        image={images.mail}
-        imageHeight={18}
-        imageWidth={18}
+        inputImage={images.mail}
       />
+      <Spacer spacing={10} />
       <Button
+        route="Verify"
         text="Send"
         borderColor={colors.blue}
         backgroundColor={colors.blue}

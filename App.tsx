@@ -3,7 +3,6 @@ import React, {useEffect} from 'react';
 import {View, Text, LogBox} from 'react-native';
 import {
   SocialLogin,
-  SignUp,
   Register,
   ForgotPassword,
   Verify,
@@ -14,15 +13,12 @@ import {
   JobsRequest,
   // SubCategories,
   JobLocation,
-  JobsInformation,
-  Reviews,
-  QuestionAsking,
   TenderSecure,
   ConfirmNumber,
   OfferSent,
   MakingOffer,
   EnteringNumber,
-  Post,
+  // Post,
   PostPhotos,
   PostDetails,
   AddContacts,
@@ -79,13 +75,14 @@ import Filteration from './src/screens/filter/filteration';
 import ChatLandingScreen from './src/screens/chatModule';
 import Notification from './src/screens/notifications';
 import UserServiceProvier from './src/screens/userProfile/userServiceProvider';
+import Navigation from './src/navigation';
 
 const App = () => {
   useEffect(() => {
     LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
   }, []);
 
-  return <PostDetails />;
+  return <Navigation />;
 };
 
 export default App;

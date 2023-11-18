@@ -6,17 +6,16 @@ export default StyleSheet.create({
     backgroundColor: colors.white,
     flex: 1,
   },
-  codeView:{
-    height:52,
-    width:75,
-    borderColor:colors.borderGray,
-    borderWidth:1,
-    borderRadius:6,
-    justifyContent:'center',
-    alignItems:'center',
-   
+  codeView: {
+    height: 52,
+    width: 75,
+    borderColor: colors.borderGray,
+    borderWidth: 1,
+    borderRadius: 6,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  code:{
-marginLeft:10,
-  }
-})
+  code: {
+    flex: 1,
+  },
+});

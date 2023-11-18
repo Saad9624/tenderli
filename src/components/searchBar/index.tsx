@@ -1,11 +1,12 @@
 import React from 'react';
-import {View, Text, Image, Pressable} from 'react-native';
+import {View, Text, Image, Pressable, StatusBar} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 
 const SearchBar = ({mainText, subText, image, showFilter, showEdit}) => {
   return (
     <View style={styles.searchView}>
+      <StatusBar barStyle={'dark-content'} />
       <View style={styles.searchBar}>
         <View>
           {mainText && <Text style={styles.maintext}>{mainText}</Text>}

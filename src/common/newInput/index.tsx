@@ -20,6 +20,11 @@ type Prop = {
   containerStyle?: any;
   editable?: any;
   pdf?: any;
+  inputImage?: any;
+  date?: any;
+  showPdf?: any;
+  isLocation?: any;
+  isChange?: any;
 };
 
 const NewInput = ({
@@ -36,6 +41,7 @@ const NewInput = ({
   showPdf,
   isLocation,
   isChange,
+  inputImage,
 }: Prop) => {
   return (
     <View style={[styles.container, containerStyle]}>
@@ -63,6 +69,11 @@ const NewInput = ({
         {dropdown && (
           <Pressable>
             <Image style={styles.image} source={images.downArrow} />
+          </Pressable>
+        )}
+        {inputImage && (
+          <Pressable>
+            <Image style={styles.image} source={inputImage} />
           </Pressable>
         )}
         {pdf && (

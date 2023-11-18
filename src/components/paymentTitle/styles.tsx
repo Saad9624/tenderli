@@ -12,7 +12,7 @@ export default StyleSheet.create({
   },
   detailtext: {
     fontFamily: fonts.medium,
-    fontSize: fontSize.large,
+    fontSize: fontSize.medium,
     paddingHorizontal: 20,
     color: colors.gray1,
     lineHeight: 24,

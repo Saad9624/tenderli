@@ -11,8 +11,12 @@ import {colors, fonts, images} from '../../../utils';
 import fontSize from '../../../utils/fontSize';
 import {WIDTH} from '../../../utils/contants';
 import {ReviewSection} from '../../../common';
+import {useNavigation} from '@react-navigation/native';
 
 const InformationTab = ({showMessageBtn, isServiceDetail}) => {
+  const navigation = useNavigation();
+
+  const onPressQuestion = () => navigation.navigate('QuestionAsking');
   return (
     <View style={styles.tabContainer}>
       <BreadCrum style={{paddingHorizontal: 0}} heading={'About this Job'} />
@@ -38,7 +42,7 @@ const InformationTab = ({showMessageBtn, isServiceDetail}) => {
             <Text style={styles.askText}>Message</Text>
           </Pressable>
         ) : (
-          <Pressable style={styles.askBtn}>
+          <Pressable onPress={onPressQuestion} style={styles.askBtn}>
             <Text style={styles.askText}>Ask a Question to Advertiser</Text>
           </Pressable>
         )}

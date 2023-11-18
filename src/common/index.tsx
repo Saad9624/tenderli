@@ -13,3 +13,4 @@ export {default as OfferOption} from './option';
 export {default as TabBar} from './tabBar';
 export {default as ExtandableTab} from './extandableTab';
 export {default as RatingView} from './ratingView';
+export {default as Spacer} from './spacer';

@@ -6,6 +6,7 @@ import {
   PaymentTitle,
   ProfileHeader,
   CardDetials,
+  BreadCrumb,
 } from '../../../components';
 import {images} from '../../../utils';
 import {BottomSheet} from '../../../common';
@@ -17,11 +18,12 @@ const PaymentMethod = () => {
   return (
     <SafeAreaView style={styles.pageView}>
       <ProfileHeader />
-      <PaymentTitle
-        title="Payment Method"
-        subTitle="Add payment method using our secure payment system, 
-        then start using our services."
-      />
+      <BreadCrumb h1 heading={'Payment Method'} />
+      <Text style={styles.headLine}>
+        Add payment method using our secure payment system, then start using our
+        services.
+      </Text>
+
       <Pressable onPress={toggleModal} style={styles.addtab}>
         <Text style={styles.tabtext}>Add payment method</Text>
       </Pressable>

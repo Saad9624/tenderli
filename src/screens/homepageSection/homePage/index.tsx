@@ -57,7 +57,11 @@ const HomePage = () => {
       </View>
 
       {tab == 0 ? (
-        <FlatList data={postData} renderItem={renderItem} />
+        <FlatList
+          contentContainerStyle={{paddingBottom: 100}}
+          data={postData}
+          renderItem={renderItem}
+        />
       ) : (
         <Jobs />
       )}

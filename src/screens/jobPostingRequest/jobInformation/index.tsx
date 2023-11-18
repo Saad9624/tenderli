@@ -20,9 +20,13 @@ import {
 } from '../../../components';
 import InformationTab from './informationTab';
 import DocumentTab from './documentTab';
+import {useNavigation} from '@react-navigation/native';
 const JobInformation = () => {
   const [visitbility, setVisibility] = useState(false);
   const onSelectDate = () => setVisibility(!visitbility);
+  const navigation = useNavigation();
+
+  const handleRoute = route => (e: any) => navigation.navigate(route);
 
   return (
     <SafeAreaView style={styles.pageView}>
@@ -47,7 +51,7 @@ const JobInformation = () => {
           data={[
             {
               id: 1,
-              tabHeading: 'Informaation',
+              tabHeading: 'Information',
               image: images.information,
               isSelected: true,
             },
@@ -70,7 +74,7 @@ const JobInformation = () => {
           <Text style={styles.date}>01 - 05 Sep</Text>
         </Pressable>
 
-        <Pressable style={styles.offerBtn}>
+        <Pressable onPress={handleRoute('MakingOffer')} style={styles.offerBtn}>
           <Text style={styles.offerTxt}>Make an offer</Text>
         </Pressable>
       </View>

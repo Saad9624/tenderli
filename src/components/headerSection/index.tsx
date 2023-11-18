@@ -6,24 +6,24 @@ import fontSize from '../../utils/fontSize';
 const HeaderSection = ({data}) => {
   return (
     <View style={styles.container}>
-      <View style={styles.rowJustify}>s
+      <View style={styles.rowJustify}>
         <Text style={styles.hiringText}>{data?.heading}</Text>
-        {data?.price && (
+        {data?.price ? (
           <View style={styles.rowAlign}>
             <Text style={styles.price}>{data?.price}</Text>
             <Text style={styles.perMonth}>/ per month</Text>
           </View>
-        )}
+        ) : null}
       </View>
       <View style={styles.row}>
         <Text style={styles.detail}>{data?.detail}</Text>
       </View>
-      {data?.showTranslation && (
+      {data?.showTranslation ? (
         <View style={{flexDirection: 'row', marginTop: 5}}>
           <Image style={styles.language} source={images.languages} />
           <Text style={styles.translation}> See Translation</Text>
         </View>
-      )}
+      ) : null}
     </View>
   );
 };

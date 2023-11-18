@@ -18,7 +18,7 @@ export default StyleSheet.create({
     height: 38,
     width: 38,
     resizeMode: 'contain',
-    margin: 10,
+    marginLeft: 20,
   },
   tabview: {
     height: 40,

@@ -155,4 +155,12 @@ export default {
   landmark: require('../assets/images/LandMarkBank.png'),
   laptop: require('../assets/images/laptop.png'),
   renthouse: require('../assets/images/renthouse.png'),
+
+  bottom1: require('../assets/images/bottom1.png'),
+  bottom2: require('../assets/images/bottom2.png'),
+  bottom5: require('../assets/images/bottom5.png'),
+  bottom3: require('../assets/images/bottom3.png'),
+  bottom4: require('../assets/images/bottom4.png'),
+  mainLogo: require('../assets/images/mainLogo.png'),
+  mapSection: require('../assets/images/mapSection.png'),
 };

@@ -1,8 +1,9 @@
 import React from 'react';
 import styles from './styles';
-import {Text, View, Pressable, Image} from 'react-native';
+import {Text, View, Pressable, Image, SafeAreaView} from 'react-native';
 import {FlatList} from 'react-native';
 import {images} from '../../../utils';
+import {ProfileHeader} from '../../../components';
 const rentItems = [
   {
     date: 'Dec 31,2022',
@@ -50,7 +51,12 @@ const renderhistory = ({item}) => {
 
 const CompletePayouts = () => {
   return (
-    <View style={styles.pageview}>
+    <SafeAreaView style={styles.pageview}>
+      <ProfileHeader
+        showClose
+        heading={'Transaction History'}
+        showBottomBorder
+      />
       <Pressable style={styles.row}>
         <Text style={styles.compltetext}>Completed payouts</Text>
         <Text style={styles.upcomingtext}>Upcoming payouts</Text>
@@ -60,7 +66,7 @@ const CompletePayouts = () => {
       </Pressable>
       <Text style={styles.notrans}>No completed transactions</Text>
       <FlatList renderItem={renderhistory} data={rentItems} />
-    </View>
+    </SafeAreaView>
   );
 };
 

@@ -1,5 +1,5 @@
 export {default as SocialLogin} from './auth/socialLogin';
-export {default as SignUp} from './auth/signup';
+export {default as Login} from './auth/Login';
 export {default as Register} from './auth/register';
 export {default as ForgotPassword} from './auth/forgotPassword';
 export {default as Verify} from './auth/verify';
@@ -52,9 +52,6 @@ export {default as MyWallet} from './payment/myWallet';
 export {default as CompletePayouts} from './payment/completePayouts';
 export {default as CardDetials} from './payment/cardDetails';
 
-
-
-
 //My JOBS
 export {default as MyJobs} from './Jobs/myJobs';
 export {default as JobDetail} from './Jobs/jobDetail';
@@ -80,3 +77,4 @@ export {default as RentalSection} from './rentalModule/rentalSection';
 //
 export {default as UserServiceProvider} from './userProfile/userServiceProvider';
 export {default as OnBoarding} from './auth/onBoarding';
+export {default as Splash} from './auth/splash';

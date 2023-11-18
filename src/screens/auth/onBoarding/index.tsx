@@ -11,10 +11,6 @@ const OnBoarding = ({navigation}) => {
   const flatList = useRef(null);
   const [index, setIndex] = useState(0);
 
-  useEffect(() => {
-    StatusBar.setHidden(true);
-  }, []);
-
   const renderItem = ({item}) => {
     return (
       <View key={item.id} style={styles.textView}>
@@ -32,16 +28,23 @@ const OnBoarding = ({navigation}) => {
 
   const viewConfigRef = React.useRef({viewAreaCoveragePercentThreshold: 150});
 
-  const onBack = () => {};
-  const onNext = () => {
-    if (index >= 2) flatList?.current?.scrollToIndex({index: 0});
-    else flatList?.current?.scrollToIndex({index: index + 1});
+  const onBack = () => {
+    flatList?.current?.scrollToIndex({index: index - 1});
   };
+  const onNext = () => {
+    flatList?.current?.scrollToIndex({index: index + 1});
+    // if (index >= 2) flatList?.current?.scrollToIndex({index: 0});
+    // else flatList?.current?.scrollToIndex({index: index + 1});
+  };
+
+  // console.log('index', index);
+
+  const handleNavigation = () => navigation.navigate('SocialLogin');
   return (
-    <View style={{flex: 1}}>
+    <View style={{flex: 1, backgroundColor: 'white'}}>
       <View style={{flex: 5}}>
         <View style={{flex: 2.8, backgroundColor: '#104AF3'}}>
-          <Pressable style={styles.skipView}>
+          <Pressable onPress={handleNavigation} style={styles.skipView}>
             <Text style={styles.skipText}>Skip</Text>
           </Pressable>
           <Image source={images.onBoarding} style={styles.iphone} />
@@ -52,8 +55,8 @@ const OnBoarding = ({navigation}) => {
             ref={flatList}
             keyExtractor={item => item.id.toString()}
             showsHorizontalScrollIndicator={false}
-            onViewableItemsChanged={onViewCallBack.current}
-            viewabilityConfig={viewConfigRef.current}
+            onViewableItemsChanged={onViewCallBack?.current}
+            viewabilityConfig={viewConfigRef?.current}
             pagingEnabled
             horizontal
             data={onBoardingContent}

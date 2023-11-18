@@ -5,7 +5,13 @@ import fontSize from '../../utils/fontSize';
 import {WIDTH} from '../../utils/contants';
 import Modal from 'react-native-modal';
 
-const BottomSheet = ({visiblity, setVisibility, children, heading}) => {
+const BottomSheet = ({
+  visiblity,
+  setVisibility,
+  children,
+  heading,
+  isModal,
+}) => {
   return (
     <View>
       <Modal
@@ -14,7 +20,13 @@ const BottomSheet = ({visiblity, setVisibility, children, heading}) => {
         onBackdropPress={() => setVisibility(false)}
         isVisible={visiblity}
         swipeDirection={['up', 'left', 'right', 'down']}
-        style={styles.view}>
+        style={[
+          styles.view,
+          {
+            justifyContent: isModal ? 'center' : 'flex-end',
+            margin: isModal ? 20 : 0,
+          },
+        ]}>
         <View style={[styles.shareSheet, {width: '100%'}]}>
           <View style={styles.subCatContainer}>
             <Pressable style={styles.closeBtn} onPress={setVisibility}>
@@ -191,7 +203,7 @@ const styles = StyleSheet.create({
   category: {
     fontFamily: fonts.semiBold,
     fontSize: fontSize.large,
-    color:colors.black
+    color: colors.black,
   },
   closeBtn: {
     position: 'absolute',

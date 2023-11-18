@@ -10,35 +10,9 @@ import {
   Pressable,
 } from 'react-native';
 import {colors, images} from '../../../utils';
-import {
-  DescriptionBox,
-  Input,
-  PostHeader,
-  LocationTabBar,
-  CalendarModal,
-} from '../../../components';
-import {data, details} from './constant';
-import {FlatList} from 'react-native';
+import {PostHeader, CalendarModal} from '../../../components';
 import {BottomSheet, NewInput} from '../../../common';
 
-const renderItem = ({item}) => {
-  return (
-    <Input
-      tabHeader={item.tabheader}
-      placeHolder={item.tabinput}
-      headrefontsize={14}
-      borderheight={52}
-      borderColor={colors.borderGray}
-      textcolor={colors.gray}
-      textfontsize={13}
-      image={item.image}
-      imageHeight={18}
-      imageWidth={18}
-      changeremove={item.choose}
-      sidetextcolor={colors.blue}
-    />
-  );
-};
 const PostDetails = () => {
   const [visitbility, setVisibility] = useState(false);
   const onSelectDate = () => setVisibility(!visitbility);
@@ -59,7 +33,15 @@ const PostDetails = () => {
           </ImageBackground>
         </View>
 
-        <FlatList data={data} renderItem={renderItem} />
+        <NewInput
+          header={'Name of the Job *'}
+          placeHolder={'Full Stack Developer'}
+        />
+
+        <NewInput
+          header={'Location *'}
+          placeHolder={'St-14, Main Light Street'}
+        />
 
         <Text style={styles.locationtext}>use current location</Text>
 
@@ -86,16 +68,19 @@ const PostDetails = () => {
             'I’m looking for recomme3dations for professionals who can help me with a few projects.'
           }
         />
-        {/* <DescriptionBox
-          tabHeader="Description *"
-          placeHolder="I’m looking for recomme3dations for professionals who
-          can help me with a few projects."
-        /> */}
+
+        <NewInput
+          header={'File types you can add'}
+          placeHolder={'pdf, word,excel, power point, dwg, kml, kmz'}
+          pdf={'Choose'}
+        />
+        <NewInput header={'Deadline for bidding'} placeHolder={'12/3/2023'} />
+
         <View style={styles.rowview}>
           <Text style={styles.botomtext}>25 character minimum</Text>
           <Text style={styles.botomtext}>0/750</Text>
         </View>
-        <FlatList data={details} renderItem={renderItem} />
+
         <View style={styles.bottomtext}>
           <Text style={styles.tendertext}>Tender Secure</Text>
           <View style={styles.row}>
@@ -103,13 +88,16 @@ const PostDetails = () => {
             <Image style={styles.onoff} source={images.onoff} />
           </View>
         </View>
+
+        <Pressable style={styles.rowView}>
+          <Image style={styles.camera} source={images.ProfileAdd} />
+          <Text style={styles.addtext}>Add Contacts</Text>
+          <Pressable onPress={toggleModal}>
+            <Image style={styles.camera} source={images.helpcircle} />
+          </Pressable>
+        </Pressable>
       </ScrollView>
 
-      <Pressable onPress={toggleModal} style={styles.rowView}>
-        <Image style={styles.camera} source={images.ProfileAdd} />
-        <Text style={styles.addtext}>Add Contacts</Text>
-        <Image style={styles.camera} source={images.helpcircle} />
-      </Pressable>
       <CalendarModal
         title="Calendar"
         setVisibility={setVisibility}

@@ -1,9 +1,10 @@
-import {Dimensions, PixelRatio, Platform} from 'react-native';
+import {Dimensions, PixelRatio, Platform, StatusBar} from 'react-native';
 import images from './images';
 const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
 
 export const HEIGHT = Dimensions.get('window').height;
 export const WIDTH = Dimensions.get('window').width;
+export const hasNotch = StatusBar.currentHeight > 24;
 
 export const hitSlop = {top: 40, right: 40, left: 40, bottom: 40};
 

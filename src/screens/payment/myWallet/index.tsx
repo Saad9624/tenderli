@@ -11,7 +11,7 @@ const renderItem = ({item}) => {
   return (
     <View style={styles.amountandDate}>
       <View style={styles.banksview}>
-        <Text style={styles.date}>{item.date}</Text>
+        <Text style={[styles.date, {marginLeft: 0}]}>{item.date}</Text>
         <Text style={styles.date}>New Project Title</Text>
       </View>
       <View style={styles.tabandrates}>
@@ -33,7 +33,7 @@ const MyWallet = () => {
           subTitle="Add coupon codes to
          get discounts on rental experiences and services."
         />
-        <BreadCrum heading="Available Funds" />
+        <BreadCrum h3 heading="Available Funds" />
         <View style={styles.fundsView}>
           <View style={styles.rowView}>
             <Text style={styles.currentbalnc}>Current Balance</Text>
@@ -46,7 +46,7 @@ const MyWallet = () => {
             <Text style={styles.manage}>Manage Payout methods</Text>
           </View>
         </View>
-        <BreadCrum heading="Future Payments" />
+        <BreadCrum h3 heading="Future Payments" />
         <View style={styles.paymentView}>
           <View style={styles.rowView}>
             <Text style={styles.currentbalnc}>Payment being cleared</Text>
@@ -69,7 +69,7 @@ const MyWallet = () => {
               <Text style={styles.banks}>Pay Pal </Text>
             </View>
             <View style={styles.banktransfr}>
-              <Image style={styles.cardimage} source={images.bank} />
+              <Image style={styles.imageview} source={images.bank} />
               <Text style={styles.banks}>Bank Transfer</Text>
             </View>
           </View>
@@ -91,14 +91,20 @@ const MyWallet = () => {
           </View>
         </View>
         <View style={styles.amountsView}>
-          <Text style={styles.text}>Date</Text>
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <Text style={styles.text}>Date</Text>
+            <Text style={styles.title}>Title</Text>
+          </View>
           <View style={styles.statusAmountiew}>
             <Text style={styles.Status}>Status</Text>
             <Text style={styles.amount}>Amount</Text>
-            <Text style={styles.amount}>Title</Text>
           </View>
         </View>
-        <FlatList data={data} renderItem={renderItem} />
+        <FlatList
+          contentContainerStyle={{marginHorizontal: 20}}
+          data={data}
+          renderItem={renderItem}
+        />
       </ScrollView>
     </SafeAreaView>
   );
