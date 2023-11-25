@@ -6,7 +6,7 @@ import {WIDTH} from '../../utils/contants';
 import Modal from 'react-native-modal';
 import {Calendar} from 'react-native-calendars';
 
-const index = ({visitbility, setVisibility, isService,title}) => {
+const index = ({visitbility, setVisibility, isService, title}) => {
   const [selected, setSelected] = useState('');
 
   const toggleModal = () => setVisibility(!visitbility);
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   category: {
     fontFamily: fonts.semiBold,
     fontSize: fontSize.large,
-    color:colors.black
+    color: colors.black,
   },
   closeBtn: {
     position: 'absolute',

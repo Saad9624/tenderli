@@ -1,24 +1,34 @@
 import React from 'react';
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, Pressable} from 'react-native';
 import styles from './styles';
-import { images} from '../../utils';
+import {images} from '../../utils';
+import {goBack} from '../../navigation/navigationService';
 
-const PostHeader = ({backgroundColor,bordercolor,textcolor}) => {
+const PostHeader = ({backgroundColor, bordercolor, textcolor}) => {
   return (
     <View style={styles.headerview}>
-      <View style={styles.row}>
+      <Pressable onPress={goBack} style={styles.row}>
         <Image style={styles.close} source={images.close} />
         <Image style={styles.postuser} source={images.postuserimage} />
-      </View>
+      </Pressable>
 
-      <View style={[styles.tabview,{
-        backgroundColor:backgroundColor,
-        borderColor:bordercolor
-
-      }]}>
-        <Text style={[styles.post,{
-          color:textcolor
-        }]}>Post</Text>
+      <View
+        style={[
+          styles.tabview,
+          {
+            backgroundColor: backgroundColor,
+            borderColor: bordercolor,
+          },
+        ]}>
+        <Text
+          style={[
+            styles.post,
+            {
+              color: textcolor,
+            },
+          ]}>
+          Post
+        </Text>
       </View>
     </View>
   );

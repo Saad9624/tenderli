@@ -25,6 +25,7 @@ type Prop = {
   showPdf?: any;
   isLocation?: any;
   isChange?: any;
+  onPressTag?: any;
 };
 
 const NewInput = ({
@@ -42,18 +43,23 @@ const NewInput = ({
   isLocation,
   isChange,
   inputImage,
+  onPressTag,
+  onPress,
 }: Prop) => {
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={{flexDirection: 'row', alignItems: 'center'}}>
         <Text style={styles.header}>{header}</Text>
         {header == 'Tagline' && (
-          <Image source={images.helpcircle} style={styles.helpCircle} />
+          <Pressable onPress={onPressTag}>
+            <Image source={images.helpcircle} style={styles.helpCircle} />
+          </Pressable>
         )}
       </View>
 
       <View style={[styles.inputBox]}>
         <TextInput
+          onTouchStart={onPress}
           editable={!dropdown && !pdf && !date}
           placeholderTextColor={'#828282'}
           style={[
@@ -61,6 +67,7 @@ const NewInput = ({
             {
               minHeight: isLarge ? 120 : undefined,
               lineHeight: isLarge ? 22 : undefined,
+              textAlignVertical: isLarge ? 'top' : 'auto',
             },
           ]}
           multiline={multiline}
@@ -132,7 +139,6 @@ const styles = StyleSheet.create({
     color: '#828282',
     fontFamily: fonts.regular,
     fontSize: fontSize.small,
-    textAlignVertical: 'top',
     flex: 1,
     paddingRight: 10,
   },

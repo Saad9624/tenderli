@@ -12,6 +12,7 @@ import React from 'react';
 import {colors, fonts, images} from '../../../utils';
 import fontSize from '../../../utils/fontSize';
 import {ProfileHeader} from '../../../components';
+import {globalContainer} from '../../../utils/contants';
 
 const data = [
   {
@@ -63,7 +64,7 @@ const MilestoneView = () => {
   };
 
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={globalContainer}>
       <ProfileHeader heading={'In Progress'} />
       <ScrollView>
         <View style={styles.container}>
@@ -78,9 +79,9 @@ const MilestoneView = () => {
               </View>
             </View>
 
-            <View style={styles.editBtn}>
+            <Pressable style={styles.editBtn}>
               <Text style={styles.addMilestone}>In progress</Text>
-            </View>
+            </Pressable>
           </View>
         </View>
         <View style={styles.milstoneSection}>
@@ -163,11 +164,10 @@ const styles = StyleSheet.create({
   },
   addMilestone: {
     color: 'black',
-    fontFamily: fonts.medium,
-    fontSize: fontSize.medium,
+    fontFamily: fonts.regular,
+    fontSize: fontSize.small,
     padding: 5,
     paddingHorizontal: 20,
-    textDecorationLine: 'underline',
   },
   dot: {
     backgroundColor: colors.blue,

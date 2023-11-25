@@ -13,12 +13,19 @@ import {images} from '../../../utils';
 import {NewInput, OfferOption} from '../../../common';
 import OneTimeDelivery from './oneTimeDelivery';
 import MilestoneDelivery from './milestoneDelivery';
+import {globalContainer} from '../../../utils/contants';
+import {navigate} from '../../../navigation/navigationService';
 
 const CreateOffer = () => {
   const [offerMode, setOfferMode] = useState('One Delivery');
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <ProfileHeader saveBtn btnText="Send" heading={'Create Project'} />
+    <SafeAreaView style={globalContainer}>
+      <ProfileHeader
+        onSavePress={navigate('OfferStatus')}
+        saveBtn
+        btnText="Send"
+        heading={'Create Project'}
+      />
       <ScrollView style={{flex: 1}}>
         <BreadCrumb h3 heading={'Offfer Detail'} />
         <View style={styles.row}>
@@ -83,7 +90,7 @@ const CreateOffer = () => {
           </View>
         )}
 
-        <Pressable style={styles.addOwnerBtn}>
+        <Pressable onPress={navigate('AddJobOwner')} style={styles.addOwnerBtn}>
           <Image source={images.addOwner} style={styles.addOwner} />
           <Text style={styles.ownerText}>Add Job Owner</Text>
         </Pressable>

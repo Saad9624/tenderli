@@ -14,8 +14,9 @@ export default StyleSheet.create({
   userimage: {
     height: 40,
     width: 40,
-    resizeMode: 'contain',
     marginRight: 10,
+    borderRadius: 20,
+    backgroundColor: 'black',
   },
   username: {
     fontFamily: fonts.semiBold,
@@ -137,6 +138,7 @@ export default StyleSheet.create({
   },
   itemContainer: {
     marginHorizontal: 20,
+    marginTop: 20,
   },
   monthAgo: {
     color: '#828282',

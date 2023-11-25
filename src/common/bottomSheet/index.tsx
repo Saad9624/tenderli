@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
   },
   category: {
     fontFamily: fonts.semiBold,
-    fontSize: fontSize.large,
+    fontSize: fontSize.medium,
     color: colors.black,
   },
   closeBtn: {

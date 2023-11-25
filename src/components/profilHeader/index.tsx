@@ -3,6 +3,8 @@ import {View, Text, Image, Pressable} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 import {useNavigation} from '@react-navigation/native';
+import {hitSlop} from '../../utils/contants';
+import {navigate} from '../../navigation/navigationService';
 
 const ProfileHeader = ({
   heading,
@@ -17,6 +19,9 @@ const ProfileHeader = ({
   saveAndExit,
   usd,
   showBottomBorder,
+  isEdit,
+  onEditRoute,
+  onSavePress,
 }) => {
   const navigation = useNavigation();
   const goBack = () => navigation.goBack();
@@ -40,24 +45,33 @@ const ProfileHeader = ({
           </Pressable>
         )}
         <Text style={styles.text}>{heading}</Text>
-        {bell && <Image style={styles.imageview} source={images.bell} />}
-        {showVideoBtn && (
+        {bell ? (
+          <Image style={styles.imageview} source={images.bell} />
+        ) : showVideoBtn ? (
           <Pressable style={styles.videoBtn}>
             <Image source={images.video} style={styles.videImage} />
             <Text style={styles.videText}>Video call</Text>
           </Pressable>
-        )}
-        {saveBtn && (
-          <Pressable style={styles.saveBtn}>
+        ) : saveBtn ? (
+          <Pressable onPress={onSavePress} style={styles.saveBtn}>
             <Text style={styles.saveText}>{btnText ? btnText : 'Save'}</Text>
           </Pressable>
-        )}
-        {saveAndExit && (
+        ) : isEdit ? (
+          <Pressable
+            hitSlop={hitSlop}
+            onPress={navigate(onEditRoute ? onEditRoute : 'EditProfileInfo')}>
+            <Text style={styles.edit}>Edit</Text>
+          </Pressable>
+        ) : saveAndExit ? (
           <Pressable style={styles.saveAndExit}>
             <Text style={styles.saveAndExitText}>{'Save & exit'}</Text>
           </Pressable>
+        ) : usd ? (
+          <Text style={styles.usd}>$ USD</Text>
+        ) : (
+          <Image style={styles.imageview} source={images.bell} />
         )}
-        {usd && <Text style={styles.usd}>$ USD</Text>}
+        {}
       </View>
       {centerheading && <Text style={styles.heading}>{centerheading}</Text>}
       {subheading && <Text style={styles.subheading}>{subheading}</Text>}

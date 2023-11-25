@@ -29,7 +29,6 @@ export default StyleSheet.create({
   add: {
     fontFamily: fonts.medium,
     fontSize: 12,
-    resizeMode: 'contain',
     paddingLeft: 5,
   },
   row: {

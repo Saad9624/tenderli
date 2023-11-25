@@ -13,9 +13,11 @@ import {postData} from '../../../utils/contants';
 const HomePage = () => {
   const [tab, setTab] = useState(0);
 
-  const renderItem = ({item}) => {
+  const renderItem = ({item, index}) => {
     return (
       <PostItem
+        index={index}
+        item={item}
         username={item.username}
         designation={item.designation}
         companyname={item.companyname}

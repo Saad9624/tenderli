@@ -1,15 +1,13 @@
 import React from 'react';
-import styles from './styles';
-import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
-import {ProfileHeader, UserBottomTab} from '../../../../components';
-import StepCount from '../../../../components/stepCount';
-import {colors, images} from '../../../../utils';
+import {Image, SafeAreaView, ScrollView, Text, View} from 'react-native';
 import {NewInput} from '../../../../common';
+import {images} from '../../../../utils';
+import styles from './styles';
 
 const ProvidingExperience = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <ScrollView>
+      <ScrollView style={{marginBottom: 60}}>
         <View style={styles.layoutview}>
           <View style={styles.layout}>
             <Image style={styles.layoutimage} source={images.layout} />

@@ -1,10 +1,13 @@
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, Pressable} from 'react-native';
 import React from 'react';
 import styles from './styles';
+import {navigate} from '../../navigation/navigationService';
 
 const MyJobITem = ({item, isOffer}) => {
   return (
-    <View style={styles.jobItemContainer}>
+    <Pressable
+      onPress={navigate(isOffer ? 'OfferDetail' : 'JobDetail')}
+      style={styles.jobItemContainer}>
       <Image source={item} style={styles.jobImage} />
       <View style={styles.detailSection}>
         <Text style={styles.jobName}>Looking fo Account Manager</Text>
@@ -30,7 +33,7 @@ const MyJobITem = ({item, isOffer}) => {
           </View>
         </View>
       </View>
-    </View>
+    </Pressable>
   );
 };
 

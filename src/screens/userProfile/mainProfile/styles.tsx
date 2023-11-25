@@ -6,10 +6,9 @@ export default StyleSheet.create({
   pageView: {
     backgroundColor: colors.white,
     flex: 1,
-    marginHorizontal: 10,
   },
   headerview: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 20,
     justifyContent: 'space-between',
     flexDirection: 'row',
     alignItems: 'center',
@@ -87,9 +86,9 @@ export default StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 10,
     borderRadius: 8,
-    flex: 1,
     marginHorizontal: 10,
     marginVertical: 10,
+    width: '45%',
   },
   boxView: {
     // padding: 10,
@@ -125,6 +124,6 @@ export default StyleSheet.create({
     paddingLeft: 20,
   },
   breadCrumb: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
   },
 });

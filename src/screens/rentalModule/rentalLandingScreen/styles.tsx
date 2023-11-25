@@ -48,7 +48,7 @@ export default StyleSheet.create({
     backgroundColor: colors.blue,
   },
   screen: {
-    height: 350,
+    height: 300,
     width: 350,
     resizeMode: 'contain',
     alignSelf: 'center',

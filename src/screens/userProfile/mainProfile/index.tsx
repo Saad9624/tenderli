@@ -1,50 +1,69 @@
 import React from 'react';
 import styles from './styles';
-import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
+import {
+  SafeAreaView,
+  Text,
+  View,
+  Image,
+  ScrollView,
+  Pressable,
+} from 'react-native';
 import {colors, images} from '../../../utils';
 import {data, settings, support, legal} from './constant';
 import {FlatList} from 'react-native';
 import BreadCrum from '../../../components/breadCrumb';
 import {Button} from '../../../components';
 
-const renderSetting = ({item}) => {
-  return (
-    <View style={styles.settingsView}>
-      <Text style={styles.itemtext}>{item.settingitem}</Text>
-      <Image style={styles.rightarrow} source={images.chevronRight} />
-    </View>
-  );
-};
-const renderItem = ({item}) => {
-  return (
-    <View style={styles.profileItems}>
-      <Text style={styles.items}>{item.profile}</Text>
-      <Text style={styles.details}>{item.details}.</Text>
-    </View>
-  );
-};
-const MainProfile = () => {
+const MainProfile = ({navigation}) => {
+  const renderSetting = ({item}) => {
+    return (
+      <Pressable
+        onPress={item.route ? navigate(item.route) : null}
+        style={styles.settingsView}>
+        <Text style={styles.itemtext}>{item.settingitem}</Text>
+        <Image style={styles.rightarrow} source={images.chevronRight} />
+      </Pressable>
+    );
+  };
+
+  const renderItem = ({item}) => {
+    return (
+      <Pressable
+        onPress={item.route ? navigate(item.route) : null}
+        style={styles.profileItems}>
+        <Text style={styles.items}>{item.profile}</Text>
+        <Text style={styles.details}>{item.details}.</Text>
+      </Pressable>
+    );
+  };
+
+  const navigate = route => e => navigation.navigate(route);
+
   return (
     <SafeAreaView style={styles.pageView}>
       <View style={styles.headerview}>
         <Text style={styles.text}>Profile</Text>
-        <Image style={styles.imageview} source={images.bell} />
+        <Pressable onPress={navigate('NotificationSettings')}>
+          <Image style={styles.imageview} source={images.bell} />
+        </Pressable>
       </View>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={{flex: 1, marginBottom: 70}}
+        showsVerticalScrollIndicator={false}>
         <View style={styles.rowview}>
           <View style={styles.row}>
             <View style={styles.circleJ}>
               <Text style={styles.jText}>J</Text>
             </View>
-            <View style={styles.column}>
+            <Pressable onPress={navigate('MyProfile')} style={styles.column}>
               <Text style={styles.user}>John Daliey</Text>
               <Text style={styles.profile}>Show Profile</Text>
-            </View>
+            </Pressable>
           </View>
           <Image style={styles.rightarrow} source={images.chevronRight} />
         </View>
         <FlatList
-          // contentContainerStyle={{}}
+          contentContainerStyle={{paddingHorizontal: 10}}
           data={data}
           renderItem={renderItem}
           numColumns={2}

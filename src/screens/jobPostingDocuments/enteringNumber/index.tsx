@@ -1,10 +1,11 @@
 import React from 'react';
-import styles from './styles';
 import {Pressable, SafeAreaView, Text, TextInput, View} from 'react-native';
-import {images} from '../../../utils';
 import {DocumentHeader} from '../../../components';
+import {images} from '../../../utils';
+import styles from './styles';
 
-const EnteringNumber = () => {
+const EnteringNumber = ({navigation}) => {
+  const handleNavigate = () => navigation.replace('OfferSent');
   return (
     <SafeAreaView style={styles.pageView}>
       <DocumentHeader
@@ -27,7 +28,7 @@ const EnteringNumber = () => {
         />
       </View>
 
-      <Pressable style={styles.nextBtn}>
+      <Pressable onPress={handleNavigate} style={styles.nextBtn}>
         <Text style={styles.nextText}>Next</Text>
       </Pressable>
     </SafeAreaView>

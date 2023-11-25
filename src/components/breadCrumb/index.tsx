@@ -12,6 +12,7 @@ const BreadCrum = ({
   headLine,
   h3,
   headLineColor,
+  h1,
 }) => {
   return (
     <View style={[styles.headingView, style]}>
@@ -19,7 +20,9 @@ const BreadCrum = ({
         style={[
           styles.headingText,
           {
-            fontSize: h2
+            fontSize: h1
+              ? fontSize.xlarge
+              : h2
               ? fontSize.medium
               : h3
               ? fontSize.small

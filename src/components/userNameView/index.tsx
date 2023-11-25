@@ -1,12 +1,13 @@
-import {Image, StyleSheet, Text, View} from 'react-native';
+import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import {colors, fonts, images} from '../../utils';
 import fontSize from '../../utils/fontSize';
 import {Rating} from 'react-native-ratings';
+import {navigate} from '../../navigation/navigationService';
 
 const UserNameView = () => {
   return (
-    <View style={styles.container}>
+    <Pressable onPress={navigate('ViewUserDetail')} style={styles.container}>
       <View style={styles.row}>
         <View style={styles.imageView}>
           <Image style={styles.userImage} source={images.userSaad} />
@@ -33,7 +34,7 @@ const UserNameView = () => {
         <Text style={styles.price}>$ 40</Text>
         <Text style={styles.perMonth}>/ per month</Text>
       </View>
-    </View>
+    </Pressable>
   );
 };
 

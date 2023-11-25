@@ -45,7 +45,7 @@ const EditProfileInfo = () => {
           header={'Company name'}
           placeHolder={'Add your company name'}
         />
-        <BreadCrumb heading="Company Details" />
+        <BreadCrumb heading="Talent Information" />
         <NewInput header={'Skill name'} placeHolder={'Add your skill'} />
         <NewInput header={'Skill name'} placeHolder={'Add your skill'} />
       </ScrollView>

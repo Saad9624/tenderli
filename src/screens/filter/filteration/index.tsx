@@ -3,12 +3,13 @@ import React, {useState} from 'react';
 import styles from './styles';
 import {Line, ProfileHeader} from '../../../components';
 import {NewInput} from '../../../common';
+import {globalContainer} from '../../../utils/contants';
 
 const Filteration = () => {
   const [tab, setTab] = useState('Jobs Request');
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <ProfileHeader showClose style={styles.header} heading={'Messaging'} />
+    <SafeAreaView style={globalContainer}>
+      <ProfileHeader showClose style={styles.header} heading={'Filters'} />
       <ScrollView style={{flex: 1, marginBottom: 50}}>
         <View style={styles.container}>
           <Text style={styles.typeOfRequest}>Types of Requests </Text>

@@ -13,13 +13,13 @@ import {
 import {FlatList} from 'react-native';
 import {data, servicesData} from '../../homepageSection/jobs/constant';
 import {images} from '../../../utils';
-import {consultingHeader} from '../../../utils/contants';
+import {consultingHeader, globalContainer} from '../../../utils/contants';
 
 const Jobs = () => {
   const [tab, setTab] = useState(consultingHeader[0].jobs);
   const getSelectedTab = e => setTab(e.jobs);
   return (
-    <SafeAreaView style={styles.pageView}>
+    <SafeAreaView style={globalContainer}>
       <SearchBar
         mainText="Search"
         subText="Finances . Education . more"

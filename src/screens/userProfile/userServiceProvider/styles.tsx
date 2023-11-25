@@ -1,16 +1,18 @@
-import {StyleSheet} from 'react-native';
-import {fonts} from '../../../utils';
+import {Platform, StyleSheet} from 'react-native';
+import {colors, fonts} from '../../../utils';
 import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   bottomSection: {
-    bottom: 40,
+    bottom: 0,
+    paddingBottom: Platform.OS == 'ios' ? 40 : 20,
     position: 'absolute',
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
     alignItems: 'center',
+    backgroundColor: 'white',
   },
   backText: {
     color: '#828282',
@@ -30,5 +32,6 @@ export default StyleSheet.create({
   },
   container: {
     flex: 1,
+    backgroundColor: colors.backgroundColor,
   },
 });

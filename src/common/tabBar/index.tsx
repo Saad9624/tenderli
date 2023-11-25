@@ -3,8 +3,9 @@ import React, {useState} from 'react';
 import {colors, fonts} from '../../utils';
 import fontSize from '../../utils/fontSize';
 
-const TabBar = ({getValue}) => {
+const TabBar = ({getValue, tabs}) => {
   const [tab, setTab] = useState(true);
+  const [tabsValue, setTabBar] = useState(tabs);
 
   return (
     <View style={styles.tabBar}>

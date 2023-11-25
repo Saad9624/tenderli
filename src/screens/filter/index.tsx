@@ -10,17 +10,18 @@ import React from 'react';
 import styles from './styles';
 import {SearchBar} from '../../components';
 import {images} from '../../utils';
+import {globalContainer} from '../../utils/contants';
 
 const Filter = () => {
   return (
-    <SafeAreaView>
+    <SafeAreaView style={globalContainer}>
       <SearchBar
         mainText="Search"
         showFilter
         subText="Search for jobs, posts etc ."
         image={images.Frame}
       />
-      <ScrollView>
+      <ScrollView style={{marginBottom: 50}}>
         <ScrollView
           showsHorizontalScrollIndicator={false}
           horizontal

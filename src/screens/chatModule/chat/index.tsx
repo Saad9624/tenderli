@@ -18,10 +18,11 @@ import {
 import CalendarHeader from 'react-native-calendars/src/calendar/header';
 import {BidHeader} from '../../Jobs/bidRecieve';
 import {images} from '../../../utils';
+import {globalContainer} from '../../../utils/contants';
 
 const Chat = () => {
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={globalContainer}>
       <ProfileHeader
         showVideoBtn
         showClose

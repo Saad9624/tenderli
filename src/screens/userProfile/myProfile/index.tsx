@@ -1,30 +1,24 @@
 import React from 'react';
-import styles from './styles';
-import {SafeAreaView, Text, View, Image, ScrollView} from 'react-native';
-import {DescriptionBox, Input} from '../../../components';
-import {images, colors} from '../../../utils';
-import BreadCrum from '../../../components/breadCrumb';
-import {data, company, talent} from './constant';
-import {FlatList} from 'react-native';
+import {
+  Image,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  Text,
+  View,
+} from 'react-native';
 import {NewInput} from '../../../common';
-const renderItem = ({item}) => {
-  return (
-    <Input
-      tabHeader={item.tabheader}
-      placeHolder={item.tabinput}
-      headrefontsize={12}
-      borderheight={50}
-      borderColor={colors.category}
-      textcolor={colors.gray3}
-      textfontsize={12}
-    />
-  );
-};
+import BreadCrum from '../../../components/breadCrumb';
+import {images} from '../../../utils';
+import styles from './styles';
+import {hitSlop} from '../../../utils/contants';
+import {navigate} from '../../../navigation/navigationService';
+import {ProfileHeader} from '../../../components';
 
 const MyProfile = () => {
   return (
     <SafeAreaView style={styles.pageView}>
-      <Text style={styles.edit}>Edit</Text>
+      <ProfileHeader isEdit />
       <ScrollView>
         <View style={styles.jView}>
           <Text style={styles.jtext}>J</Text>

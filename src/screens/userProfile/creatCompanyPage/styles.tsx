@@ -79,4 +79,12 @@ export default StyleSheet.create({
   input: {
     flex: 1,
   },
+  taglineText: {
+    color: 'black',
+    marginHorizontal: 20,
+    lineHeight: 24,
+    fontFamily: fonts.light,
+    fontSize: fontSize.medium,
+    marginVertical: 25,
+  },
 });

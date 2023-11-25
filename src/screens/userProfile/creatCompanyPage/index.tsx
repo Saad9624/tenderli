@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import styles from './styles';
 import {SafeAreaView, Text, Image, View, ScrollView} from 'react-native';
 import ProfileHeader from '../../../components/profilHeader';
@@ -11,26 +11,11 @@ import {
 import {colors, images} from '../../../utils';
 import {data, name, company} from './constant';
 import {FlatList} from 'react-native';
-import {NewInput} from '../../../common';
-const renderItem = ({item}) => {
-  return (
-    <Input
-      tabHeader={item.tabheader}
-      placeHolder={item.tabinput}
-      headrefontsize={12}
-      borderheight={50}
-      borderColor={colors.category}
-      textcolor={colors.gray3}
-      textfontsize={12}
-      image={item.image}
-      imageHeight={16}
-      imageWidth={16}
-      helpcircle={item.helpimage}
-    />
-  );
-};
+import {BottomSheet, NewInput} from '../../../common';
 
 const CreatCompanyPage = () => {
+  const [visiblity, setVisibility] = useState(false);
+  const onPress = () => setVisibility(!visiblity);
   return (
     <SafeAreaView style={styles.pageView}>
       <ProfileHeader heading="Create company page" />
@@ -79,7 +64,11 @@ const CreatCompanyPage = () => {
           header={'Website'}
           placeHolder={'Begin with http:// or www.'}
         />
-        <NewInput header={'Tagline'} placeHolder={'Add Tagline'} />
+        <NewInput
+          onPressTag={onPress}
+          header={'Tagline'}
+          placeHolder={'Add Tagline'}
+        />
         <NewInput header={'Company size'} placeHolder={'select size'} />
         <View style={styles.checkview}>
           <Image style={styles.squarechkimage} source={images.checksquare} />
@@ -97,6 +86,24 @@ const CreatCompanyPage = () => {
           textColor={colors.white}
         />
       </ScrollView>
+
+      <BottomSheet
+        heading="Importance of Tagline"
+        visiblity={visiblity}
+        setVisibility={setVisibility}
+        children={
+          <View>
+            <Text style={styles.taglineText}>
+              {' '}
+              Lorem Ipsum has been the industry's standard dummy text ever since
+              the 1500s, when an unknown printer took a galley of type and
+              scrambled it to make a type specimen book. It has survived not
+              only five centuries, but also the leap into electronic
+              typesetting, remaining essentially unchanged.
+            </Text>
+          </View>
+        }
+      />
     </SafeAreaView>
   );
 };

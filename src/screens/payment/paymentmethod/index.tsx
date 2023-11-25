@@ -10,8 +10,9 @@ import {
 } from '../../../components';
 import {images} from '../../../utils';
 import {BottomSheet} from '../../../common';
+import {navigate} from '../../../navigation/navigationService';
 
-const PaymentMethod = () => {
+const PaymentMethod = ({navigation}) => {
   const [visiblity, setVisibility] = useState(false);
   const toggleModal = () => setVisibility(!visiblity);
 
@@ -42,7 +43,19 @@ const PaymentMethod = () => {
         heading="Pay with"
         visiblity={visiblity}
         setVisibility={toggleModal}
-        children={<PaymentBottomBar bankCredit />}
+        children={
+          <PaymentBottomBar
+            onAddCredit={() => {
+              toggleModal();
+              setTimeout(() => {
+                // navigate('CardDetials');
+                navigation.navigate('CardDetials');
+                console.log('adasdsd');
+              }, 1000);
+            }}
+            bankCredit
+          />
+        }
       />
       {/* <BottomSheet
         heading="Add card details"

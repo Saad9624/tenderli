@@ -6,6 +6,7 @@ import {BidsItem, MyJobItem} from '../../../listItems';
 import {colors, images} from '../../../utils';
 import Modal from 'react-native-modal';
 import {BottomSheet} from '../../../common';
+import {globalContainer} from '../../../utils/contants';
 
 const MyJobs = () => {
   const [visiblity, setVisibility] = useState(false);
@@ -15,7 +16,7 @@ const MyJobs = () => {
   const toggleModal = () => setVisibility(!visiblity);
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={globalContainer}>
       <ProfileHeader heading={'Bid Recieved'} />
 
       <BidHeader />

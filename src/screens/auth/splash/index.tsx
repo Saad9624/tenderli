@@ -12,7 +12,7 @@ const Splash = ({navigation}) => {
   }, []);
   return (
     <View style={styles.splashView}>
-      <StatusBar barStyle={'dark-content'} />
+      <StatusBar backgroundColor={'white'} barStyle={'dark-content'} />
       <Image
         style={{
           width: WIDTH * 0.3,

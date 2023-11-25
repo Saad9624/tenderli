@@ -10,6 +10,7 @@ import {
   PostPhotos,
   ServiceLandingScreen,
 } from '../screens';
+import HomeTab from './homeTab';
 
 const Stack = createBottomTabNavigator();
 
@@ -26,13 +27,12 @@ const Route = ({navigation, route}) => {
         headerShown: false,
         tabBarShowLabel: false,
         tabBarHideOnKeyboard: true,
-        tabBarActiveBackgroundColor: '#F4F4F4',
-        tabBarInactiveBackgroundColor: '#F4F4F4',
+        tabBarActiveBackgroundColor: 'white',
+        tabBarInactiveBackgroundColor: 'white',
 
         tabBarStyle: {
           height: 70,
-          backgroundColor: '#F4F4F4',
-          marginVertical: 10,
+          backgroundColor: 'white',
           // paddingVertical: 10,
           // borderRadius: 55,
           position: 'absolute',
@@ -125,9 +125,11 @@ const Route = ({navigation, route}) => {
           );
         },
       })}>
-      <Stack.Screen name={'Home'} component={HomePage} />
+      <Stack.Screen name={'Home'} component={HomeTab} />
       <Stack.Screen name={'Services'} component={ServiceLandingScreen} />
+
       <Stack.Screen name="Post" component={PostPhotos} />
+
       <Stack.Screen name="Notices" component={Notice} />
       <Stack.Screen name="Profile" component={MainProfile} />
     </Stack.Navigator>

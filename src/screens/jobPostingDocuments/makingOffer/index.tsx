@@ -1,9 +1,10 @@
 import React from 'react';
 import styles from './styles';
-import {SafeAreaView, View, Text, ScrollView} from 'react-native';
+import {SafeAreaView, View, Text, ScrollView, Pressable} from 'react-native';
 import {images} from '../../../utils';
 import {DocumentHeader, ProfileHeader} from '../../../components';
 import BreadCrum from '../../../components/breadCrumb';
+import {navigate} from '../../../navigation/navigationService';
 
 const MakingOffer = () => {
   return (
@@ -53,9 +54,11 @@ const MakingOffer = () => {
           <Text style={styles.submit}>Submit Deadline</Text>
           <Text style={styles.date}>01 - 05 Sep</Text>
         </View>
-        <View style={styles.offerButton}>
+        <Pressable
+          onPress={navigate('EnteringNumber')}
+          style={styles.offerButton}>
           <Text style={styles.offertext}>Make an offer</Text>
-        </View>
+        </Pressable>
       </View>
     </SafeAreaView>
   );

@@ -15,6 +15,7 @@ const renderItem = ({item}) => {
         <Text style={styles.number}>{item.marks}</Text>
       </View>
       <Text style={styles.details}>{item.detail}</Text>
+      <Line />
     </View>
   );
 };
@@ -26,7 +27,6 @@ const Level = () => {
 
       <View style={styles.row}>
         <Image style={styles.flag} source={images.flag} />
-
         <View style={styles.levelView}>
           <View style={styles.level}></View>
         </View>
@@ -34,9 +34,6 @@ const Level = () => {
       </View>
       <Line />
       <FlatList data={data} renderItem={renderItem} />
-      <Line />
-      <FlatList data={earnings} renderItem={renderItem} />
-      <Line />
     </SafeAreaView>
   );
 };

@@ -14,7 +14,7 @@ export default StyleSheet.create({
   },
   text: {
     fontFamily: fonts.semiBold,
-    fontSize: 16,
+    fontSize: fontSize.medium,
     color: colors.black,
   },
   imageview: {
@@ -114,5 +114,12 @@ export default StyleSheet.create({
     fontSize: 12,
     color: colors.black,
     textDecorationLine: 'underline',
+  },
+  edit: {
+    fontFamily: fonts.medium,
+    fontSize: fontSize.large,
+    color: colors.black,
+    textDecorationLine: 'underline',
+    textAlign: 'right',
   },
 });

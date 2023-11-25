@@ -40,7 +40,12 @@ const Jobs = () => {
 
       <JobRequest mainText="Job Requests" subText="07 Sub-Categories" />
 
-      <FlatList style={{zIndex: -121323}} data={data} renderItem={renderItem} />
+      <FlatList
+        contentContainerStyle={{paddingBottom: 100}}
+        style={{zIndex: -121323}}
+        data={data}
+        renderItem={renderItem}
+      />
       <MapSection onPress={handleOnMap} />
     </SafeAreaView>
   );

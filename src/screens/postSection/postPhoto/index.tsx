@@ -8,6 +8,7 @@ import {data} from './constant';
 import {FlatList} from 'react-native';
 import {colors, images} from '../../../utils';
 import {BottomSheet} from '../../../common';
+import {navigate} from '../../../navigation/navigationService';
 
 const PostPhotos = () => {
   const toggleModal = () => setVisibility(!visiblity);
@@ -19,7 +20,13 @@ const PostPhotos = () => {
   const renderItem = ({item}) => {
     return (
       <Pressable
-        onPress={item.jobitem == 'Photo/Video' ? toggleModal1 : toggleModal}
+        onPress={
+          item.jobitem == 'Photo/Video'
+            ? toggleModal1
+            : item.jobitem == 'Job Posting'
+            ? navigate('PostDetails')
+            : toggleModal
+        }
         style={styles.post}>
         <View style={styles.postView}>
           <Image style={styles.imageview} source={item.image} />
@@ -35,7 +42,7 @@ const PostPhotos = () => {
       <Text style={styles.text}>What do you want to post with us?</Text>
       <Image style={styles.camp} source={images.camp} />
       <FlatList
-        style={{bottom: 40, position: 'absolute'}}
+        style={{bottom: 100, position: 'absolute'}}
         contentContainerStyle={{paddingHorizontal: 20}}
         data={data}
         renderItem={renderItem}

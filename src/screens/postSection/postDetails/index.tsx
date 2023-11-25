@@ -12,11 +12,15 @@ import {
 import {colors, images} from '../../../utils';
 import {PostHeader, CalendarModal} from '../../../components';
 import {BottomSheet, NewInput} from '../../../common';
+import {navigate} from '../../../navigation/navigationService';
 
 const PostDetails = () => {
   const [visitbility, setVisibility] = useState(false);
   const onSelectDate = () => setVisibility(!visitbility);
   const toggleModal = () => setVisibility(!visitbility);
+  const toggleModal1 = () => setCalendar(!calendarVisbility);
+
+  const [calendarVisbility, setCalendar] = useState(false);
 
   return (
     <SafeAreaView style={styles.pageView}>
@@ -74,7 +78,11 @@ const PostDetails = () => {
           placeHolder={'pdf, word,excel, power point, dwg, kml, kmz'}
           pdf={'Choose'}
         />
-        <NewInput header={'Deadline for bidding'} placeHolder={'12/3/2023'} />
+        <NewInput
+          onPress={toggleModal1}
+          header={'Deadline for bidding'}
+          placeHolder={'12/3/2023'}
+        />
 
         <View style={styles.rowview}>
           <Text style={styles.botomtext}>25 character minimum</Text>
@@ -89,7 +97,7 @@ const PostDetails = () => {
           </View>
         </View>
 
-        <Pressable style={styles.rowView}>
+        <Pressable onPress={navigate('AddJobOwner')} style={styles.rowView}>
           <Image style={styles.camera} source={images.ProfileAdd} />
           <Text style={styles.addtext}>Add Contacts</Text>
           <Pressable onPress={toggleModal}>
@@ -100,8 +108,8 @@ const PostDetails = () => {
 
       <CalendarModal
         title="Calendar"
-        setVisibility={setVisibility}
-        visitbility={visitbility}
+        setVisibility={setCalendar}
+        visitbility={calendarVisbility}
         isService
       />
       <BottomSheet

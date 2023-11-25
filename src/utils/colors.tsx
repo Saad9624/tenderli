@@ -25,4 +25,6 @@ export default {
   rectangle: '#B2B5B8',
   borderColor: '#EFEFEF',
   greyamount: '#F5F5F5',
+  backgroundColor: 'white',
+  borderBottomColor: 'rgb(244,244,244)',
 };

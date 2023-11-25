@@ -1,24 +1,19 @@
-import {View, Text, SafeAreaView, Image, Pressable} from 'react-native';
 import React, {useState} from 'react';
-import styles from './styles';
-import {
-  BreadCrumb,
-  Button,
-  HeaderSection,
-  ProfileHeader,
-} from '../../../components';
-import {MyJobItem} from '../../../listItems';
-import {colors, images} from '../../../utils';
+import {Image, Pressable, SafeAreaView, Text, View} from 'react-native';
 import {BottomSheet} from '../../../common';
+import {BreadCrumb, Button, ProfileHeader} from '../../../components';
+import {colors, images} from '../../../utils';
+import {globalContainer} from '../../../utils/contants';
+import styles from './styles';
 
 const MyJobs = () => {
   const [visiblity, setVisibility] = useState(false);
   const toggleModal = () => setVisibility(!visiblity);
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={globalContainer}>
       <ProfileHeader />
-      <BreadCrumb heading={'My Job Posting'} />
+      <BreadCrumb heading={'My Offers'} />
       <View style={styles.actionView}>
         <Pressable onPress={toggleModal} style={styles.actionBtn}>
           <Image source={images.publish} style={styles.actionImage} />

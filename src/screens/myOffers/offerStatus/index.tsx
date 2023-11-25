@@ -14,6 +14,7 @@ import {ExtandableTab, TabBar} from '../../../common';
 import {BidHeader} from '../../Jobs/bidRecieve';
 import MilestoneView from './milestoneView';
 import ChatView from './chatView';
+import {globalContainer} from '../../../utils/contants';
 
 const OfferStatus = () => {
   const [tab, setTab] = useState('Timeline');
@@ -22,7 +23,7 @@ const OfferStatus = () => {
     setTab(e);
   };
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={globalContainer}>
       <ProfileHeader saveBtn btnText={'Support'} heading={'Project Status'} />
       <TabBar getValue={getValue} />
       <BidHeader inProgress showPrice style={styles.bidHeader} />

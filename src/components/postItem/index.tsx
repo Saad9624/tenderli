@@ -1,8 +1,9 @@
 import React from 'react';
-import {View, Text, Image, SafeAreaView} from 'react-native';
+import {View, Text, Image, SafeAreaView, Pressable} from 'react-native';
 import styles from './styles';
 import {colors, images} from '../../utils';
 import {FlatList} from 'react-native';
+import {navigate} from '../../navigation/navigationService';
 
 const Comment = [
   {
@@ -58,15 +59,18 @@ const PostItem = ({
   style,
   userPost,
   postImageStyle,
+  item,
+  index,
 }) => {
   return (
     <View style={[styles.itemContainer, style]}>
       <View style={styles.userView}>
-        <View
+        <Pressable
+          onPress={navigate(index == 1 ? 'CompanyDetail' : 'ViewUserDetail')}
           style={{
             flexDirection: 'row',
           }}>
-          <Image style={styles.userimage} source={images.userSaad}></Image>
+          <Image style={styles.userimage} source={item?.logo}></Image>
           <View>
             <View style={styles.row}>
               <Text style={styles.username}>{username}</Text>
@@ -91,7 +95,7 @@ const PostItem = ({
               </View>
             )}
           </View>
-        </View>
+        </Pressable>
 
         {connect && (
           <View style={{flexDirection: 'row'}}>

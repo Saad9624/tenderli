@@ -20,21 +20,28 @@ const OnBoarding = ({navigation}) => {
     );
   };
 
+  const onViewRef = React.useRef((viewableItems: any) => {
+    if (viewableItems != null && viewableItems?.changed.length > 0) {
+      setScrollVue(viewableItems?.changed[0].item?.id);
+      setIndex(viewableItems?.changed[0].index);
+    }
+  });
+
   const onViewCallBack = React.useCallback(viewableItems => {
     console.log(viewableItems?.changed[0]?.item?.id);
     setScrollVue(viewableItems?.changed[0].item?.id);
     setIndex(viewableItems?.changed[0].index);
   }, []);
 
-  const viewConfigRef = React.useRef({viewAreaCoveragePercentThreshold: 150});
+  const viewConfigRef = React.useRef({viewAreaCoveragePercentThreshold: 100});
 
   const onBack = () => {
     flatList?.current?.scrollToIndex({index: index - 1});
   };
   const onNext = () => {
-    flatList?.current?.scrollToIndex({index: index + 1});
-    // if (index >= 2) flatList?.current?.scrollToIndex({index: 0});
-    // else flatList?.current?.scrollToIndex({index: index + 1});
+    // flatList?.current?.scrollToIndex({index: index + 1});
+    if (index >= 2) flatList?.current?.scrollToIndex({index: 0});
+    else flatList?.current?.scrollToIndex({index: index + 1});
   };
 
   // console.log('index', index);
@@ -55,8 +62,8 @@ const OnBoarding = ({navigation}) => {
             ref={flatList}
             keyExtractor={item => item.id.toString()}
             showsHorizontalScrollIndicator={false}
-            onViewableItemsChanged={onViewCallBack?.current}
-            viewabilityConfig={viewConfigRef?.current}
+            onViewableItemsChanged={onViewRef.current}
+            viewabilityConfig={viewConfigRef.current}
             pagingEnabled
             horizontal
             data={onBoardingContent}

@@ -5,6 +5,9 @@ import {TabBar} from '../../common';
 import {SearchBar} from '../../components';
 import {renderJobs} from '../myOffers/addJobOwner';
 import {data} from '../postSection/addContacts/constant';
+import {globalContainer} from '../../utils/contants';
+import {images} from '../../utils';
+import {MyJobItem} from '../../listItems';
 
 const ChatLandingScreen = () => {
   const [tab, setTab] = useState('Timeline');
@@ -13,11 +16,29 @@ const ChatLandingScreen = () => {
     setTab(e);
   };
 
+  console.log('tab', tab);
+
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={globalContainer}>
       <SearchBar showEdit mainText="Search messages" />
-      <TabBar getValue={getValue} />
-      <FlatList style={{flex: 1}} renderItem={renderJobs} data={data} />
+      <TabBar
+        tabs={[
+          {
+            tab: 'Inbox',
+          },
+          {
+            tab: 'Offers',
+          },
+        ]}
+        getValue={getValue}
+      />
+      {tab == 'Timeline' && (
+        <FlatList style={{flex: 1}} renderItem={renderJobs} data={data} />
+      )}
+      {tab == 'Chat' &&
+        [images.myJob, images.myJob2].map(res => {
+          return <MyJobItem isOffer item={res} />;
+        })}
     </SafeAreaView>
   );
 };

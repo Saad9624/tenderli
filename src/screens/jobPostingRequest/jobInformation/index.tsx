@@ -78,7 +78,11 @@ const JobInformation = () => {
           <Text style={styles.offerTxt}>Make an offer</Text>
         </Pressable>
       </View>
-      <CalendarModal setVisibility={setVisibility} visitbility={visitbility} />
+      <CalendarModal
+        title={'Calendar'}
+        setVisibility={setVisibility}
+        visitbility={visitbility}
+      />
     </SafeAreaView>
   );
 };

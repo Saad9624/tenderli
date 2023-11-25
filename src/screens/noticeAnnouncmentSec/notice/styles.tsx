@@ -10,8 +10,8 @@ export default StyleSheet.create({
     fontFamily: fonts.extraBold,
     fontSize: 22,
     color: colors.black,
-    alignSelf: 'center',
     paddingVertical: 30,
+    paddingHorizontal: 20,
   },
   imageview: {
     height: 42,
@@ -27,17 +27,17 @@ export default StyleSheet.create({
     paddingVertical: 20,
   },
   detail: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.greyShade,
     alignSelf: 'center',
     lineHeight: 26,
+    textAlign: 'center',
   },
   centerView: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 30,
-    position: 'absolute',
-    bottom: '40%',
+    flex: 1,
   },
 });

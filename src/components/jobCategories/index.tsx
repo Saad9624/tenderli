@@ -58,8 +58,8 @@ const JobCategories = ({}) => {
     <View>
       <FlatList
         style={{
-          borderBottomColor: colors.borderGray,
-          borderBottomWidth: 1,
+          borderBottomColor: colors.borderBottomColor,
+          borderBottomWidth: 2,
           paddingStart: 15,
         }}
         showsHorizontalScrollIndicator={false}

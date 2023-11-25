@@ -3,8 +3,9 @@ import React, {useState} from 'react';
 import {colors, fonts, images} from '../../utils';
 import fontSize from '../../utils/fontSize';
 import {WIDTH} from '../../utils/contants';
+import {navigate} from '../../navigation/navigationService';
 
-const PaymentBottomBar = ({isButton, bankCredit, entertab}) => {
+const PaymentBottomBar = ({isButton, bankCredit, entertab, onAddCredit}) => {
   return (
     <View>
       {bankCredit && (
@@ -13,7 +14,7 @@ const PaymentBottomBar = ({isButton, bankCredit, entertab}) => {
             <Image style={styles.imageView} source={images.landmark} />
             <Text style={styles.text}>Bank Transfer</Text>
           </Pressable>
-          <Pressable style={styles.rowView}>
+          <Pressable onPress={onAddCredit} style={styles.rowView}>
             <Image style={styles.imageView} source={images.banknote} />
             <Text style={styles.text}>Credit or Debit Card</Text>
           </Pressable>

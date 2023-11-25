@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {colors, fonts} from '../../../utils';
+import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   pageView: {
@@ -61,5 +62,26 @@ export default StyleSheet.create({
     backgroundColor: 'black',
     width: 130,
     height: 40,
+  },
+  tabView: {
+    marginHorizontal: 20,
+    height: 44,
+    flexDirection: 'row',
+    borderColor: '#ECECEC',
+    borderWidth: 1,
+    marginTop: 10,
+    borderRadius: 5,
+    overflow: 'hidden',
+  },
+  tab1: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  tabText: {
+    fontFamily: fonts.semiBold,
+    color: '#828282',
+    fontSize: fontSize.small,
   },
 });

@@ -2,6 +2,7 @@ import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import {colors, fonts, images} from '../../utils';
 import fontSize from '../../utils/fontSize';
+import {navigate} from '../../navigation/navigationService';
 
 const BidsItem = () => {
   return (
@@ -20,7 +21,7 @@ const BidsItem = () => {
 
       <View style={styles.rowJustified}>
         <Text style={styles.date}>Bid Date: 04/9/22</Text>
-        <Pressable style={styles.contactBtn}>
+        <Pressable onPress={navigate('Chat')} style={styles.contactBtn}>
           <Text style={styles.contactText}>Contact</Text>
         </Pressable>
       </View>

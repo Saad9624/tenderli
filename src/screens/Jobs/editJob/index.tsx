@@ -16,10 +16,11 @@ import {
 } from '../../../components';
 import {images} from '../../../utils';
 import {NewInput} from '../../../common';
+import {globalContainer} from '../../../utils/contants';
 
 const EditPost = () => {
   return (
-    <SafeAreaView style={{flex: 1}}>
+    <SafeAreaView style={globalContainer}>
       <ProfileHeader saveBtn heading={'Edit Post'} />
       <ScrollView style={{flex: 1}}>
         <BreadCrumb h3 heading={'Add Media/Photos'} />
@@ -74,6 +75,7 @@ const EditPost = () => {
         <BreadCrumb h3 heading={'Documents'} />
         <NewInput
           pdf
+          showPdf
           header="Contract Agreement"
           placeHolder={'File must be in pdf, word etc. '}
         />

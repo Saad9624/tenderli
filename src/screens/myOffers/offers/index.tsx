@@ -4,10 +4,11 @@ import styles from './styles';
 import {BreadCrumb, HeaderSection, ProfileHeader} from '../../../components';
 import {MyJobItem} from '../../../listItems';
 import {images} from '../../../utils';
+import {globalContainer} from '../../../utils/contants';
 
 const MyJobs = () => {
   return (
-    <SafeAreaView>
+    <SafeAreaView style={globalContainer}>
       <ProfileHeader />
       <BreadCrumb h1 heading={'My Offers'} />
       {[images.myJob, images.myJob2].map(res => {

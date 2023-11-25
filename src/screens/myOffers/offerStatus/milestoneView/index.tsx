@@ -12,6 +12,7 @@ import {colors, fonts, images} from '../../../../utils';
 import fontSize from '../../../../utils/fontSize';
 import {ExtandableTab} from '../../../../common';
 import {Line} from '../../../../components';
+import {navigate} from '../../../../navigation/navigationService';
 
 const data = [
   {
@@ -47,10 +48,19 @@ const MilestoneView = () => {
             <Text style={styles.date}>{'Date :20/07/2023'}</Text>
           </View>
         </View>
-
-        <Pressable style={styles.dropDownArea}>
-          <Text style={styles.dropDownValue}>{'Completed'}</Text>
-        </Pressable>
+        {index == 1 ? (
+          <Pressable
+            onPress={navigate('Progress')}
+            style={styles.inProgressBtn}>
+            <Text style={[styles.dropDownValue, {color: 'black'}]}>
+              {'In progress'}
+            </Text>
+          </Pressable>
+        ) : (
+          <Pressable style={styles.dropDownArea}>
+            <Text style={styles.dropDownValue}>{'Completed'}</Text>
+          </Pressable>
+        )}
       </View>
     );
   };
@@ -133,6 +143,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 5,
     backgroundColor: 'black',
+    fontSize: fontSize.small,
+    fontFamily: fonts.regular,
+  },
+  inProgressBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 10,
+    flex: 0.5,
+    justifyContent: 'center',
+    borderRadius: 5,
+    borderColor: 'black',
+    borderWidth: 1,
     fontSize: fontSize.small,
     fontFamily: fonts.regular,
   },

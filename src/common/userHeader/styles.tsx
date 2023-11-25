@@ -18,6 +18,7 @@ export default StyleSheet.create({
     resizeMode: 'contain',
     borderRadius: 40,
     backgroundColor: 'black',
+    overflow: 'hidden',
   },
   imageContainer: {
     width: 80,
@@ -29,6 +30,7 @@ export default StyleSheet.create({
     borderWidth: 5,
     marginTop: -45,
     marginLeft: 15,
+    overflow: 'hidden',
   },
   nameSection: {
     justifyContent: 'space-between',

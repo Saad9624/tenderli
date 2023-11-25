@@ -1,5 +1,6 @@
 import {Dimensions, PixelRatio, Platform, StatusBar} from 'react-native';
 import images from './images';
+import colors from './colors';
 const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
 
 export const HEIGHT = Dimensions.get('window').height;
@@ -119,15 +120,17 @@ export const postData = [
     designation: 'Project Resource Manager |',
     companyname: 'CEE Solutions',
     monthAgo: '2 months ago',
+    logo: images.userSaad,
     description:
       'Prototyping in UX design involves creating simplified versions of digital products to mimic how they will work and feel.',
   },
   {
-    username: 'Saad Khaliq',
+    username: 'Company User',
     image: images.comunityimage,
     companyname: 'Cargo Line Technologies',
     text: 'Connect',
     monthAgo: '2 months ago',
+    logo: images.company,
     description:
       " We've got something special in store for you!Join our super cool Slack community .",
   },
@@ -255,3 +258,8 @@ export const onBoardingContent = [
     // image: images.on3
   },
 ];
+
+export const globalContainer = {
+  flex: 1,
+  backgroundColor: colors.backgroundColor,
+};

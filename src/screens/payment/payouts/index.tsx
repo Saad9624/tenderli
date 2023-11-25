@@ -1,18 +1,19 @@
 import React from 'react';
 import styles from './styles';
-import {SafeAreaView, Text, View, Image} from 'react-native';
+import {SafeAreaView, Text, View, Image, Pressable} from 'react-native';
 import {PaymentTitle, ProfileHeader} from '../../../components';
 import BreadCrum from '../../../components/breadCrumb';
 import {images} from '../../../utils';
 import {data} from './constant';
 import {FlatList} from 'react-native';
+import {navigate} from '../../../navigation/navigationService';
 
 const renderItem = ({item}) => {
   return (
-    <View style={styles.paymentView}>
+    <Pressable onPress={navigate(item.route)} style={styles.paymentView}>
       <Text style={styles.text}>{item.payments}</Text>
       <Image style={styles.arrow} source={images.chevronRight} />
-    </View>
+    </Pressable>
   );
 };
 

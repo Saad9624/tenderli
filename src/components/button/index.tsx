@@ -13,7 +13,8 @@ const Button = ({
   route,
 }) => {
   const navigation = useNavigation();
-  const handleOnPress = () => navigation.navigate(route);
+  const handleOnPress = () =>
+    route ? navigation.navigate(route) : alert('Coming Soon');
   return (
     <Pressable
       onPress={handleOnPress}

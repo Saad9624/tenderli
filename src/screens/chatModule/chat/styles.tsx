@@ -37,7 +37,7 @@ export default StyleSheet.create({
   bottomView: {
     flexDirection: 'row',
     alignItems: 'center',
-    bottom: 10,
+    bottom: 40,
     position: 'absolute',
     marginHorizontal: 20,
   },

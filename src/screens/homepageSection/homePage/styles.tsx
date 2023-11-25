@@ -10,6 +10,8 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignSelf: 'center',
     paddingTop: 10,
-    marginHorizontal: 10,
+    paddingHorizontal: 10,
+    borderBottomColor: colors.borderBottomColor,
+    borderBottomWidth: 2,
   },
 });

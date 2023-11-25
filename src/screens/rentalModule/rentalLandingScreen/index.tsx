@@ -23,6 +23,7 @@ const ProvidingStartScreen = () => {
       <FlatList data={data} renderItem={renderItem} />
 
       <Button
+        route={'UserServiceProvider'}
         backgroundColor={colors.blue}
         textColor={colors.white}
         text="Get Started"
@@ -69,7 +70,7 @@ export const TenderHeader = () => {
               <Image style={{width: 30, height: 30}} source={images.userSaad} />
             </View>
 
-            <Image style={styles.screen} source={images.screen} />
+            <Image style={styles.screen} source={images.onBoarding} />
           </View>
           <View
             style={{

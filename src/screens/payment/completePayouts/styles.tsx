@@ -5,7 +5,6 @@ import fontSize from '../../../utils/fontSize';
 export default StyleSheet.create({
   pageview: {
     backgroundColor: colors.white,
-    marginTop: 20,
   },
 
   row: {
