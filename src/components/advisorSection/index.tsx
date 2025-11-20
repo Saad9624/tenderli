@@ -7,51 +7,46 @@ import {BreadCrumb} from '..';
 
 export const data = [
   {
-    number: '17',
+    number: 'N/A',
     text: 'Reviews',
   },
   {
-    number: '4.94',
+    number: 'N/A',
     text: 'Rating',
     image: images.starblack,
   },
   {
-    number: '8',
+    number: 'N/A',
     text: 'Years Job',
   },
 ];
 
-const AdvistorSection = ({}) => {
-  const renderItem = ({item, index}) => {
-    return (
-      <View style={[styles.column, {borderRightWidth: index == 2 ? 0 : 1}]}>
-        <View style={styles.rewardview}>
-          <Text style={styles.number}>{item.number}</Text>
-          {index == 1 && (
-            <Image style={styles.reward} source={images.starblack} />
-          )}
-        </View>
-        <Text style={styles.subtext}>{item.text}</Text>
-      </View>
-    );
-  };
+const AdvistorSection = ({item}) => {
 
   return (
     <View style={styles.container}>
       <BreadCrumb heading="Meet the Advertiser" />
       <View style={styles.meetadviserView}>
-        <Image style={styles.meetadviserimage} source={images.adviser} />
-        <Text style={styles.marriot}>Marriot</Text>
+        <Image style={styles.meetadviserimage} source={{uri: item.userId.profileImage}} />
+        <Text style={styles.marriot}> {item?.userId.fullName}</Text>
         <View style={styles.rewardview}>
           <Image style={styles.reward} source={images.Reward} />
-          <Text style={styles.advisertext}>Advertiser</Text>
+          <Text style={styles.advisertext}>{item?.userId.jobTitle}</Text>
         </View>
       </View>
       <FlatList
         nestedScrollEnabled
         style={{marginTop: 30, alignSelf: 'center'}}
         data={data}
-        renderItem={renderItem}
+        renderItem={({item,index})=>(
+          <View style={[styles.column, {borderRightWidth: index == 2 ? 0 : 1}]}>
+        <View style={styles.rewardview}>
+          <Text style={styles.number}>{item.number}</Text>
+         
+        </View>
+        <Text style={styles.subtext}>{item.text}</Text>
+      </View>
+        )}
         numColumns={3}
       />
     </View>
@@ -91,8 +86,9 @@ const styles = StyleSheet.create({
   meetadviserimage: {
     height: 83,
     width: 83,
-    resizeMode: 'contain',
     marginTop: 10,
+    borderRadius: 40,
+    backgroundColor:'#f5f5f5'
   },
   marriot: {
     fontFamily: fonts.semiBold,

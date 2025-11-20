@@ -28,7 +28,7 @@ export default StyleSheet.create({
   imageadviser: {
     height: 39,
     width: 39,
-    resizeMode: 'contain',
+    borderRadius: 20,
   },
   meetadviserView: {
     alignSelf: 'center',
@@ -102,13 +102,20 @@ export default StyleSheet.create({
   },
   submit: {
     fontFamily: fonts.medium,
-    color: 'black',
+    color: 'rgba(113, 113, 113, 1)',
     fontSize: fontSize.small,
+    textDecorationLine:'underline'
   },
   date: {
     fontFamily: fonts.semiBold,
     color: '#717171',
     fontSize: fontSize.mini,
+    marginTop: 3,
+  },
+  price: {
+    fontFamily: fonts.extraBold,
+    color: colors.black,
+    fontSize: fontSize.large,
     marginTop: 3,
   },
   offerTxt: {

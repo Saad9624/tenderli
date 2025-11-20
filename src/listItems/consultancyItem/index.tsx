@@ -4,25 +4,24 @@ import styles from './styles';
 import {colors, images} from '../../utils';
 import {Rating} from 'react-native-ratings';
 
-const ConsultancyItem = ({item}) => {
+const ConsultancyItem = ({item,title,description,price,ratePerHour,image,phone}) => {
+  
   return (
     <View key={item} style={styles.itemContainer}>
-      <Image style={styles.card} source={item}></Image>
-      <View style={{width: '64%'}}>
-        <Text style={styles.role}>{'Property Advisor'}</Text>
+      <Image style={styles.card} source={{uri:image}}></Image>
+      <View style={{width: '60%'}}>
+        <Text style={styles.role}>{item?.serviceType.split('')}</Text>
         <Text numberOfLines={1} ellipsizeMode="tail" style={styles.hiringText}>
-          {'I will provide you Real state Agency '}
+          {title}
         </Text>
         <View style={styles.row}>
           <Text style={styles.detail}>
-            {
-              'Lorem Ipsum is simply dummy text of the printing and typesetting industry. '
-            }
+            {description}
           </Text>
         </View>
         <View style={[styles.row, {alignItems: 'center', marginTop: 5}]}>
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            <Rating
+            {/* <Rating
               type="custom"
               ratingColor={colors.black}
               ratingBackgroundColor="#D1D1D6"
@@ -30,12 +29,13 @@ const ConsultancyItem = ({item}) => {
               ratingCount={1}
               showRating={false}
               style={styles.rating}
-            />
-            <Text style={styles.locationText}>{'5.0 (13)'}</Text>
+            /> */}
+           <Text style={styles.price}>From $ {price}</Text>
           </View>
+      
           <View style={styles.priceView}>
-            <Text style={styles.price}>From $ 56.45</Text>
-            <Text style={styles.perMonth}>/ per month</Text>
+            <Text style={styles.price}>$ {ratePerHour}</Text>
+            <Text style={styles.perMonth}>/ per hour</Text>
           </View>
         </View>
       </View>

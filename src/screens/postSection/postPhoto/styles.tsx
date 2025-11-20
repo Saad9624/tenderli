@@ -41,7 +41,7 @@ export default StyleSheet.create({
     width: '32.3%',
     marginRight: 5,
     marginBottom: 5,
-    // flex: 1,
+    flex: 1,
   },
   itemtext: {
     fontFamily: fonts.medium,
@@ -100,5 +100,25 @@ export default StyleSheet.create({
     fontSize: fontSize.large,
     color: colors.black,
     paddingVertical: 10,
+  },
+  categoryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+  },
+  categoryTitle: {
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  subCategoryRow: {
+    marginVertical: 6,
+    marginLeft:10
+  },
+  subCategoryText: {
+    fontSize: 14,
+    color: 'gray',
   },
 });

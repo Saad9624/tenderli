@@ -5,30 +5,8 @@ import styles from './styles';
 import {colors, images} from '../../utils';
 import {Button} from '../../components';
 
-const ReviewSection = () => {
-  const renderItem = ({item}) => {
-    return (
-      <View style={styles.reviewDetail}>
-        <Text style={styles.detail} numberOfLines={3}>
-          {item.subdetails}
-        </Text>
-        <View style={styles.simpleRow}>
-          <Text style={styles.showMore}>Show more</Text>
-          <Image style={styles.showMoreBtn} source={images.DownArrowkey} />
-        </View>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
-          <Image style={styles.imageView} source={images.courtney} />
-          <View>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <Text style={styles.name}>{'Emma'}</Text>
-              <Image style={styles.logo} source={images.tLogo} />
-            </View>
-            <Text style={styles.date}>{'February 2023'}</Text>
-          </View>
-        </View>
-      </View>
-    );
-  };
+const ReviewSection = ({route}) => {
+ 
 
   return (
     <View>
@@ -49,6 +27,30 @@ const ReviewSection = () => {
         style={styles.btn}
         text="Show all 17 reviews"
       />
+    </View>
+  );
+};
+
+const renderItem = ({item}) => {
+  return (
+    <View style={styles.reviewDetail}>
+      <Text style={styles.detail} numberOfLines={3}>
+        {item.subdetails}
+      </Text>
+      <View style={styles.simpleRow}>
+        <Text style={styles.showMore}>Show more</Text>
+        <Image style={styles.showMoreBtn} source={images.DownArrowkey} />
+      </View>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <Image style={styles.imageView} source={images.courtney} />
+        <View>
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <Text style={styles.name}>{'Emma'}</Text>
+            <Image style={styles.logo} source={images.tLogo} />
+          </View>
+          <Text style={styles.date}>{'February 2023'}</Text>
+        </View>
+      </View>
     </View>
   );
 };

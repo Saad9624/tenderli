@@ -18,4 +18,35 @@ export default StyleSheet.create({
     height: 50,
     resizeMode: 'contain',
   },
+  dot: {
+    height: 10,
+    width: 10,
+    backgroundColor: 'grey',
+    marginHorizontal: 4,
+    borderRadius: 5,
+  },
+  activeDot: {
+    backgroundColor: 'white',
+    width: 10,
+    height: 10,
+    borderRadius:5
+  },
+  container: {
+    flexDirection: 'row',
+    alignSelf: 'center',
+    marginTop: 10,
+    position:'absolute',
+    bottom:20,
+    alignItems:'center'
+  },
+  fixedHeader: {
+    position: 'absolute',
+    top: 20,
+    left: 20,
+    right: 20,
+    zIndex: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
 });

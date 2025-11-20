@@ -1,12 +1,12 @@
 import {View, Text, Image, Pressable} from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import styles from './styles';
 import {images} from '../../../utils';
 import {mainCategoryArray} from '../../../utils/contants';
 import {BreadCrumb} from '../../../components';
 
-const MainCategory = () => {
-  const [items, setItems] = useState(mainCategoryArray);
+const MainCategory = ({data, getSelectedSubCategory}) => {
+  const [items, setItems] = useState([]);
 
   const handleItemPress = index => {
     const updatedItems = items.map((item, i) => ({
@@ -15,6 +15,18 @@ const MainCategory = () => {
     }));
     setItems(updatedItems);
   };
+  useEffect(() => {
+    if (data) {
+      setItems(data);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    const selectedItem = items.filter(item => item.isSelected);
+    if (selectedItem) {
+      getSelectedSubCategory(selectedItem);
+    }
+  }, [items]);
 
   return (
     <View style={styles.container}>
@@ -36,7 +48,7 @@ const MainCategory = () => {
                   res.isSelected ? images.categoryCheck : images.categoryUnCheck
                 }
               />
-              <Text style={styles.categoryName}>{res?.name}</Text>
+              <Text style={styles.categoryName}>{res?.rentalCategoryName}</Text>
             </View>
 
             <Image style={styles.catImage} source={res?.image} />

@@ -1,55 +1,71 @@
-import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import BreadCrum from '../../../../components/breadCrumb';
-import {SeeTranslation} from '../../../../components';
-import {colors, fonts, images} from '../../../../utils';
+import { SeeTranslation } from '../../../../components';
+import { colors, fonts, images } from '../../../../utils';
 import fontSize from '../../../../utils/fontSize';
-import {ExperienceItem, SimilarConsultants} from '../../../../common';
-import {HEIGHT} from '../../../../utils/contants';
+import { ExperienceItem, SimilarConsultants } from '../../../../common';
+import { HEIGHT } from '../../../../utils/contants';
 
-const About = () => {
+const About = ({ text, experiences, educations, talents }) => {
   return (
-    <ScrollView style={{flex: 1}}>
+    <ScrollView style={{ flex: 1 }}>
       <View style={styles.container}>
         <View style={styles.aboutSection}>
           <BreadCrum style={styles.breadCrumb} heading={'About Me'} />
-          <Text style={styles.desc}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has Read More
-          </Text>
-          <SeeTranslation />
+          <Text style={styles.desc}>{text}</Text>
+          {/* <SeeTranslation /> */}
         </View>
 
+     {experiences?.length ?
         <View style={styles.experienceSection}>
           <BreadCrum style={styles.breadCrumb} heading={'Experience'} />
-          {[1, 2, 3].map(res => (
-            <ExperienceItem />
+          {experiences?.map(res => (
+            <ExperienceItem
+              key={res?._id}
+              title={res?.title}
+              description={res?.company + " · " + res?.employmentType}
+              years={res?.startMonth + " " + res?.startYear + " - " + (res?.current ? 'Present' : (res?.endMonth + " " + res?.endYear))}
+              logo={res?.logoUrl}
+              location={res?.cityName + ", " + res?.countryName}
+              showLocation={true}
+
+            />
           ))}
-        </View>
+        </View>:null}
+      {educations?.length ?
         <View style={styles.educationSection}>
           <BreadCrum style={styles.breadCrumb} heading={'Education'} />
-          <ExperienceItem showLocation={false} showDuration />
-        </View>
+          {educations?.map(res => (
+            <ExperienceItem
+              key={res?._id}
+              title={res?.school}
+              description={res?.degree + " · " + res?.field}
+              years={res?.startYear + " - " + (res?.current ? 'Present' : res?.endMonth)}
+              logo={res?.logoUrl}
+              location={res?.cityName + ", " + res?.countryName}
+              showLocation={false}
+            />
+          ))}
+        </View>:null}
+       {talents?.length ?
         <View style={styles.educationSection}>
           <BreadCrum style={styles.breadCrumb} heading={'Talents'} />
-          {[1, 2].map(res => {
-            return (
-              <View style={styles.talentItem} key={res}>
-                <Image source={images.company} style={styles.badgeImage} />
-                <View>
-                  <Text style={styles.badge}>International Sales</Text>
-                  <Text style={styles.position}>Sales Lead at Vinncorp</Text>
-                </View>
-              </View>
-            );
-          })}
-        </View>
-        <View style={styles.reportView}>
+          {talents?.map(res => (
+            <ExperienceItem
+              key={res?._id}
+              title={res?.title}
+              description={res?.subtitle}
+              logo={res?.logoUrl}
+            />
+          ))}
+        </View>:null}
+        {/* <View style={styles.reportView}>
           <Image style={styles.report} source={images.report} />
           <Text style={styles.reportText}>Report</Text>
-        </View>
+        </View> */}
 
-        <SimilarConsultants heading="People you may know" />
+        {/* <SimilarConsultants heading="People you may know" /> */}
       </View>
     </ScrollView>
   );

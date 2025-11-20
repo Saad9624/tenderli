@@ -4,13 +4,16 @@ import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
   bottomSection: {
-    bottom: 40,
+    bottom: 0,
     position: 'absolute',
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
     alignItems: 'center',
+    backgroundColor: 'white',
+    paddingBottom: 40,
+    paddingTop: 10,
   },
   backText: {
     color: '#828282',
@@ -30,5 +33,6 @@ export default StyleSheet.create({
   },
   container: {
     flex: 1,
+    backgroundColor: 'white',
   },
 });

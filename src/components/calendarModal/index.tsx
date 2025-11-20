@@ -6,7 +6,7 @@ import {WIDTH} from '../../utils/contants';
 import Modal from 'react-native-modal';
 import {Calendar} from 'react-native-calendars';
 
-const index = ({visitbility, setVisibility, isService, title}) => {
+const index = ({visitbility, setVisibility, isService, title,onDayPress}) => {
   const [selected, setSelected] = useState('');
 
   const toggleModal = () => setVisibility(!visitbility);
@@ -57,7 +57,8 @@ const index = ({visitbility, setVisibility, isService, title}) => {
           }}
           style={{width: WIDTH / 1.2, marginTop: 20}}
           onDayPress={day => {
-            console.log('selected day', day);
+            onDayPress(day)
+            toggleModal()
           }}
         />
         <Pressable style={styles.nextBtn}>

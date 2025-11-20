@@ -11,4 +11,18 @@ export default StyleSheet.create({
     alignSelf: 'center',
     paddingTop: 10,
   },
+  separator:{
+    backgroundColor:colors.border,
+    width:'90%',
+    height:1,
+    alignSelf:'center',
+    marginVertical:10,
+    marginBottom:16
+  },
+  loadingView:{
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+    flex:1,
+  }
 });

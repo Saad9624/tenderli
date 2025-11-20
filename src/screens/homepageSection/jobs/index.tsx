@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './styles';
 import {
   Image,
@@ -8,52 +8,130 @@ import {
   Text,
   View,
 } from 'react-native';
-import {colors, fonts, images} from '../../../utils';
+import { colors, fonts, images } from '../../../utils';
 import HomePageHeader from '../../../components/searchBar';
 import Tab from '../../../components/tab';
 import HomeJobsPortal from '../../../components/homeJobsPortal';
-import {JobRequest, JobCategories, HiringItem} from '../../../components';
-import {data} from './constant';
-import {FlatList} from 'react-native';
+import { JobRequest, JobCategories, HiringItem, Loader } from '../../../components';
+import { data } from './constant';
+import { FlatList } from 'react-native';
 import fontSize from '../../../utils/fontSize';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
+import { getAllJobsByFilter, getSubCategories } from '../../../api/api';
+
 const Jobs = () => {
   const navigation = useNavigation();
+  const [jobType, setJobType] = useState('jobRequests');
+  const [isLoading, setLoading] = useState(false);
+  const [allJobs, setJobs] = useState(null);
+  const [subCategories, setSubCategories] = useState([]);
+  const [categoryId, setCategoryID] = useState('');
 
-  const renderItem = ({item}) => {
-    return (
-      <HiringItem
-        jobtitle={item.main}
-        detail={item.sub}
-        location={item.location}
-        date={item.date}
-        image={item.image}
-      />
-    );
-  };
+  useEffect(() => {
+    getSubCategoriesData('Job-requests', 'jobRequests')
+  }, [])
+
+  const getSubCategoriesData = async (category, jobType) => {
+    setLoading(true)
+    const result = await getSubCategories(category);
+    // console.log(`get Subcategories of ${jobType}`, result?.data?.categories?.length);
+
+    setLoading(false)
+    if (result?.data?.categories?.length) {
+      setSubCategories(result?.data?.categories);
+      if (result?.data?.categories?.length) {
+        getJob(jobType, result?.data?.categories[0]?._id);
+      }
+      else {
+        setJobs(null);
+
+      }
+    }
+
+  }
+
+  const getJob = async (jobType, categoryId) => {
+    setLoading(true)
+    const result = await getAllJobsByFilter(jobType, 10, '', categoryId);
+    console.log(jobType, result?.data?.jobs?.length);
+    setLoading(false)
+    if (result?.data?.jobs?.length) {
+      setJobs(result?.data?.jobs);
+    }
+    else {
+      setJobs(null)
+    }
+  }
 
   const handleOnMap = () => navigation.navigate('Maps');
+
   return (
     <SafeAreaView style={styles.pageView}>
-      <HomeJobsPortal />
-      <JobCategories />
+      <HomeJobsPortal
+        getSelectedTab={(e) => {
+          if (e?.jobs == "Job Requests") {
+            getSubCategoriesData('Job-requests', 'jobRequests')
+            setJobType('jobRequests')
+            setJobs(null)
+            setSubCategories([])
 
-      <JobRequest mainText="Job Requests" subText="07 Sub-Categories" />
-
-      <FlatList
-        contentContainerStyle={{paddingBottom: 100}}
-        style={{zIndex: -121323}}
-        data={data}
-        renderItem={renderItem}
+          }
+          else if (e?.jobs == "Rental Requests") {
+            getSubCategoriesData('Rental-requests', 'rentalRequests')
+            setJobType('rentalRequests')
+            setJobs(null)
+            setSubCategories([])
+          }
+          else {
+            getSubCategoriesData('Purchase-requests', 'purchaseRequests')
+            setJobType('purchaseRequests')
+            setJobs(null)
+            setSubCategories([])
+          }
+        }}
       />
-      <MapSection onPress={handleOnMap} />
+
+      <JobCategories
+        selectedCategoryId={categoryId}
+        data={subCategories}
+        getSelectedCategory={e => {
+          console.log("");
+
+          getJob(jobType, e?._id);
+        }}
+      />
+
+      {/* <JobRequest mainText="Job Requests" subText="07 Sub-Categories" /> */}
+      {isLoading ? <Loader /> :
+        <>
+          {!allJobs?.length ? <View style={styles.noJobsView}>
+            <Text style={styles.noJobs}>No Jobs found</Text>
+          </View> :
+            <FlatList
+              contentContainerStyle={{ paddingBottom: 100 }}
+              style={{ zIndex: -121323 }}
+              data={allJobs}
+              renderItem={({ item }) => (
+                <HiringItem
+                  jobtitle={item.jobName}
+                  detail={item.description}
+                  location={item?.location}
+                  date={item.date}
+                  image={item?.displayImages[0]?.url}
+                  item={item}
+                />
+              )}
+            />}
+        </>
+      }
+      {/* <MapSection onPress={handleOnMap} /> */}
     </SafeAreaView>
   );
 };
 
 export default Jobs;
 
-const MapSection = ({onPress}) => {
+const MapSection = ({ onPress }) => {
   return (
     <Pressable
       onPress={onPress}
@@ -78,7 +156,7 @@ const MapSection = ({onPress}) => {
         }}>
         Map
       </Text>
-      <Image source={images.mapSection} style={{width: 20, height: 20}} />
+      <Image source={images.mapSection} style={{ width: 20, height: 20 }} />
     </Pressable>
   );
 };

@@ -9,7 +9,7 @@ import {
   ImageBackground,
   Pressable,
 } from 'react-native';
-import {images} from '../../../utils';
+import {colors, images} from '../../../utils';
 import {
   AdvisorSection,
   CalendarModal,
@@ -21,32 +21,37 @@ import {
 import InformationTab from './informationTab';
 import DocumentTab from './documentTab';
 import {useNavigation} from '@react-navigation/native';
-const JobInformation = () => {
+import moment from 'moment';
+
+const JobInformation = ({route}) => {
   const [visitbility, setVisibility] = useState(false);
   const onSelectDate = () => setVisibility(!visitbility);
   const navigation = useNavigation();
+  const {item} = route?.params; 
 
   const handleRoute = route => (e: any) => navigation.navigate(route);
 
+  const price = (item?.basePriceCurrencyCode || item?.pricing[0]?.currencyCode || '$') + " "+ (item?.basePrice || item.pricing[0]?.hourlyRate || '0')
+  
   return (
     <SafeAreaView style={styles.pageView}>
       <ScrollView style={{marginBottom: 60}}>
-        <ImageHeader />
-        <HeaderSection
+        <ImageHeader item={item} />
+        <HeaderSection 
           data={{
-            heading: 'Looking for an Engineer',
-            detail:
-              'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+            heading: item.jobName ? item?.jobName : item?.onlineConsultancyForm[0]?.serviceTitle,
+            detail: item.description ? item?.description : item?.onlineConsultancyForm[0]?.description,
+            price
           }}
         />
         <View style={styles.row}>
           <Text style={styles.jobpostView}>
-            Job in a Pharma Company is posted{'\n'}by
-            <Text style={styles.jobPoster}> Marriot James</Text>
+            Job posted{'\n'}by 
+            <Text style={styles.jobPoster}>{" "+item?.userId.fullName}</Text>
           </Text>
-          <Image style={styles.imageadviser} source={images.adviser} />
+          <Image style={styles.imageadviser} source={{uri: item.userId.profileImage}} />
         </View>
-        <AdvisorSection />
+        <AdvisorSection item ={item}/>
         <CustomTabs
           data={[
             {
@@ -62,22 +67,37 @@ const JobInformation = () => {
               isSelected: false,
             },
           ]}
-          informationTab={<InformationTab />}
-          documentTab={<DocumentTab />}
+          informationTab={<InformationTab
+            showCancellationPolicy={item?.isService}
+            showMessageBtn={item?.isService}
+            item ={item}/>}
+          documentTab={<DocumentTab item = {item} />}
         />
-        <TenderSecureView />
+     {!item?.isService &&   <TenderSecureView />}
       </ScrollView>
 
-      <View style={styles.offerView}>
+    {!item?.isService &&  
+    <View style={styles.offerView}>
         <Pressable onPress={onSelectDate}>
           <Text style={styles.submit}>Submit Before:</Text>
-          <Text style={styles.date}>01 - 05 Sep</Text>
+          <Text style={styles.date}>{moment(item?.deadlineOfBidding).format('DD-MM-YYYY')}</Text>
         </Pressable>
 
         <Pressable onPress={handleRoute('MakingOffer')} style={styles.offerBtn}>
           <Text style={styles.offerTxt}>Make an offer</Text>
         </Pressable>
-      </View>
+      </View>}
+      {item?.isService &&  
+    <View style={styles.offerView}>
+        <Pressable onPress={onSelectDate}>
+          <Text style={styles.submit}>Price:</Text>
+          <Text style={styles.price}>{price}</Text>
+        </Pressable>
+
+        <Pressable onPress={handleRoute('MakingOffer')} style={[styles.offerBtn,{backgroundColor:colors.black}]}>
+          <Text style={styles.offerTxt}>Show Dates</Text>
+        </Pressable>
+      </View>}
       <CalendarModal
         title={'Calendar'}
         setVisibility={setVisibility}

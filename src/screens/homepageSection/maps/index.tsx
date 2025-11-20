@@ -16,7 +16,7 @@ import {
   ActiveJobTab,
   SearchBar,
 } from '../../../components';
-import MapView, {Marker} from 'react-native-maps';
+// import MapView, {Marker} from 'react-native-maps';
 
 const Maps = () => {
   const [selectedMarker, setSelectedMarker] = useState(null);
@@ -103,7 +103,7 @@ const Maps = () => {
           image={images.Frame}
         /> */}
       <HomeJobsPortal />
-      <MapView
+      {/* <MapView
         customMapStyle={customMapStyle}
         style={{flex: 1}}
         initialRegion={{
@@ -117,7 +117,7 @@ const Maps = () => {
             <PopupComponent data={popup} />
           </Marker>
         ))}
-      </MapView>
+      </MapView> */}
 
       {/* <MapView
           style={{flex: 1}}

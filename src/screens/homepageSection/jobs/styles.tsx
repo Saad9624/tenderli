@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {colors} from '../../../utils';
+import {colors, fonts} from '../../../utils';
 
 export default StyleSheet.create({
   pageView: {
@@ -11,4 +11,14 @@ export default StyleSheet.create({
     alignSelf: 'center',
     paddingTop: 10,
   },
+  noJobsView:{
+    flex:1,
+    alignItems:'center',
+    justifyContent:'center'
+  },
+  noJobs:{
+    fontFamily:fonts.regular,
+    fontSize:18,
+    marginTop:-15
+  }
 });

@@ -28,6 +28,11 @@ export default StyleSheet.create({
     width: 24,
     resizeMode: 'contain',
   },
+  pickedImagea: {
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
+  },
   add: {
     fontFamily: fonts.medium,
     fontSize: 10,

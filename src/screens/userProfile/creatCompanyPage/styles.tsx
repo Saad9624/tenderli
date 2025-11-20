@@ -87,4 +87,29 @@ export default StyleSheet.create({
     fontSize: fontSize.medium,
     marginVertical: 25,
   },
+  banner:{
+    width:'90%',
+    alignSelf:'center',
+    height:150,
+    borderRadius:10,
+    alignItems:'center',
+    justifyContent:'center',
+    borderColor:colors.borderColor,
+    borderWidth:2
+
+  },
+  camera:{
+    width:20,
+    height:20,
+    resizeMode:'contain',
+  },
+  cameraIcon:{
+    position:'absolute',
+    right:20,
+    bottom:20,
+    borderColor:colors.blue,
+    borderWidth:1,
+    padding:5,
+    borderRadius:20
+  }
 });

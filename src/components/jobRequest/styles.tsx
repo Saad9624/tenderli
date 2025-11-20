@@ -77,6 +77,7 @@ export default StyleSheet.create({
     shadowRadius: 3.84,
     elevation: 5,
     paddingBottom: 15,
+    borderRadius:10
   },
   helpCircle: {
     width: 20,

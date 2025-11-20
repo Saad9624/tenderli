@@ -1,5 +1,5 @@
-import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../../utils';
+import { StyleSheet } from 'react-native';
+import { colors, fonts } from '../../../utils';
 import fontSize from '../../../utils/fontSize';
 
 export default StyleSheet.create({
@@ -20,8 +20,8 @@ export default StyleSheet.create({
   },
 
   camera: {
-    height: 24,
-    width: 24,
+    height: 20,
+    width: 20,
     resizeMode: 'contain',
     tintColor: colors.blue,
   },
@@ -135,4 +135,26 @@ export default StyleSheet.create({
     color: colors.gray,
     lineHeight: 30,
   },
+  galleryImage: {
+    flex: 1,
+  },
+  imageView: {
+    height: 200,
+    borderRadius:10,
+    flex:1,
+    overflow:'hidden'
+  },
+  gallery: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginHorizontal:20,
+    marginVertical:20,
+    height: 195,
+    width: '90%',
+    borderColor: colors.box,
+    borderRadius: 8,
+    borderWidth:1,
+    
+  }
 });

@@ -37,3 +37,4 @@ export {default as CardDetials} from './cardetails';
 export {default as TransactionHistoryBar} from './transactionhistorybar';
 export {default as LocationTabBar} from './locationTabBar';
 export {default as ShadowLine} from './shadowLine';
+export {default as Loader} from './loader';

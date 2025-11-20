@@ -1,10 +1,10 @@
 import React, {useState} from 'react';
-import {View, Text, Image, Pressable} from 'react-native';
+import {View, Text, Image, Pressable, ScrollView} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 import Modal from 'react-native-modal';
 
-const JobRequest = ({mainText, subText}) => {
+const JobRequest = ({mainText, subText, data}) => {
   const [isShareModal, setModalShare] = useState(false);
   const [dropdown, setVisilitiy] = useState(false);
 
@@ -14,7 +14,7 @@ const JobRequest = ({mainText, subText}) => {
   };
 
   return (
-    <View>
+    <View style={{zIndex: 10000}}>
       <View style={styles.jobrequestView}>
         <View style={{alignItems: 'flex-start'}}>
           <Text style={styles.jobrequesttext}>{mainText}</Text>
@@ -31,7 +31,22 @@ const JobRequest = ({mainText, subText}) => {
             <Text>Choose Sub-Categories</Text>
             <Image source={images.helpcircle} style={styles.helpCircle} />
           </View>
-          {[
+          <ScrollView style={{maxHeight:160}}>
+          {data?.map(res => {
+            return (
+              <View key={res?._id} style={styles.categoryRow}>
+                <Text style={styles.categoryText}>
+                  {res.rentalCategoryName}
+                </Text>
+                <Pressable onPress={toggleModal} style={styles.followBtn}>
+                  <Text style={styles.followText}>Follow</Text>
+                </Pressable>
+              </View>
+            );
+          })}
+          </ScrollView>
+         
+          {/* {[
             'Sub Category 1',
             'Sub Category 2',
             'Sub Category 3',
@@ -46,7 +61,7 @@ const JobRequest = ({mainText, subText}) => {
                 </Pressable>
               </View>
             );
-          })}
+          })} */}
         </View>
       )}
       <Modal

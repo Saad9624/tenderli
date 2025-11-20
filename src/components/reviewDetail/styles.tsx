@@ -7,11 +7,14 @@ export default StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 20,
     marginTop: 15,
+ 
   },
   imageView: {
     height: 36,
     width: 36,
     resizeMode: 'contain',
+    borderRadius: 36/2 ,
+    backgroundColor: 'black'
   },
   name: {
     fontFamily: fonts.medium,
@@ -50,8 +53,10 @@ export default StyleSheet.create({
   langview: {
     flexDirection: 'row',
     paddingHorizontal: 20,
-    borderBottomColor: colors.borderGray,
-    borderBottomWidth: 1,
     paddingBottom: 20,
   },
+  container:{
+    borderBottomColor: colors.borderGray,
+    borderBottomWidth: 1,
+  }
 });

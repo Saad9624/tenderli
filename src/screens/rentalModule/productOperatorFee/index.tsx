@@ -1,14 +1,18 @@
 import {View, Text, FlatList, Pressable, Image} from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import styles from './styles';
 import {BreadCrumb} from '../../../components';
 import {operatorFee} from '../../../utils/contants';
 import {colors} from '../../../utils';
+import {useDispatch} from 'react-redux';
+import {updateRentalModule} from '../../../container/counterSlice';
 
 const OperatorFee = () => {
   const [items, setItems] = useState(operatorFee);
+  const dispatch = useDispatch();
 
-  const handleItemPress = index => {
+  const handleItemPress = (item, index) => {
+    dispatch(updateRentalModule({rentalDuration: item.value}));
     const updatedItems = items.map((item, i) => ({
       ...item,
       isSelected: i === index ? !item.isSelected : false, // Toggle only for the pressed item, unselect others
@@ -31,7 +35,7 @@ const OperatorFee = () => {
         style={{flex: 1}}
         renderItem={({item, index}) => (
           <Pressable
-            onPress={() => handleItemPress(index)}
+            onPress={() => handleItemPress(item, index)}
             key={index}
             style={[
               styles.categoryBox,

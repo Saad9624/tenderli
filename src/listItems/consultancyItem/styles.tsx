@@ -5,7 +5,7 @@ import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   card: {
-    width: '23%',
+    width: '30%',
     alignSelf: 'center',
     borderRadius: 5,
     backgroundColor: '#f5f5f5',
@@ -24,6 +24,7 @@ export default StyleSheet.create({
     fontFamily: fonts.extraBold,
     fontSize: fontSize.mini,
     color: '#828282',
+    textTransform:'capitalize'
   },
   detail: {
     fontFamily: fonts.light,

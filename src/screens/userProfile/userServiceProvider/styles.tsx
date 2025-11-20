@@ -22,6 +22,10 @@ export default StyleSheet.create({
   nextBtn: {
     backgroundColor: 'black',
     borderRadius: 5,
+    // width: 160,
+    alignSelf: 'flex-end',
+    marginHorizontal: 20,
+    marginTop: 20,
   },
   nextText: {
     padding: 12,

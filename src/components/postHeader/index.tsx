@@ -4,7 +4,7 @@ import styles from './styles';
 import {images} from '../../utils';
 import {goBack} from '../../navigation/navigationService';
 
-const PostHeader = ({backgroundColor, bordercolor, textcolor}) => {
+const PostHeader = ({backgroundColor, bordercolor, textcolor,onPostPress}) => {
   return (
     <View style={styles.headerview}>
       <Pressable onPress={goBack} style={styles.row}>
@@ -12,7 +12,8 @@ const PostHeader = ({backgroundColor, bordercolor, textcolor}) => {
         <Image style={styles.postuser} source={images.postuserimage} />
       </Pressable>
 
-      <View
+      <Pressable
+      onPress={onPostPress}
         style={[
           styles.tabview,
           {
@@ -29,7 +30,7 @@ const PostHeader = ({backgroundColor, bordercolor, textcolor}) => {
           ]}>
           Post
         </Text>
-      </View>
+      </Pressable>
     </View>
   );
 };

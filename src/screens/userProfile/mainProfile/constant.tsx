@@ -11,6 +11,11 @@ export const data = [
     route: 'ProvidingStartScreen',
   },
   {
+    profile: 'Rental Module',
+    details: 'Explore Different Rentals',
+    route: 'RentalSection',
+  },
+  {
     profile: 'My Job Posting',
     details: 'View the list of your all posted jobs.',
     route: 'MyJobs',
@@ -34,6 +39,16 @@ export const data = [
     profile: 'Become a Premium Member',
     details: 'Purchase premium plan for users',
     route: 'BecomeMember',
+  },
+  {
+    profile: 'Rental Listings',
+    details: 'Purchase premium plan for users',
+    route: 'MyRentals',
+  },
+  {
+    profile: 'Service Listings',
+    details: 'Purchase premium plan for users',
+    route: 'MyServicesListing',
   },
 ];
 export const settings = [

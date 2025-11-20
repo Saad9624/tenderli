@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.semiBold,
     fontSize: fontSize.large,
     color: colors.darkgrey,
+    textTransform:'capitalize'
   },
   detail: {
     fontFamily: fonts.regular,

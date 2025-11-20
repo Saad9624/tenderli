@@ -4,12 +4,15 @@ import styles from './styles';
 import {images} from '../../../utils';
 import {ActiveDot, DeActiveDot} from '../../../components/dots';
 import {onBoardingContent} from '../../../utils/contants';
+import { useSelector } from 'react-redux';
 
 const OnBoarding = ({navigation}) => {
   const [scrollValue, setScrollVue] = useState(1);
   const [user, setUser] = useState(null);
   const flatList = useRef(null);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(0); 
+ 
+  
 
   const renderItem = ({item}) => {
     return (

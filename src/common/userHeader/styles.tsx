@@ -4,13 +4,12 @@ import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   headerBackground: {
-    height: 100,
+    height: 140,
     alignSelf: 'center',
     borderRadius: 10,
     width: '100%',
-    backgroundColor: 'red',
-    marginTop: 20,
-    resizeMode: 'cover',
+    backgroundColor: 'black',
+    resizeMode: 'stretch',
   },
   userImage: {
     width: 70,
@@ -19,6 +18,20 @@ export default StyleSheet.create({
     borderRadius: 40,
     backgroundColor: 'black',
     overflow: 'hidden',
+  },
+  letterInitial: {
+    width: 70,
+    height: 70,
+    borderRadius: 40,
+    backgroundColor: colors.blue,
+    alignItems:'center',
+    justifyContent:'center'
+  },
+  letter:{
+    color:'white',
+    fontFamily:fonts.bold,
+    zIndex:9999,
+    fontSize:24
   },
   imageContainer: {
     width: 80,
@@ -44,6 +57,7 @@ export default StyleSheet.create({
     color: 'black',
     fontFamily: fonts.semiBold,
     fontSize: fontSize.medium,
+    textTransform:'capitalize'
   },
   level: {
     marginLeft: 10,
@@ -86,6 +100,7 @@ export default StyleSheet.create({
     color: colors.blue,
     fontFamily: fonts.bold,
     fontSize: fontSize.small,
+    textTransform:'capitalize'
   },
   followText: {
     padding: 5,

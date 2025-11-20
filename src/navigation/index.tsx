@@ -46,6 +46,10 @@ import {
   ViewUserDetail,
   CompanyDetail,
   PostDetails,
+  ServicePostDetail,
+  RentalSection,
+  MyRentals,
+  MyServicesListing,
 } from '../screens';
 const Stack = createNativeStackNavigator();
 import BottomNavigation from './bottomNavigation';
@@ -75,6 +79,9 @@ function App() {
         <Stack.Screen name="Maps" component={Maps} />
         <Stack.Screen name="JobsDetail" component={JobsInformation} />
         <Stack.Screen name="CreatCompanyPage" component={CreatCompanyPage} />
+        <Stack.Screen name="RentalSection" component={RentalSection} />
+        <Stack.Screen name="MyRentals" component={MyRentals} />
+        <Stack.Screen name="MyServicesListing" component={MyServicesListing} />
         <Stack.Screen
           name="UserServiceProvider"
           component={UserServiceProvider}
@@ -126,6 +133,10 @@ function App() {
             animation: 'slide_from_bottom',
           }}>
           <Stack.Screen name="Reviews" component={Reviews} />
+          <Stack.Screen
+            name="ServicePostDetail"
+            component={ServicePostDetail}
+          />
           <Stack.Screen name="QuestionAsking" component={QuestionAsking} />
           <Stack.Screen name="MakingOffer" component={MakingOffer} />
           <Stack.Screen name="Chat" component={Chat} />

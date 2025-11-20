@@ -11,45 +11,39 @@ import {
 } from '../../../../common';
 import {HEIGHT} from '../../../../utils/contants';
 
-const About = () => {
+const About = ({text,awards,companySize}) => {
   return (
     <ScrollView style={{flex: 1}}>
       <View style={styles.container}>
         <View style={styles.aboutSection}>
           <BreadCrum style={styles.breadCrumb} heading={'About Me'} />
-          <Text style={styles.desc}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry. Lorem Ipsum has Read More
-          </Text>
-          <SeeTranslation />
+          <Text style={styles.desc}>{text}</Text>
+          {/* <SeeTranslation /> */}
         </View>
 
         <View style={styles.experienceSection}>
-          <BreadCrum style={styles.breadCrumb} heading={'Products'} />
-          <View>
+          <BreadCrum style={styles.breadCrumb} heading={'Awards'} />
+        {awards?.map((res)=>(
             <View style={styles.productView}>
-              <Image source={images.prodcut} style={styles.productImage} />
+              <Image source={{uri:res?.logoUrl}} style={styles.productImage} />
               <View>
-                <Text style={styles.productName}>Xpress Financial Suite</Text>
-                <Text style={styles.productFunction}>Chat bot service</Text>
+                <Text style={styles.productName}>{res?.title}</Text>
+                <Text style={styles.productFunction}>{res?.subtitle}</Text>
+                <Text style={styles.productDetail}>{res?.startYear + " - " + res?.endYear} </Text>
               </View>
-            </View>
-            <Text style={styles.productDetail}>
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry's standard dummy text
-              ever since Read More
-            </Text>
           </View>
+        ))}
+          
         </View>
-        <View style={styles.educationSection}>
+        {/* <View style={styles.educationSection}>
           <Certificate style={styles.certifcate} />
-        </View>
+        </View> */}
         <View style={styles.educationSection}>
           <BreadCrum style={styles.breadCrumb} heading={'Company Size'} />
-          <Text style={styles.companySize}>150 - 200 Employees</Text>
+          <Text style={styles.companySize}>{companySize} Employees</Text>
         </View>
 
-        <SimilarConsultants heading="Companies you may follow" />
+        {/* <SimilarConsultants heading="Companies you may follow" /> */}
       </View>
     </ScrollView>
   );
@@ -71,7 +65,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     padding: 10,
-    marginVertical: 10,
     paddingHorizontal: 15,
   },
   educationSection: {
@@ -79,16 +72,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 10,
     padding: 10,
-    marginVertical: 10,
     paddingHorizontal: 15,
   },
   container: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
     flex: 1,
   },
   breadCrumb: {
     paddingVertical: 0,
-    paddingTop: 5,
     paddingHorizontal: 0,
   },
   desc: {
@@ -137,10 +128,11 @@ const styles = StyleSheet.create({
     marginStart: 3,
   },
   productImage: {
-    width: '50%',
-    height: 100,
+    width:60,
+    height: 60,
     resizeMode: 'stretch',
     marginRight: 10,
+    borderRadius:50
   },
   productName: {
     fontFamily: fonts.bold,
@@ -164,6 +156,9 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     marginTop: 20,
     marginVertical: 10,
+    borderBottomColor:colors.borderGray,
+    borderBottomWidth:1,
+    paddingBottom:15
   },
   certifcate: {
     borderTopWidth: 0,

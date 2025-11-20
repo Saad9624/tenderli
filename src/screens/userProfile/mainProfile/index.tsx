@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import styles from './styles';
 import {
   SafeAreaView,
@@ -13,8 +13,15 @@ import {data, settings, support, legal} from './constant';
 import {FlatList} from 'react-native';
 import BreadCrum from '../../../components/breadCrumb';
 import {Button} from '../../../components';
+import {useDispatch, useSelector} from 'react-redux';
+import {USER, emptyRentalModule} from '../../../container/counterSlice';
+import {useIsFocused} from '@react-navigation/native';
 
 const MainProfile = ({navigation}) => {
+  const user = useSelector(USER);
+  const dispatch = useDispatch();
+  const isFocused = useIsFocused();
+
   const renderSetting = ({item}) => {
     return (
       <Pressable
@@ -38,7 +45,9 @@ const MainProfile = ({navigation}) => {
   };
 
   const navigate = route => e => navigation.navigate(route);
-
+  useEffect(() => {
+    dispatch(emptyRentalModule(null));
+  }, [isFocused]);
   return (
     <SafeAreaView style={styles.pageView}>
       <View style={styles.headerview}>
@@ -53,10 +62,10 @@ const MainProfile = ({navigation}) => {
         <View style={styles.rowview}>
           <View style={styles.row}>
             <View style={styles.circleJ}>
-              <Text style={styles.jText}>J</Text>
+              <Text style={styles.jText}>{user?.fullName?.charAt(0)}</Text>
             </View>
             <Pressable onPress={navigate('MyProfile')} style={styles.column}>
-              <Text style={styles.user}>John Daliey</Text>
+              <Text style={styles.user}>{user?.fullName}</Text>
               <Text style={styles.profile}>Show Profile</Text>
             </Pressable>
           </View>
@@ -83,6 +92,7 @@ const MainProfile = ({navigation}) => {
           textColor={colors.black}
         />
         <Button
+          route={'Login'}
           text="Log out"
           borderColor={colors.black}
           textColor={colors.white}

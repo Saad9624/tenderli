@@ -1,32 +1,49 @@
-import React, {useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './styles';
-import {SafeAreaView, ScrollView, View} from 'react-native';
-import {colors, images} from '../../../utils';
+import { SafeAreaView, ScrollView, View } from 'react-native';
+import { colors, images } from '../../../utils';
 import Tab from '../../../components/tab';
 import PostItem from '../../../components/postItem';
 import SearchBar from '../../../components/searchBar';
-import {data} from './constant';
-import {FlatList} from 'react-native';
+import { data } from './constant';
+import { FlatList } from 'react-native';
 import Jobs from '../jobs';
-import {postData} from '../../../utils/contants';
+import { postData } from '../../../utils/contants';
+import { getAllStreams, getConnectionsRequests } from '../../../api/api';
+import { Loader } from '../../../components';
+import { useIsFocused } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
+import { setConnectionList } from '../../../container/counterSlice';
 
 const HomePage = () => {
   const [tab, setTab] = useState(0);
+  const [allStreams, setStream] = useState(null);
+  const [isLoading, setLoading] = useState(true);
+  const isFocused = useIsFocused();
+  const { token } = useSelector(state => state.CounterReducer);
+  const { connectionList } = useSelector(state => state.CounterReducer);
+  const dispatch = useDispatch();
 
-  const renderItem = ({item, index}) => {
-    return (
-      <PostItem
-        index={index}
-        item={item}
-        username={item.username}
-        designation={item.designation}
-        companyname={item.companyname}
-        description={item.description}
-        image={item.image}
-        connect={item.text}
-      />
-    );
-  };
+  useEffect(() => {
+    const getData = async () => {
+      const result = await getAllStreams();
+      setLoading(false)
+      if (result?.data?.success) {
+        setStream(result?.data?.tweets)
+      }
+    }
+
+    getData()
+    getAllConnectionsRequest()
+  }, [isFocused])
+
+  const getAllConnectionsRequest = async () => {
+    const result = await getConnectionsRequests(token);
+    setLoading(false)
+    if (result?.data?.success) {
+      dispatch(setConnectionList(result?.data?.connections))
+    }
+  }
 
   const onPressTab = val => (e: any) => setTab(val);
   return (
@@ -58,15 +75,29 @@ const HomePage = () => {
         />
       </View>
 
-      {tab == 0 ? (
-        <FlatList
-          contentContainerStyle={{paddingBottom: 100}}
-          data={postData}
-          renderItem={renderItem}
-        />
-      ) : (
-        <Jobs />
-      )}
+      {tab == 0 ? <View>
+        {isLoading ? <Loader /> :
+          <FlatList
+            contentContainerStyle={{ paddingBottom: 300 }}
+            data={allStreams}
+            renderItem={({ item, index }) => (
+              <PostItem
+                showLikesAndComment={true}
+                fetchAllConnections={getAllConnectionsRequest}
+                index={index}
+                showRequestStatus={!item?.isCompany}
+                item={item}
+                username={item?.isCompany ? item?.user?.companyName : item.user?.fullName || '-'}
+                designation={item?.isCompany ? '' : item?.user?.jobTitle}
+                companyname={item?.isCompany ? '' : item?.user?.companyName}
+                description={item.text}
+                image={item?.isCompany ? item?.author?.image : item?.user?.profileImage}
+                connect={'Connect'}
+              />
+            )}
+          />}
+      </View> :
+        <Jobs />}
     </SafeAreaView>
   );
 };

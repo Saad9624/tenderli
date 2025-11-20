@@ -1,5 +1,5 @@
-import {FlatList, Image, Pressable, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import { FlatList, Image, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
 import BreadCrum from '../../../components/breadCrumb';
 import {
   Button,
@@ -7,31 +7,41 @@ import {
   ReviewDetail,
   SeeTranslation,
 } from '../../../components';
-import {colors, fonts, images} from '../../../utils';
+import { colors, fonts, images } from '../../../utils';
 import fontSize from '../../../utils/fontSize';
-import {WIDTH} from '../../../utils/contants';
-import {ReviewSection} from '../../../common';
-import {useNavigation} from '@react-navigation/native';
+import { WIDTH } from '../../../utils/contants';
+import { ReviewSection, Spacer } from '../../../common';
+import { useNavigation } from '@react-navigation/native';
+import moment from 'moment';
 
-const InformationTab = ({showMessageBtn, isServiceDetail}) => {
+const InformationTab = ({ showMessageBtn, isServiceDetail, item,showCancellationPolicy,showCityAndCountry }) => {
   const navigation = useNavigation();
-
+  const [showMore, setShowMore] = useState(false);
   const onPressQuestion = () => navigation.navigate('QuestionAsking');
+
+  
   return (
     <View style={styles.tabContainer}>
-      <BreadCrum style={{paddingHorizontal: 0}} heading={'About this Job'} />
-      <Text style={styles.desc}>
-        Lorem Ipsum is simply dummy text of the printing and typesetting
-        industry. Lorem Ipsum has been the industry's standard dummy text ever
-        since the 1500s, It has survived not only five centuries, but also the
-        leap into electronic typesetting, remaining essentially unchanged. It
-        was popularised in the 1960s with the
-      </Text>
+      <BreadCrum style={{ paddingHorizontal: 0 }} 
+      heading={'About this Job'} />
+       {item?.description ? (
+        <View style={{marginBottom:16}}>
+          <Text
+            style={styles.desc}
+            numberOfLines={showMore ? undefined : 3}
+          >
+            {item?.description || 'N/A'}
+          </Text>
 
-      <View style={styles.rowJustified}>
-        <Text style={styles.readMore}>Read More</Text>
-        <SeeTranslation />
-      </View>
+          {item?.description.length > 100 && ( // Show toggle only if text is long enough
+            <TouchableOpacity style={styles.rowJustified} onPress={() => setShowMore(!showMore)}>
+              <Text style={styles.readMore}>
+                {showMore ? 'Show less' : 'Show more'}
+              </Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      ) : null}
 
       <View style={styles.simpleRow}>
         <Pressable style={styles.collapseBtn}>
@@ -43,21 +53,24 @@ const InformationTab = ({showMessageBtn, isServiceDetail}) => {
           </Pressable>
         ) : (
           <Pressable onPress={onPressQuestion} style={styles.askBtn}>
-            <Text style={styles.askText}>Ask a Question to Advertiser</Text>
+            <Text style={styles.askText}>{'Ask a Question to Advertiser'}</Text>
           </Pressable>
         )}
       </View>
 
-      {!isServiceDetail && (
+      {!item.isService && (
         <View style={styles.deadLine}>
-          <Text style={styles.h1}>Tender Deadline</Text>
-          <Text style={styles.h2}>01 - 05 Sep</Text>
+          <Text style={styles.h1}>Tender Deadline </Text>
+          <Text style={styles.h2}>
+            {moment(item?.deadlineOfBidding).format('MMM DD, YYYY')}
+          </Text>
         </View>
       )}
-      {!isServiceDetail && (
+      {showCityAndCountry && (
         <View style={styles.deadLine}>
           <Text style={styles.h1}>Country & City </Text>
-          <Text style={styles.h2}>Islamabad , Pakistan</Text>
+          <Text style={styles.h2}> {item?.city.name} , {item?.country.name}
+          </Text>
         </View>
       )}
 
@@ -76,24 +89,33 @@ const InformationTab = ({showMessageBtn, isServiceDetail}) => {
           </View>
         </View>
       )}
-      <LocationComponent />
+      <Spacer spacing={4}/>
+      <LocationComponent
+        
+      showLocationDetails={item.isService}
+      lat={item?.lat}
+      lng={item?.lng}
+      location={item?.location}
+      />
 
-      <ReviewSection />
+      {/* <ReviewSection 
+      /> */}
 
-      <View style={styles.simpleRow}>
+      <Spacer/>
+
+      {/* <View style={styles.simpleRow}>
         <Image style={styles.language} source={images.languages} />
         <Text style={styles.translated}>
           Some info has been automatically translated{'\n'}
           <Text style={styles.originalContent}> Show Original Language</Text>
         </Text>
-      </View>
+      </View> */}
 
-      {isServiceDetail && (
+      {showCancellationPolicy && (
         <View style={styles.deadLine}>
           <Text style={styles.h1}>Cancellation Policy</Text>
           <Text style={styles.h2}>
-            Lorem Ipsum is simply dummy text of the printing and typesetting
-            industry.
+          {`Cancel before ${moment(item?.date).format('MMM DD')} for a partial refund. After that this offer is nonrefundable`}
           </Text>
         </View>
       )}
@@ -210,7 +232,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.small,
   },
   showMoreBtn: {
-    transform: [{rotate: '270deg'}],
+    transform: [{ rotate: '270deg' }],
     width: 10,
     height: 10,
     resizeMode: 'contain',

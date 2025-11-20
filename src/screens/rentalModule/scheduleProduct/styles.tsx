@@ -19,6 +19,10 @@ export default StyleSheet.create({
     marginVertical: 10,
     lineHeight: 22,
   },
+  calenderbox: {
+    paddingHorizontal: 20,
+    marginTop: -10,
+  },
 
   selectDate: {
     fontFamily: fonts.semiBold,

@@ -79,3 +79,5 @@ export {default as UserServiceProvider} from './userProfile/userServiceProvider'
 export {default as OnBoarding} from './auth/onBoarding';
 export {default as Splash} from './auth/splash';
 export {default as Notifications} from './notifications';
+export {default as MyRentals} from './rentalModule/myRentalListing';
+export {default as MyServicesListing} from './serviceModule/serviceListing';

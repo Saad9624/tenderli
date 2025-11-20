@@ -1,15 +1,14 @@
-import {StyleSheet} from 'react-native';
-import {colors, fonts} from '../../utils';
-import {HEIGHT} from '../../utils/contants';
+import { StyleSheet } from 'react-native';
+import { colors, fonts } from '../../utils';
+import { HEIGHT } from '../../utils/contants';
 import fontSize from '../../utils/fontSize';
 
 export default StyleSheet.create({
   userView: {
     justifyContent: 'space-between',
     flexDirection: 'row',
-    // borderTopColor: colors.borderGray,
-    // borderTopWidth: 1,
-    paddingVertical: 5,
+   
+    paddingVertical: 10,
   },
   userimage: {
     height: 40,
@@ -23,6 +22,7 @@ export default StyleSheet.create({
     fontSize: 14,
     color: colors.darkgrey,
     marginRight: 5,
+    textTransform:'capitalize'
   },
   userdesignation: {
     fontFamily: fonts.light,
@@ -46,6 +46,7 @@ export default StyleSheet.create({
     fontFamily: fonts.semiBold,
     fontSize: 12,
     color: colors.blue,
+    textTransform: 'capitalize'
   },
   row: {
     flexDirection: 'row',
@@ -95,6 +96,7 @@ export default StyleSheet.create({
     paddingVertical: 10,
     flex: 1,
     marginRight: 1,
+    justifyContent: 'center'
   },
   workplaceimage: {
     height: HEIGHT * 0.35,
@@ -102,6 +104,8 @@ export default StyleSheet.create({
     borderRadius: 10,
     marginVertical: 5,
     backgroundColor: '#f5f5f5',
+    borderWidth:1,
+    borderColor:'#f5f5f5',
   },
   likeview: {
     flexDirection: 'row',
@@ -128,7 +132,7 @@ export default StyleSheet.create({
   like: {
     fontFamily: fonts.semiBold,
     fontSize: 11,
-    color: colors.blue,
+    color: '#828282', // colors.blue,
     paddingLeft: 5,
   },
   companyView: {
@@ -138,11 +142,39 @@ export default StyleSheet.create({
   },
   itemContainer: {
     marginHorizontal: 20,
-    marginTop: 20,
+    marginBottom:20,
+    borderTopColor: colors.borderBottomColor,
+    borderTopWidth: 1,
+    paddingTop:10
   },
   monthAgo: {
     color: '#828282',
     fontFamily: fonts.regular,
     fontSize: fontSize.mini,
+  },
+  commentLikesView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
+  },
+  letterInitial: {
+    height: 40,
+    width: 40,
+    marginRight: 10,
+    borderRadius:20,
+    backgroundColor: colors.black,
+    alignItems:'center',
+    justifyContent:'center'
+  },
+  letter:{
+    color:'white',
+    fontFamily:fonts.bold,
+    zIndex:9999,
+    fontSize:16
+  },
+  toggleText: {
+    color: '#007BFF',
+    marginTop: 4,
+    fontSize: 14,
   },
 });

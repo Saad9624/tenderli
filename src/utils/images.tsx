@@ -163,4 +163,10 @@ export default {
   bottom4: require('../assets/images/bottom4.png'),
   mainLogo: require('../assets/images/mainLogo.png'),
   mapSection: require('../assets/images/mapSection.png'),
+
+  bathtub: require('../assets/images/bathtub.png'),
+  bed: require('../assets/images/bed.png'),
+  bedroom: require('../assets/images/bedroom.png'),
+  guest: require('../assets/images/guest.png'),
+  thumb: require('../assets/images/thumb.png'),
 };

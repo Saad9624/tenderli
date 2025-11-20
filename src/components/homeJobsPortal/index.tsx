@@ -50,6 +50,7 @@ const HomeJobsPortal = ({data, getSelectedTab}) => {
   return (
     <View>
       <FlatList
+        scrollEnabled={false}
         renderItem={renderitem}
         data={data ? data : jobs}
         numColumns={3}

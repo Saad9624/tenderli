@@ -13,6 +13,7 @@ const TenderSecureView = () => {
       </Text>
 
       <Button
+      
         textColor={colors.blue}
         text={'Get Information'}
         style={styles.getInfo}

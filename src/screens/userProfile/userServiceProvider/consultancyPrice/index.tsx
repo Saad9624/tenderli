@@ -1,46 +1,92 @@
-import React from 'react';
+import React, {useState} from 'react';
+import {Pressable, SafeAreaView, Text, View} from 'react-native';
 import styles from './styles';
-import {SafeAreaView, Text, View} from 'react-native';
-import {Input, ProfileHeader, UserBottomTab} from '../../../../components';
-import {colors} from '../../../../utils';
-import StepCount from '../../../../components/stepCount';
 
-import {data, price} from './constant';
-import {FlatList} from 'react-native';
 import {NewInput} from '../../../../common';
-const renderItem = ({item}) => {
-  return (
-    <Input
-      tabHeader={item.tabheader}
-      placeHolder={item.tabinput}
-      headrefontsize={12}
-      borderheight={50}
-      borderColor={colors.category}
-      textcolor={colors.gray3}
-      textfontsize={12}
-      image={item.image}
-      imageHeight={16}
-      imageWidth={16}
-      textin={item.textin}
-    />
-  );
-};
+import {NextBtn} from '..';
+import {useDispatch} from 'react-redux';
+import {updateServiceData} from '../../../../container/counterSlice';
 
-const ConsultancyPrice = () => {
+const ConsultancyPrice = ({setCount}) => {
+  const dispatch = useDispatch();
+  const [info, setInfo] = useState({
+    price: '',
+    priceMethod: 'timeBasedPrice',
+    hourlyRate: '',
+    duration: '',
+  });
+
+  const handleChange = (key: string) => (value: string) => {
+    setInfo(prevInfo => ({
+      ...prevInfo,
+      [key]: value,
+    }));
+  };
+
+  const handleOnNext = () => {
+    if (info.price == '') return alert('Enter Price');
+    if (info.priceMethod == '') return alert('select Pricing Method');
+    if (info.duration == '') return alert('Enter Duration');
+    if (info.hourlyRate == '') return alert('Enter Hourly Price');
+    const pricing = {
+      pricing: [info],
+    };
+
+    console.log('pricing', pricing);
+
+    dispatch(updateServiceData(pricing));
+    setCount(1.5);
+  };
+
+  const onPressTab = val => () => {
+    setInfo({
+      ...info,
+      priceMethod: val,
+    });
+  };
+
   return (
     <SafeAreaView style={styles.pageView}>
-      <NewInput header={'Fixed Pricing'} placeHolder={'Add price'} />
+      <NewInput
+        onChangeText={handleChange('price')}
+        header={'Fixed Pricing'}
+        placeHolder={'Add price'}
+      />
       <Text style={styles.pricing}>Pricing Method</Text>
-      <View style={styles.rowView}>
-        <View style={styles.pointsCircle}>
-          <View style={styles.dot}></View>
-        </View>
-        <Text style={styles.points}>Time-based Pricing</Text>
-        <View style={styles.pointsCircle2}></View>
 
-        <Text style={styles.points2}>Work-based Pricing</Text>
+      <View style={styles.rowView}>
+        <Pressable
+          onPress={onPressTab('timeBasedPrice')}
+          style={styles.pointsCircle}>
+          {info.priceMethod == 'timeBasedPrice' && (
+            <View style={styles.dot}></View>
+          )}
+        </Pressable>
+        <Text style={styles.points}>Time-based Pricing</Text>
+        <Pressable
+          onPress={onPressTab('workBasedPrice')}
+          style={styles.pointsCircle}>
+          {info.priceMethod == 'workBasedPrice' && (
+            <View style={styles.dot}></View>
+          )}
+        </Pressable>
+
+        <Text style={styles.points}>Work-based Pricing</Text>
       </View>
-      <FlatList data={data} renderItem={renderItem} />
+      <NewInput
+        onChangeText={handleChange('duration')}
+        header={'Duration'}
+        placeHolder={'Hourly'}
+      />
+      <NewInput
+        showCurrency
+        onChangeText={handleChange('hourlyRate')}
+        header={'Set Hourly Price'}
+        placeHolder={'$ 0.00'}
+      />
+
+      <NextBtn onPress={handleOnNext} />
+      {/* <FlatList data={data} renderItem={renderItem} /> */}
     </SafeAreaView>
   );
 };

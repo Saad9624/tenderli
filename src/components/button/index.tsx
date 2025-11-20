@@ -11,10 +11,10 @@ const Button = ({
   textColor,
   style,
   route,
+  onPress,
 }) => {
   const navigation = useNavigation();
-  const handleOnPress = () =>
-    route ? navigation.navigate(route) : alert('Coming Soon');
+  const handleOnPress = () => (route ? navigation.navigate(route) : onPress&&onPress());
   return (
     <Pressable
       onPress={handleOnPress}

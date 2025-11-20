@@ -3,19 +3,17 @@ import React from 'react';
 import {fonts, images} from '../../utils';
 import fontSize from '../../utils/fontSize';
 
-const index = ({showLocation, showDuration}) => {
+const index = ({showLocation, showDuration,title,description,years,logo,location}) => {
   return (
     <View style={styles.experiennceItem}>
-      <Image style={styles.company} source={images.company} />
+      <Image style={styles.company} source={logo?{uri:logo}:images.company} />
       <View>
-        <Text style={styles.jobTitle}>Property Advisor </Text>
-        <Text style={styles.propertyName}>Emaar Pakistan · Full-time</Text>
-        {showLocation && (
+        <Text style={styles.jobTitle}>{title}</Text>
+        <Text style={styles.propertyName}>{description}</Text>
           <View>
-            <Text style={styles.date}>Jan 2021 - Present · 2 yrs 9 mos</Text>
-            <Text style={styles.location}>Karāchi, Sindh, Pakistan</Text>
+            <Text style={styles.date}>{years}</Text>
+        {showLocation ?    <Text style={styles.location}>{location}</Text>:null}
           </View>
-        )}
         {showDuration && <Text style={styles.date}>2014 - 2018</Text>}
       </View>
     </View>

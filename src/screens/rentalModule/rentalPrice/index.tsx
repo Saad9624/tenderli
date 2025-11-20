@@ -4,11 +4,21 @@ import styles from './styles';
 import {BreadCrumb, Line} from '../../../components';
 import {colors, images} from '../../../utils';
 import Slider from '@react-native-community/slider';
+import {useDispatch} from 'react-redux';
+import {updateRentalModule} from '../../../container/counterSlice';
 
 const RentalPrice = () => {
   const [progress, setProgress] = useState(0);
+  const dispatch = useDispatch();
 
-  const handleOnValueChange = progress => setProgress(progress);
+  const handleOnValueChange = progress => {
+    setProgress(progress);
+    dispatch(
+      updateRentalModule({
+        basePrice: progress,
+      }),
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -20,15 +30,22 @@ const RentalPrice = () => {
 
       <Slider
         // disabled={route?.params?.onView}
-        style={{width: '100%', height: 0, alignSelf: 'center'}}
+        style={{
+          width: '100%',
+          height: 20,
+          alignSelf: 'center',
+          marginBottom: 20,
+        }}
         minimumValue={0}
         step={1}
         value={progress}
         maximumValue={1000}
+        // thumbImage={images.thumb}
         minimumTrackTintColor={'black'}
         maximumTrackTintColor="#ECECEC"
-        thumbTintColor={'white'}
+        thumbTintColor={colors.blue}
         onValueChange={handleOnValueChange}
+        tapToSeek={true}
       />
       <View
         style={{
@@ -49,7 +66,7 @@ const RentalPrice = () => {
       <View style={styles.priceContainer}>
         <View style={styles.baseRow}>
           <Text style={styles.h1}>Base Price</Text>
-          <Text style={styles.h1}>$ 242</Text>
+          <Text style={styles.h1}>$ {progress}</Text>
         </View>
         <View style={styles.baseRow}>
           <Text style={styles.h1}>Service fee</Text>
@@ -60,7 +77,7 @@ const RentalPrice = () => {
 
         <View style={styles.baseRow}>
           <Text style={styles.h1}>Client Price</Text>
-          <Text style={styles.h1}>$ 252</Text>
+          <Text style={styles.h1}>$ {progress + 10}</Text>
         </View>
       </View>
       <View
@@ -73,7 +90,7 @@ const RentalPrice = () => {
         ]}>
         <View style={styles.baseRow}>
           <Text style={styles.h1}>You Earn</Text>
-          <Text style={styles.h1}>$ 290</Text>
+          <Text style={styles.h1}>$ {progress + 10}</Text>
         </View>
       </View>
     </View>

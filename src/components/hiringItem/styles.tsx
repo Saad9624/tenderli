@@ -8,28 +8,29 @@ export default StyleSheet.create({
     height: HEIGHT * 0.39,
     width: '100%',
     alignSelf: 'center',
-    borderRadius: 15,
+    borderRadius: 20,
     backgroundColor: '#f5f5f5',
+    overflow:'hidden'
   },
   hiringText: {
     fontFamily: fonts.semiBold,
     fontSize: 15,
     color: colors.darkgrey,
-    paddingTop: 10,
   },
   detail: {
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.lightgrey,
     flex: 5,
-    marginTop: 2,
     lineHeight: 20,
+    textTransform:'capitalize'
   },
   locationText: {
     fontFamily: fonts.medium,
     fontSize: 15,
     color: colors.blue,
     textDecorationLine: 'underline',
+    maxWidth:'70%'
   },
   date: {
     fontFamily: fonts.medium,
@@ -85,20 +86,23 @@ export default StyleSheet.create({
   itemUserImage: {
     width: 50,
     height: 50,
-    resizeMode: 'contain',
+    resizeMode: 'stretch',
     borderRadius: 25,
     marginRight: 10,
   },
   itemUser: {
-    color: 'black',
-    fontFamily: fonts.semiBold,
+    color: colors.blue,
+    fontFamily: fonts.extraBold,
     fontSize: fontSize.medium,
+    textTransform:'capitalize'
   },
   itemLocation: {
-    color: colors.blue,
+    color: colors.white,
     textDecorationLine: 'underline',
     marginTop: 3,
     fontFamily: fonts.medium,
+    flex:1,
+    marginRight:150
   },
   itemUserPostion: {},
   itemUserContainer: {
@@ -118,5 +122,30 @@ export default StyleSheet.create({
     fontSize: fontSize.mini,
     marginTop: 3,
     marginLeft: 5,
+  },
+  linear: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    left: 0,
+    bottom: 0,
+    backgroundColor: 'black',
+    opacity: 0.5,
+    borderRadius: 15,
+  },
+  letterInitial: {
+    height: 40,
+    width: 40,
+    marginRight: 10,
+    borderRadius:20,
+    backgroundColor: colors.black,
+    alignItems:'center',
+    justifyContent:'center'
+  },
+  letter:{
+    color:'white',
+    fontFamily:fonts.bold,
+    zIndex:9999,
+    fontSize:16
   },
 });

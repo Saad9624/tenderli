@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, Image, Pressable} from 'react-native';
+import {View, Text, Image, Pressable, TouchableOpacity} from 'react-native';
 import styles from './styles';
 import {images} from '../../utils';
 import {useNavigation} from '@react-navigation/native';
@@ -40,9 +40,9 @@ const ProfileHeader = ({
             <Image style={styles.close} source={images.close} />
           </Pressable>
         ) : (
-          <Pressable onPress={goBack} style={styles.arrowBox}>
+          <TouchableOpacity onPress={goBack} style={styles.arrowBox}>
             <Image style={styles.imageview} source={images.backarrow} />
-          </Pressable>
+          </TouchableOpacity>
         )}
         <Text style={styles.text}>{heading}</Text>
         {bell ? (

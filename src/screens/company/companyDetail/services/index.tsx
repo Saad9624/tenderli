@@ -12,7 +12,7 @@ import {
 import {HEIGHT} from '../../../../utils/contants';
 import {ConsultancyItem} from '../../../../listItems';
 
-const Consultant = () => {
+const Consultant = ({data}) => {
   return (
     <ScrollView style={{flex: 1}}>
       <View style={styles.container}>
@@ -21,11 +21,23 @@ const Consultant = () => {
             style={styles.breadCrumb}
             heading={'Consultancy service'}
           />
-          {[images.c1, images.c2, images.c3].map(res => (
-            <ConsultancyItem item={res} key={res} />
+          {data?.map(res => (
+
+            <ConsultancyItem 
+            title={res?.onlineConsultancyForm[0]?.serviceTitle}
+            description={res?.onlineConsultancyForm[0]?.description}
+            image={res?.onlineConsultancyForm[0]?.consultancyImages[0]}
+            location={res?.location}
+            phone={res?.verifyPhoneNumber}
+            price={res?.pricing[0].price}
+            phone={res?.verifyPhoneNumber}
+            date={res?.scheduleDate}
+            ratePerHour={res?.pricing[0]?.hourlyRate}
+            item={res}
+            key={res?._id} />
           ))}
         </View>
-        <ReviewSection />
+        {/* <ReviewSection /> */}
       </View>
     </ScrollView>
   );
@@ -59,7 +71,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   container: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 10,
     flex: 1,
   },
   breadCrumb: {
